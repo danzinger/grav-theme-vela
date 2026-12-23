@@ -1,14 +1,14 @@
 name: Vela
 slug: vela
 type: theme
-version: 1.3.1
+version: 1.3.2
 description: A simple app-like mobile first and content-focused Grav Theme
 icon: rebel
 author:
   name: Matthias Danzinger
   email: matthias.danzinger@gmail.com
 homepage: https://github.com/danzinger/grav-theme-vela
-demo: http://demo.matthiasdanzinger.eu/vela
+demo: https://demo.matthiasdanzinger.at/vela
 keywords: grav, theme, vela, app, mobile-first, slideoutjs
 bugs: https://github.com/danzinger/grav-theme-vela/issues
 readme: https://github.com/danzinger/grav-theme-vela/blob/master/README.md

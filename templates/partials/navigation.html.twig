@@ -63,7 +63,7 @@
 {% endmacro %}
 
 {% set parents_routable = config.theme.parents_routable %}
-<ul class="metismenu"  id="metismenu" data-trigger-element="a:not(.parent-link), .submenu-toggle">
+<ul class="metismenu"  id="metismenu" data-trigger-element=".has-arrow">
     {{ _self.nav_loop(pages, parents_routable) }}
 </ul>
 </nav>

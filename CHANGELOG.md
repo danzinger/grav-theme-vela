@@ -1,3 +1,12 @@
+# v1.3.2
+##  12/23/2026
+
+1. [](#improved)
+    * The demo moved to https://demo.matthiasdanzinger.at/vela
+    * The default menu title no longer shows an old version number
+1. [](#bugfix)
+    * Pages without subpages stay correctly announced by screen readers after a submenu was opened
+
 # v1.3.1
 ##  12/23/2026
 
