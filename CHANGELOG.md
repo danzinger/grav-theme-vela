@@ -1,3 +1,14 @@
+# v1.3.0
+##  12/23/2026
+
+1. [](#improved)
+    * Parent pages routable in menu: the arrow now shows the subpages, the name opens the page. No more reopening the menu on small screens to get to a subpage
+    * The menu button can be used with keyboard and screen reader
+    * Tested with Grav 2 and marked as compatible
+1. [](#bugfix)
+    * Text in Mermaid diagrams was not visible (#21)
+    * Grav 2: open and closed submenus were not announced correctly to screen readers
+
 # v1.2.5
 ##  02/23/2025
 

@@ -32,13 +32,22 @@
     {% for p in page.children.visible %}
         {% set active_page_or_child = (p.active or p.activeChild) ? 'mm-active' : '' %}
         {% set active_page = p.active ? 'active-page' : '' %}
-        {% set aria_expanded = (p.active or p.activeChild) ? 'aria-expanded="true"' :  'aria-expanded="false"' %}
+        {% set aria_expanded = (p.active or p.activeChild) ? 'true' : 'false' %}
         {% set parent_link = (parents_routable and p.routable) ? p.url : '#' %}
         {% if p.children.visible.count > 0 %}
-            <li class="{{ active_page_or_child }}">
-                <a href="{{ parent_link }}" class="{{ active_page_or_child }} {{ active_page }} has-arrow webkitNoSelect" {{aria_expanded}}>
+            {% if parent_link != '#' %}
+            {# The name opens the page, the arrow opens the subpages #}
+            <li class="{{ active_page_or_child }} has-parent-link">
+                <a href="{{ parent_link }}" class="{{ active_page_or_child }} {{ active_page }} parent-link webkitNoSelect">
                     {{ p.menu }}
                 </a>
+                <button type="button" class="submenu-toggle has-arrow webkitNoSelect" aria-label="{{ p.menu|striptags|e('html_attr') }}" aria-expanded="{{ aria_expanded }}"></button>
+            {% else %}
+            <li class="{{ active_page_or_child }}">
+                <a href="{{ parent_link }}" class="{{ active_page_or_child }} {{ active_page }} has-arrow webkitNoSelect" aria-expanded="{{ aria_expanded }}">
+                    {{ p.menu }}
+                </a>
+            {% endif %}
                 <ul class="{{(p.active or p.activeChild) ? 'mm-show' :  ''}}">
                     {{ _self.nav_loop(p, parents_routable) }}
                 </ul>
@@ -54,7 +63,7 @@
 {% endmacro %}
 
 {% set parents_routable = config.theme.parents_routable %}
-<ul class="metismenu"  id="metismenu">
+<ul class="metismenu"  id="metismenu" data-trigger-element="a:not(.parent-link), .submenu-toggle">
     {{ _self.nav_loop(pages, parents_routable) }}
 </ul>
 </nav>

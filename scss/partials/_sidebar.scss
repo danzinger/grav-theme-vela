@@ -53,6 +53,35 @@
             font-weight: 400;
             color: $hover-active-font-color;
         }
+        // Routable parent pages: the name is a link, the arrow a button next to it
+        .has-parent-link {
+            flex-flow: row wrap;
+            > .parent-link {
+                flex: 1;
+            }
+            > ul {
+                flex: 0 0 100%;
+            }
+        }
+        .submenu-toggle {
+            width: 3em;
+            padding: 0;
+            border: 0;
+            outline-width: 0;
+            cursor: pointer;
+            color: $menu-font-color;
+            background: none;
+            transition: all 0.2s ease-out;
+        }
+        .submenu-toggle:hover,
+        .submenu-toggle:focus {
+            color: $hover-active-font-color;
+            background: $menu-sec-color;
+        }
+        .mm-active>.parent-link,
+        .mm-active>.submenu-toggle {
+            background: $menu-sec-color;
+        }
     }
 }
 

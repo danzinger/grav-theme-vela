@@ -1,7 +1,7 @@
 name: Vela
 slug: vela
 type: theme
-version: 1.2.5
+version: 1.3.0
 description: A simple app-like mobile first and content-focused Grav Theme
 icon: rebel
 author:
@@ -13,6 +13,8 @@ keywords: grav, theme, vela, app, mobile-first, slideoutjs
 bugs: https://github.com/danzinger/grav-theme-vela/issues
 readme: https://github.com/danzinger/grav-theme-vela/blob/master/README.md
 license: MIT
+compatibility:
+  grav: ['1.7', '2.0']
 
 form:
   validation: loose
@@ -111,8 +113,8 @@ form:
             default: 1200
         parents_routable:
             type: toggle
-            label: Parent pages routable in menu. Careful, read documentation!
-            help: If you have (routable) pages with subpages (parents) and you want these parents to be routable from the menu, use this option. Be careful! The menu closes each time you click a parent if you do not use dektop mode, which makes browsing your website hard since the menu closes each time you click a routable parent.
+            label: Parent pages routable in menu
+            help: If you have (routable) pages with subpages (parents) and you want these parents to be routable from the menu, use this option. The name then opens the parent page and the arrow next to it shows the subpages.
             highlight: 1
             default: 0
             options:

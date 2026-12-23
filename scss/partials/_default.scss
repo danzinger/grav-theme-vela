@@ -27,6 +27,11 @@
     overflow:hidden;
 }
 
+// Diagrams (e.g. Mermaid) measure their labels in here, a max-width collapses them
+.content foreignObject div {
+    max-width: none;
+}
+
 // Table of contents
 .toc-page {
     >ol {

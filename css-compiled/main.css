@@ -1061,6 +1061,38 @@ legend {
   color: #e2e2e2;
 }
 
+.sidebar-nav .metismenu .has-parent-link {
+  flex-flow: row wrap;
+}
+
+.sidebar-nav .metismenu .has-parent-link > .parent-link {
+  flex: 1;
+}
+
+.sidebar-nav .metismenu .has-parent-link > ul {
+  flex: 0 0 100%;
+}
+
+.sidebar-nav .metismenu .submenu-toggle {
+  width: 3em;
+  padding: 0;
+  border: 0;
+  outline-width: 0;
+  cursor: pointer;
+  color: #cad4df;
+  background: none;
+  transition: all 0.2s ease-out;
+}
+
+.sidebar-nav .metismenu .submenu-toggle:hover, .sidebar-nav .metismenu .submenu-toggle:focus {
+  color: #e2e2e2;
+  background: #455a6456;
+}
+
+.sidebar-nav .metismenu .mm-active > .parent-link, .sidebar-nav .metismenu .mm-active > .submenu-toggle {
+  background: #455a6456;
+}
+
 .sidebar-brand {
   display: flex;
   color: #e2e2e2;
@@ -1663,6 +1695,10 @@ body {
 
 .content img, .content div {
   max-width: 100%;
+}
+
+.content foreignObject div {
+  max-width: none;
 }
 
 .toc-page > ol {
