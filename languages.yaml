@@ -1,0 +1,18 @@
+en:
+  THEME_VELA:
+    PAGES: Pages
+    PREVIOUS: Previous
+    NEXT: Next
+    ON_THIS_PAGE: On this page
+    LIGHT: Light colours
+    DARK: Dark colours
+    ERROR: Page not found
+de:
+  THEME_VELA:
+    PAGES: Seiten
+    PREVIOUS: Zurück
+    NEXT: Weiter
+    ON_THIS_PAGE: Auf dieser Seite
+    LIGHT: Helle Farben
+    DARK: Dunkle Farben
+    ERROR: Seite nicht gefunden

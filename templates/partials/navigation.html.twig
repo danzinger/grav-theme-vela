@@ -4,6 +4,10 @@
 {% else %}
   {% set logo = "default-logo.svg" %}
 {% endif %}
+{% set night = config.theme.look != 'classic' %}
+{% set brand = config.theme.title_in_menu %}
+{# Without a title and a logo of your own the menu shows the name of your site #}
+{% if night and not brand and not config.theme.custom_logo %}{% set brand = site.title|e('html') %}{% endif %}
 <div class="flex-container">
     <a href="{{ base_url == '' ? '/' : base_url }}" class="sidebar-brand">
       {% if config.theme.use_logo %}
@@ -15,7 +19,7 @@
             {% else %}
               height:{{config.theme.logo_size}}px;
             {% endif %}
-            {% if config.theme.title_in_menu == '' %}
+            {% if brand == '' %}
               max-width: 100%;
             {% else %}
               max-width: 50%;
@@ -23,7 +27,7 @@
             "
           alt="{{site.name}}">
       {% endif %}          
-      {{ config.theme.title_in_menu|raw }}
+      {{ brand|raw }}
     </a>
 </div>
 
@@ -67,3 +71,9 @@
     {{ _self.nav_loop(pages, parents_routable) }}
 </ul>
 </nav>
+{% if night %}
+<button type="button" class="scheme-switch" data-default="{{ config.theme.scheme in ['light', 'dark'] ? config.theme.scheme : 'light dark' }}">
+    <span class="to-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>{{ 'THEME_VELA.LIGHT'|t }}</span>
+    <span class="to-dark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a.7.7 0 0 0-.9-.9 10 10 0 1 0 12.9 12.9.7.7 0 0 0-.9-.9z"/></svg>{{ 'THEME_VELA.DARK'|t }}</span>
+</button>
+{% endif %}

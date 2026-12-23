@@ -1,3 +1,18 @@
+# v2.0.0
+##  12/23/2026
+
+1. [](#new)
+    * New look "Night sky": every page gets its own constellation, drawn from the letters of its title
+    * Photo, text and credit in the header of a page (`header_image`, `header_text`, `header_credit`), with fields in the admin
+    * Light and dark, like the visitor's device, with a switch in the menu
+    * Subpages as tiles, links to the previous and next page, "On this page" for long texts
+    * Demo content: `bin/gpm install vela` offers it
+    * German and English labels
+1. [](#improved)
+    * The fonts are part of the theme, no more requests to Google (new look)
+    * The menu shows the name of your site if you do not set a title
+    * Updated sites keep their look: the update sets `look: classic`. Change it under Themes > Vela > Look
+
 # v1.3.2
 ##  12/23/2026
 

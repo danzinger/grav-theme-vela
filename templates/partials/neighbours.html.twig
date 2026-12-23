@@ -1,0 +1,10 @@
+{% if vela_neighbours.previous or vela_neighbours.next %}
+<nav class="neighbours" aria-label="{{ 'THEME_VELA.PAGES'|t }}">
+    {% if vela_neighbours.previous %}
+        <a class="previous" rel="prev" href="{{ vela_neighbours.previous.url }}"><span>{{ 'THEME_VELA.PREVIOUS'|t }}</span>{{ vela_neighbours.previous.menu }}</a>
+    {% endif %}
+    {% if vela_neighbours.next %}
+        <a class="next" rel="next" href="{{ vela_neighbours.next.url }}"><span>{{ 'THEME_VELA.NEXT'|t }}</span>{{ vela_neighbours.next.menu }}</a>
+    {% endif %}
+</nav>
+{% endif %}

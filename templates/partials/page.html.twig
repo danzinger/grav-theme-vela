@@ -1,0 +1,24 @@
+{# The frame of every page: menu button, title, content. The templates fill the block "inner" #}
+{% extends 'partials/base.html.twig' %}
+{% block content %}
+    {% set night = config.theme.look != 'classic' %}
+    <div class="toggle-button hamburger {{ config.theme.hamburger_animation }}">
+        <div class="hamburger-box">
+            <div class="hamburger-inner"></div>
+        </div>
+    </div>
+    {% if night %}{% include 'partials/sky-header.html.twig' %}{% endif %}
+    <div class="content">
+        {% if night %}
+        <nav class="on-this-page" aria-labelledby="on-this-page" hidden><strong id="on-this-page">{{ 'THEME_VELA.ON_THIS_PAGE'|t }}</strong><ol></ol></nav>
+        {% else %}
+        <h1 class="page-title">{{ headline ?: page.title }}</h1>
+        <hr class="header-hr">
+        {% endif %}
+        {% block inner %}{{ page.content|raw }}{% endblock %}
+        {% if night %}
+            {% include 'partials/tiles.html.twig' %}
+            {% include 'partials/neighbours.html.twig' %}
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,15 +1,15 @@
 name: Vela
 slug: vela
 type: theme
-version: 1.3.2
-description: A simple app-like mobile first and content-focused Grav Theme
+version: 2.0.0
+description: Courses, handbooks and documentation under the night sky. Every page gets its own constellation, drawn from its title. App-like menu for many subpages, light and dark, no external requests.
 icon: rebel
 author:
   name: Matthias Danzinger
   email: matthias.danzinger@gmail.com
 homepage: https://github.com/danzinger/grav-theme-vela
 demo: https://demo.matthiasdanzinger.at/vela
-keywords: grav, theme, vela, app, mobile-first, slideoutjs
+keywords: grav, theme, vela, documentation, course, dark-mode, app, mobile-first
 bugs: https://github.com/danzinger/grav-theme-vela/issues
 readme: https://github.com/danzinger/grav-theme-vela/blob/master/README.md
 license: MIT
@@ -19,6 +19,28 @@ compatibility:
 form:
   validation: loose
   fields:
+    sec0:
+      type: section
+      title: Look
+      underline: true
+      fields:
+        look:
+          type: select
+          label: Look
+          help: Night sky draws a constellation for every page from its title. Classic is the look of Vela 1.
+          default: night
+          options:
+            night: Night sky
+            classic: Classic (Vela 1)
+        scheme:
+          type: select
+          label: Colours
+          help: Only for the look "Night sky". Visitors can switch between light and dark at the bottom of the menu.
+          default: auto
+          options:
+            auto: Like the visitor's device
+            light: Light
+            dark: Dark
     sec1:
       type: section
       title: Basic Settings
@@ -27,7 +49,7 @@ form:
         title_in_menu:
           type: text
           label: Title in menu
-          help:  If you do not worry about styling, just enter a short title. But you can also provide a HTML string with inline styles here to easily style the title in the menu.
+          help:  Leave it empty to show the name of your site. If you do not worry about styling, just enter a short title. But you can also provide a HTML string with inline styles here to easily style the title in the menu.
         use_logo:
           label: Use logo
           help: Specify if you like to have a logo at the top of the menu

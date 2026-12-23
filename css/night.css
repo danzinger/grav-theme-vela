@@ -1,0 +1,220 @@
+/*
+ * The "Night sky" look of Vela. It is loaded after css-compiled/main.min.css, which alone is the "Classic" look.
+ * Put your own rules in css-compiled/custom.css, a theme update never touches that file.
+ */
+@font-face { font-family: Jost; font-weight: 300 700; font-display: swap; src: url(../fonts/jost-normal-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4; }
+@font-face { font-family: Jost; font-weight: 300 700; font-display: swap; src: url(../fonts/jost-normal-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Literata; font-weight: 400 700; font-display: swap; src: url(../fonts/literata-normal-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4; }
+@font-face { font-family: Literata; font-weight: 400 700; font-display: swap; src: url(../fonts/literata-normal-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Literata; font-style: italic; font-weight: 400 700; font-display: swap; src: url(../fonts/literata-italic-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4; }
+@font-face { font-family: Literata; font-style: italic; font-weight: 400 700; font-display: swap; src: url(../fonts/literata-italic-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+    color-scheme: light dark;
+    --vela-sans: Jost, "Century Gothic", Futura, "Trebuchet MS", sans-serif;
+    --vela-serif: Literata, Georgia, "Times New Roman", serif;
+    --vela-paper: light-dark(#f2f5fa, #0b1230);
+    --vela-raised: light-dark(#e4eaf4, #151e44);
+    --vela-ink: light-dark(#18223f, #dce3f5);
+    --vela-quiet: light-dark(#566183, #9aa6cc);
+    --vela-line: light-dark(#c6d0e4, #2b3768);
+    --vela-link: light-dark(#1d4fc0, #9dbdff);
+    --vela-warm: light-dark(#b0480f, #ffb784);
+    --vela-sky-top: light-dark(#e3eaf5, #060a20);
+    --vela-sky-low: light-dark(#f2f5fa, #0b1230);
+    --vela-menu: #0a1029;
+    --sky-night: 0;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; --sky-night: 1; }
+:root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) { --sky-night: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+}
+
+/* Page
+------------------------------------------------------------------- */
+html, body.vela-night { background-color: var(--vela-menu); }
+body.vela-night { font-family: var(--vela-serif); font-size: 1.125rem; line-height: 1.68; word-break: normal; overflow-wrap: break-word; }
+.vela-night .slideout-panel { background-color: var(--vela-paper); color: var(--vela-ink); }
+.vela-night p, .vela-night li, .vela-night ul, .vela-night ol, .vela-night code, .vela-night a { font-size: inherit; }
+.vela-night p, .vela-night li, .vela-night ul { font-weight: 400; }
+.vela-night strong { font-weight: 700; }
+.vela-night button, .vela-night input, .vela-night select, .vela-night textarea { font-family: var(--vela-sans); }
+.vela-night :focus-visible { outline: 3px solid var(--vela-warm); outline-offset: 3px; border-radius: 2px; }
+.vela-night ::selection { background: #ffb784; color: #0a1029; }
+
+.vela-night .content { max-width: none; padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.25rem, 5vw, 5rem) 4rem; overflow: visible; }
+.vela-night .content > * { max-width: 42rem; }
+.vela-night .content > .wide, .vela-night .content > .tiles, .vela-night .content > .neighbours,
+.vela-night .content > figure, .vela-night .content > .table-scroll, .vela-night .content > .mermaid { max-width: 62rem; }
+.vela-night .content > :first-child { margin-top: 0; }
+
+.vela-night h1, .vela-night h2, .vela-night h3, .vela-night h4, .vela-night h5, .vela-night h6 { font-family: var(--vela-sans); font-weight: 500; line-height: 1.18; text-wrap: balance; scroll-margin-top: 1.5rem; }
+.vela-night .content h1 { font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem); margin: 3rem 0 1rem; }
+.vela-night .content h2 { font-size: clamp(1.6rem, 1.4rem + .9vw, 2.1rem); margin: 2.75rem 0 .8rem; }
+.vela-night .content h3 { font-size: clamp(1.3rem, 1.2rem + .4vw, 1.5rem); margin: 2.1rem 0 .5rem; }
+.vela-night .content h4 { font-size: 1.18rem; margin: 1.75rem 0 .4rem; }
+.vela-night .content h5, .vela-night .content h6 { font-size: 1.05rem; margin: 1.5rem 0 .3rem; }
+.vela-night .content h6 { color: var(--vela-quiet); }
+.vela-night .content p { margin: 0 0 1.15em; }
+.vela-night .content ul, .vela-night .content ol { margin: 0 0 1.25em; padding-left: 1.4em; }
+.vela-night .content li + li { margin-top: .3em; }
+.vela-night .content li > ul, .vela-night .content li > ol { margin: .3em 0 .3em; }
+.vela-night .content li::marker { color: var(--vela-warm); }
+
+.vela-night .content a { color: var(--vela-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.vela-night .content a:hover { color: var(--vela-warm); text-decoration-thickness: 2px; }
+
+.vela-night .content hr { border: 0; height: 1.5rem; margin: 2.75rem 0; background: radial-gradient(circle at 50% 50%, var(--vela-warm) 0 2.5px, transparent 3px), radial-gradient(circle at calc(50% - 2.2rem) 30%, var(--vela-quiet) 0 1.5px, transparent 2px), radial-gradient(circle at calc(50% + 2.8rem) 70%, var(--vela-quiet) 0 1.5px, transparent 2px); }
+.vela-night blockquote { margin: 2rem 0; padding: .1rem 0 .1rem 1.5rem; border-left: 3px solid var(--vela-warm); font-style: italic; font-size: 1.15em; line-height: 1.55; }
+.vela-night blockquote > :last-child { margin-bottom: 0; }
+.vela-night cite { font-size: .85em; color: var(--vela-quiet); }
+
+.vela-night code, .vela-night kbd, .vela-night pre, .vela-night samp { font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace; }
+.vela-night :not(pre) > code { font-size: .86em; padding: .12em .35em; border-radius: 4px; background: var(--vela-raised); }
+.vela-night pre { font-size: .9rem; line-height: 1.6; padding: 1.1rem 1.3rem; border-radius: 6px; background: #0a1029; color: #dce3f5; overflow-x: auto; white-space: pre; }
+.vela-night pre code { font-size: inherit; padding: 0; background: none; color: inherit; }
+.vela-night kbd { font-size: .8em; padding: .15em .5em; border: 1px solid var(--vela-line); border-bottom-width: 3px; border-radius: 5px; }
+.vela-night mark { background: #ffd9a8; color: #18223f; padding: 0 .15em; }
+
+.vela-night .table-scroll { overflow-x: auto; margin: 0 0 1.75rem; }
+.vela-night .content table { width: 100%; border-collapse: collapse; font-family: var(--vela-sans); font-size: 1.05rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.vela-night .content th, .vela-night .content td { padding: .6rem 1.1rem .6rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--vela-line); }
+.vela-night .content th { font-weight: 500; color: var(--vela-quiet); border-bottom-color: var(--vela-quiet); }
+.vela-night .content [style*="text-align: right"], .vela-night .content [style*="text-align:right"] { text-align: right; }
+
+.vela-night .content img, .vela-night .content video { height: auto; border-radius: 4px; }
+.vela-night .content p > img:only-child { display: block; }
+.vela-night figure { margin: 2rem 0; }
+.vela-night figure img { display: block; width: 100%; }
+.vela-night figcaption { margin-top: .6rem; font-family: var(--vela-sans); font-size: .95rem; line-height: 1.45; color: var(--vela-quiet); }
+.vela-night audio { width: 100%; }
+.vela-night math { font-size: 1.15em; font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", var(--vela-serif); }
+.vela-night math mi { font-family: var(--vela-serif); font-style: italic; text-transform: none; }
+.vela-night math[display="block"] { margin: 1.2rem 0; padding: .4rem 0; overflow-x: auto; overflow-y: hidden; }
+.vela-night details { margin: 1.5rem 0; padding: .9rem 1.2rem; border: 1px solid var(--vela-line); border-radius: 4px; }
+.vela-night summary { font-family: var(--vela-sans); font-size: 1.1rem; font-weight: 500; color: var(--vela-link); cursor: pointer; }
+.vela-night details[open] > summary { margin-bottom: 1rem; }
+.vela-night details > :last-child { margin-bottom: 0; }
+
+.vela-night .toc-page { font-family: var(--vela-sans); font-size: 1.15rem; }
+.vela-night .toc-page ol { font-weight: 400; padding-left: 1.6rem; }
+.vela-night .toc-page > ol > li { margin-top: 1rem; font-weight: 500; font-size: 1.3rem; }
+.vela-night .toc-page > ol > li li { font-size: 1.12rem; }
+.vela-night .toc-page li::before { color: var(--vela-warm); margin-right: .35em; font-variant-numeric: tabular-nums; }
+
+/* Header: a sky for every page
+------------------------------------------------------------------- */
+.sky { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(var(--vela-sky-top), var(--vela-sky-low)); }
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.sky-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; }
+.sky-head.has-photo::after { z-index: -2; }
+.sky-head { box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(21rem, 52vh, 34rem); padding: 5rem clamp(1.25rem, 5vw, 5rem) clamp(1.5rem, 3vw, 2.5rem); }
+.sky-head.is-home { min-height: min(92vh, 60rem); min-height: min(92svh, 60rem); }
+.sky-head .page-title { margin: 0; max-width: 15ch; font-size: clamp(2.5rem, 1.6rem + 4.4vw, 5.75rem); font-weight: 400; line-height: 1.02; letter-spacing: -.02em; color: var(--vela-ink); }
+.sky-head .page-title.is-long { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.9rem); max-width: 20ch; }
+.sky-text { max-width: 34rem; margin: 1rem 0 0; font-size: clamp(1.1rem, 1rem + .5vw, 1.4rem) !important; line-height: 1.5; color: var(--vela-ink); text-wrap: pretty; }
+.sky-credit { position: absolute; right: .9rem; bottom: .7rem; margin: 0; max-width: 60%; text-align: right; font-family: var(--vela-sans); font-size: .82rem !important; line-height: 1.3; }
+.sky-head.has-photo { background: #060a20; }
+.sky-head.has-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(4, 8, 28, .85), rgba(4, 8, 28, .4) 38%, rgba(4, 8, 28, 0) 72%), linear-gradient(to right, rgba(4, 8, 28, .5), rgba(4, 8, 28, 0) 55%); pointer-events: none; }
+.sky-head.has-photo .page-title, .sky-head.has-photo .sky-text { color: #fff; }
+.sky-head.has-photo .sky-credit { color: #cdd6f0; }
+
+@media (max-width: 760px) { .sky-credit { position: static; max-width: none; margin-top: 1.25rem; text-align: left; } }
+
+/* Chapter tiles and the way to the next page
+------------------------------------------------------------------- */
+.vela-night .content .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.75rem 1.5rem; margin: 3rem 0 0; padding: 0; list-style: none; }
+.vela-night .content .tiles li { margin: 0; }
+.vela-night .content .tiles a { display: block; color: var(--vela-ink); text-decoration: none; }
+.tile-sky { display: block; aspect-ratio: 16 / 10; border-radius: 4px; }
+.tile-sky .sky-photo { border-radius: 0 !important; height: 100% !important; transition: scale .5s cubic-bezier(.2, .7, .2, 1); }
+.tile-title { display: block; margin-top: .75rem; font-family: var(--vela-sans); font-size: 1.35rem; font-weight: 500; line-height: 1.2; }
+.tile-text { display: block; margin-top: .25rem; font-size: 1rem; line-height: 1.5; color: var(--vela-quiet); }
+.vela-night .content .tiles a:hover .tile-title { color: var(--vela-link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+@media (prefers-reduced-motion: no-preference) { .vela-night .tiles a:hover .sky-photo { scale: 1.04; } }
+
+.vela-night .neighbours { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: 4.5rem; padding-top: 1.4rem; border-top: 1px solid var(--vela-line); }
+.vela-night .content .neighbours a { font-family: var(--vela-sans); font-size: 1.3rem; font-weight: 500; line-height: 1.25; text-decoration: none; }
+.vela-night .neighbours a:hover { text-decoration: underline; }
+.neighbours span { display: block; font-size: .95rem; font-weight: 400; color: var(--vela-quiet); }
+.neighbours .next { margin-left: auto; text-align: right; }
+
+/* On this page (js/night.js fills it on long pages)
+------------------------------------------------------------------- */
+.on-this-page { display: none; }
+@media (min-width: 1560px) {
+    .on-this-page { display: block; float: right; position: sticky; top: 2rem; width: 14rem; max-height: calc(100vh - 4rem); overflow-y: auto; margin: 0 0 2rem 2rem; font-family: var(--vela-sans); font-size: 1rem; line-height: 1.35; }
+    .vela-night .on-this-page ol { list-style: none; margin: .5rem 0 0; padding: 0; border-left: 1px solid var(--vela-line); }
+    .vela-night .on-this-page li { margin: 0; }
+    .vela-night .content .on-this-page a { display: block; padding: .3rem 0 .3rem 1rem; color: var(--vela-quiet); text-decoration: none; }
+    .vela-night .content .on-this-page a:hover { color: var(--vela-ink); }
+    .vela-night .content .on-this-page a[aria-current] { color: var(--vela-ink); box-shadow: -2px 0 0 var(--vela-warm); }
+}
+
+/* Notices (markdown-notices plugin with its built-in CSS off)
+------------------------------------------------------------------- */
+.vela-night .notices { margin: 1.75rem 0; border-radius: 4px; --notice: var(--vela-link); background: color-mix(in srgb, var(--notice) 13%, var(--vela-paper)); border-left: 4px solid var(--notice); }
+.vela-night .notices.yellow { --notice: light-dark(#a06a00, #ffd27a); }
+.vela-night .notices.red { --notice: light-dark(#bb2b2b, #ff9a94); }
+.vela-night .notices.green { --notice: light-dark(#23763c, #8fdca4); }
+.vela-night .notices p { border: 0; padding: .9rem 1.2rem; }
+.vela-night .notices p::before { content: none; }
+.vela-night .notices p::after { position: static; display: none; }
+.vela-night .notices p:first-child::before { content: var(--notice-word, ""); position: static; display: block; width: auto !important; height: auto !important; margin-bottom: .15rem; font-family: var(--vela-sans); font-size: 1.05rem; font-weight: 600; color: var(--notice); }
+
+/* Menu: subpages hang on a line like the stars of a constellation
+------------------------------------------------------------------- */
+.vela-night .main-nav { background-color: var(--vela-menu); color: #c4cdea; font-family: var(--vela-sans); scrollbar-width: thin; scrollbar-color: #35427a transparent;
+    background-image: radial-gradient(1px 1px at 12% 18%, #fff9, transparent), radial-gradient(1.2px 1.2px at 78% 9%, #cddcffaa, transparent), radial-gradient(1px 1px at 64% 33%, #fff6, transparent), radial-gradient(1.4px 1.4px at 31% 47%, #ffd7b8aa, transparent), radial-gradient(1px 1px at 88% 58%, #fff8, transparent), radial-gradient(1px 1px at 20% 71%, #fff6, transparent), radial-gradient(1.3px 1.3px at 55% 83%, #cddcff99, transparent), radial-gradient(1px 1px at 83% 92%, #fff7, transparent); background-size: 320px 520px; }
+.vela-night .slideout-menu { display: none; flex-direction: column; }
+.slideout-open .vela-night .slideout-menu { display: flex; }
+.vela-night .sidebar-brand { gap: .7rem; padding: 1.5rem 1.25rem 1.25rem; justify-content: flex-start; font-size: 1.6rem; font-weight: 500; line-height: 1.1; color: #fff; }
+.vela-night .sidebar-brand:hover { color: #ffb784; }
+.vela-night .sidebar-brand img { flex: none; }
+.vela-night .sidebar-nav { flex: 1; padding-bottom: 1rem; }
+.vela-night .sidebar-nav a, .vela-night .sidebar-nav li, .vela-night .sidebar-nav ul { font-size: 1.08rem; font-weight: 400; line-height: 1.3; background: none; }
+.vela-night .sidebar-nav .metismenu a { padding: .62rem 1.25rem; color: #c4cdea; }
+.vela-night .sidebar-nav .metismenu a:hover, .vela-night .sidebar-nav .metismenu .submenu-toggle:hover { color: #fff; background: #ffffff12; }
+.vela-night .sidebar-nav .metismenu a[aria-expanded="true"], .vela-night .sidebar-nav .metismenu .mm-active > .parent-link, .vela-night .sidebar-nav .metismenu .mm-active > .submenu-toggle { color: #fff; background: none; }
+.vela-night .sidebar-nav .metismenu .submenu-toggle { color: #c4cdea; font-size: 1.08rem; }
+.vela-night .sidebar-nav .metismenu .active-page { color: #ffb784 !important; font-weight: 500; }
+.vela-night .sidebar-nav :focus-visible { outline: 2px solid #ffb784; outline-offset: -3px; }
+.vela-night .sidebar-nav .metismenu ul { margin-left: 1.5rem; }
+.vela-night .sidebar-nav .metismenu ul ul { margin-left: 1.2rem; }
+.vela-night .sidebar-nav .metismenu ul > li { padding: 0; border: 0; background: none; }
+.vela-night .sidebar-nav .metismenu ul > li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #4a5a9a; }
+.vela-night .sidebar-nav .metismenu ul > li:first-child::before { top: 1.3rem; }
+.vela-night .sidebar-nav .metismenu ul > li:last-child::before { bottom: auto; height: 1.3rem; }
+.vela-night .sidebar-nav .metismenu ul > li:only-child::before { content: none; }
+.vela-night .sidebar-nav .metismenu ul > li > a { padding: .48rem 1.25rem .48rem 1.1rem; }
+.vela-night .sidebar-nav .metismenu ul > li > a::before { content: ""; position: absolute; left: -2.5px; top: 1.3rem; translate: 0 -50%; width: 6px; height: 6px; border-radius: 50%; background: #aab8e6; box-shadow: 0 0 0 4px var(--vela-menu); }
+.vela-night .sidebar-nav .metismenu ul > li > a.active-page::before { left: -4.5px; width: 10px; height: 10px; background: #ffb784; box-shadow: 0 0 0 3px var(--vela-menu), 0 0 14px 4px #ffb78499; }
+
+.scheme-switch { display: flex; align-items: center; gap: .6rem; margin: 0; padding: 1rem 1.25rem; border: 0; background: none; color: #c4cdea; font-size: 1rem; text-align: left; cursor: pointer; }
+.scheme-switch:hover { color: #fff; }
+.scheme-switch svg { width: 1.2rem; height: 1.2rem; }
+.scheme-switch .to-light { display: none; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .scheme-switch .to-light { display: contents; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .scheme-switch .to-dark { display: none; }
+.scheme-switch .to-dark { display: contents; }
+@media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .scheme-switch .to-light { display: contents; }
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .scheme-switch .to-dark { display: none; }
+}
+
+.vela-night .toggle-button { position: absolute; top: .6rem; left: .5rem; z-index: 3; }
+.vela-night .toggle-button:focus-visible { outline-offset: -4px; }
+.vela-night .hamburger-inner, .vela-night .hamburger-inner::before, .vela-night .hamburger-inner::after { background-color: var(--vela-ink) !important; }
+.vela-night:has(.has-photo) .hamburger-inner, .vela-night:has(.has-photo) .hamburger-inner::before, .vela-night:has(.has-photo) .hamburger-inner::after { background-color: #fff !important; }
+
+@media print {
+    .vela-night .main-nav, .vela-night .toggle-button, .sky canvas, .neighbours, .on-this-page { display: none !important; }
+    .vela-night .slideout-panel { margin: 0 !important; }
+    .sky-head { min-height: 0 !important; }
+}

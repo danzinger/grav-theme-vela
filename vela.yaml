@@ -1,5 +1,7 @@
 enabled: true
-title_in_menu: '<div style=''font-size: 30px''>Vela</div><span ></span>'
+look: night
+scheme: auto
+title_in_menu: ''
 use_logo: true
 logo_size: 55
 size_dimension: 0

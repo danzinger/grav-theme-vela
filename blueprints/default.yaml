@@ -1,0 +1,48 @@
+title: Default
+'@extends':
+  type: default
+  context: blueprints://pages
+
+form:
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+        vela:
+          type: tab
+          title: Header
+          fields:
+            header.header_image:
+              type: filepicker
+              folder: 'self@'
+              preview_images: true
+              label: Photo
+              help: A picture of this page for the header. Without one, Vela draws a constellation from the title.
+              accept:
+                - .jpg
+                - .jpeg
+                - .png
+                - .webp
+            header.header_text:
+              type: textarea
+              rows: 2
+              label: Text below the title
+              help: One or two sentences. They also appear on the tile of this page.
+            header.header_credit:
+              type: text
+              label: Photo credit
+            header.header_alt:
+              type: text
+              label: Description of the photo
+              help: For visitors who cannot see the photo. Leave it empty if the photo is only decoration.
+            header.tiles:
+              type: toggle
+              label: Show subpages as tiles
+              default: 1
+              highlight: 1
+              options:
+                1: PLUGIN_ADMIN.YES
+                0: PLUGIN_ADMIN.NO
+              validate:
+                type: bool

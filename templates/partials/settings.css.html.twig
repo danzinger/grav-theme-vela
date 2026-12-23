@@ -1,4 +1,10 @@
+{% set night = config.theme.look != 'classic' %}
 <style>
+    {% if night %}
+        {% for color, word in config.theme.notice %}
+        .vela-night .notices.{{ color }} { --notice-word: "{{ word }}"; }
+        {% endfor %}
+    {% else %}
     {% if not config.plugins['markdown-notices'].built_in_css %}
         .notices.yellow p::after {
         content: "{{config.theme.notice.yellow}}";
@@ -13,20 +19,21 @@
         content: "{{config.theme.notice.green}}";
         } 
     {% endif %}
+    {% endif %}
     {% if config.theme.desktop_mode %}
         @media screen and (min-width: {{config.theme.desktop_min_width}}px) {
             .slideout-panel {
             margin-left: 320px;
             }
 
-            .slideout-menu {
-            display: block;
+            {{ night ? '.vela-night ' }}.slideout-menu {
+            display: {{ night ? 'flex' : 'block' }};
             }
 
             .toggle-button {
             visibility: hidden;
             }
-            .page-title{ 
+            {{ night ? '.classic ' }}.page-title{ 
                 margin-top: 35px;
             }
         }

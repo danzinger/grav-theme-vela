@@ -1,4 +1,6 @@
 {% set theme_config = attribute(config.themes, config.system.pages.theme) %}
+{% set night = config.theme.look != 'classic' %}
+{% set scheme = config.theme.scheme in ['light', 'dark'] ? config.theme.scheme : 'light dark' %}
 <!DOCTYPE html>
 <html lang="{{ grav.language.getActive ?: theme_config.default_lang }}">
     <head>
@@ -12,12 +14,19 @@
         {% include 'partials/metadata.html.twig' %}
 
         <link rel="canonical" href="{{ page.url(true, true) }}" />
+        {% if night %}
+        <meta name="color-scheme" content="{{ scheme }}">
+        <script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('vela-scheme') || '{{ scheme }}'; } catch (e) {}</script>
+        <link rel="preload" href="{{ url('theme://fonts/jost-normal-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+        {% else %}
         <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500" rel="stylesheet">
+        {% endif %}
 
         {% block stylesheets %}
             {% do assets.addCss('theme://css-compiled/main.min.css', 99) %}
-            {% if not config.plugins['markdown-notices'].built_in_css %}{% do assets.addCss('theme://css-compiled/markdown-notices.min.css', 98) %}{% endif %} 
-            {% if url('theme://css-compiled/custom.css') %}{% do assets.addCss('theme://css-compiled/custom.css', 97) %}{% endif %}
+            {% if not config.plugins['markdown-notices'].built_in_css %}{% if not night %}{% do assets.addCss('theme://css-compiled/markdown-notices.min.css', 98) %}{% endif %}{% endif %} 
+            {% if night %}{% do assets.addCss('theme://css/night.css', {priority: 98, pipeline: false}) %}{% endif %}
+            {% if url('theme://css-compiled/custom.css') %}{% do assets.addCss('theme://css-compiled/custom.css', {priority: 97, pipeline: not night}) %}{% endif %}
         {% endblock %} 
         {{ assets.css()|raw }} 
         {% block javascripts %} 
@@ -25,12 +34,16 @@
             {% do assets.addJs('theme://js/vendor/metismenu/metismenu.min.js', {group: 'bottom'}) %}
             {% do assets.addJs('theme://js/vendor/slideoutjs/slideout.min.js', {group: 'bottom'}) %}
             {% do assets.addJs('theme://js/main.js', {group: 'bottom'}) %}
+            {% if night %}
+                {% do assets.addJs('theme://js/night.js', {group: 'bottom'}) %}
+                {% do assets.addJs('theme://js/sky.js', {group: 'bottom'}) %}
+            {% endif %}
         {% endblock %}
         {{ assets.js()|raw }}
         {% include 'partials/settings.css.html.twig' %}
     {% endblock head%} 
     </head>
-    <body>
+    <body{% if night %} class="vela-night"{% endif %}>
     {% block header %}
         {% block header_navigation %}
         <div class="main-nav" id="menu"> 

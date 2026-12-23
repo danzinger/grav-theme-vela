@@ -1,82 +1,57 @@
-# Vela Theme
+# Vela
 
-The **Vela** Theme is for [Grav CMS](http://github.com/getgrav/grav). This theme is focused on usability rather than on design and was made to present large amounts of structured content. Vela is mobile-first, but offers settings to provide a good experience on desktops too. 
+**Courses, handbooks and documentation under the night sky.** A theme for [Grav](https://getgrav.org), made for sites with many nested pages.
 
 ![Vela](assets/readme-screenshot.jpg)
 
-## Description
+**[See the demo](https://demo.matthiasdanzinger.at/vela)**
 
-A simple app-like mobile first and content-focused Grav Theme.
+* **A sky for every page.** Vela turns the letters of a title into a constellation. The same title always gives the same stars. You do nothing for it, it works with the pages you already have.
+* **Or a photo.** `header_image: pencil.jpg` in the header of a page is enough.
+* **A menu for many levels.** Swipe it in on a phone, leave it open on a desktop.
+* **Tiles for subpages, links to the previous and next page, "On this page" for long texts.** All of it automatic.
+* **Light and dark.** Like the visitor's device, with a switch in the menu.
+* **No external requests.** The fonts are part of the theme.
+* **Works with Grav 1.7 and 2**, with keyboard, screen reader and reduced motion.
 
-## Features
+## Coming from Vela 1
 
-The theme was developed to provide learning materials and course information to students. It is focused on the content, so it is kept very simple. 
+An update through Grav (admin panel or `bin/gpm update`) does not change how your site looks: it writes `look: classic` into your settings, and that is the look you had. To see the new one, choose *Themes > Vela > Look > Night sky*. If you update by hand or with git, set `look: classic` yourself in `user/config/themes/vela.yaml`.
 
-* An applike touch enabled slideout navigation.
-* A structured menu for many subpages optimized for mobile using.
-* No distraction, only content
+## Demo content
+
+`bin/gpm install vela` asks whether you want the demo content, the field guide to the southern sky from the demo. If you say yes, Grav keeps your own pages as a backup in the folder `user`. You can also copy the folder `_demo/pages` yourself.
 
 ## Settings
 
-If you are using the admin panel as a backend (recommended), you can easily modify these settings under Themes > Vela. If you are not using admin, you probably know where to modify these settings directly. The theme provides several options.
+In the admin panel under Themes > Vela, or in `user/config/themes/vela.yaml`.
 
-##### Basic Settings
+| Setting | What it does |
+| :-- | :-- |
+| `look` | `night` or `classic` (the look of Vela 1) |
+| `scheme` | `auto` follows the visitor's device, `light` and `dark` set the start value |
+| `title_in_menu` | The name above the menu, HTML is allowed. Empty: the name of your site |
+| `use_logo`, `custom_logo`, `logo_size`, `size_dimension` | Your logo instead of the astronaut |
+| `desktop_mode`, `desktop_min_width` | The menu stays open on screens wider than this |
+| `parents_routable` | The name of a parent page opens the page, the arrow next to it shows its subpages |
+| `hamburger_animation` | How the menu button moves, see [Hamburgers](https://jonsuh.com/hamburgers) |
+| `notice` | The words above the notes of the [Markdown Notices plugin](https://github.com/getgrav/grav-plugin-markdown-notices). Turn off its option "Use built-in CSS" |
 
-* **Title in Menu** Here you can add a title/name to appear in the top of the menu. You can also provide a HTML-string with inline styles here. 
-* **Logo** You can use a logo or not. In case you like to use one, you can upload an image here to appear in the top of the menu. You can also resize your logo as desired.
-* **Hamburger animation** You may use any other animation style. See [here](https://jonsuh.com/hamburgers) for reference.
+In the header of a single page:
 
-##### Markdown Notices Settings
+| Field | What it does |
+| :-- | :-- |
+| `header_image` | A photo from the folder of the page |
+| `header_text` | One or two sentences below the title, also on the tile of the page |
+| `header_credit`, `header_alt` | Photo credit, description for visitors who cannot see the photo |
+| `constellation` | A real constellation: `vela`, `crux` or `false-cross` |
+| `tiles: false` | No tiles for the subpages |
 
-* **Markdown notice Settings** If you use the [Markdown-notices plugin](https://github.com/getgrav/grav-plugin-markdown-notices) **without** the build-in-css (disable built-in-css in plugin options), the Vela theme will automatically use its own styles for the notices. These include a small text. You can specify here, which text appears above the respective notice.
+Your own CSS goes into `css-compiled/custom.css`. Updates never touch this file.
 
-##### Responsive settings
-* **Desktop Mode** If enabled, the off-canvas-menu is always open if screen is wider than the `Desktop min width` value, which can be set below. 
-* **Desktop min width (pixels)** Applies only in desktop mode. If the screen width is wider than the given amount of pixels, the off-canvas menu is always open.
-* **Parent pages routable in menu** If you have pages with subpages and you want these parent-pages to be accessible from the menu because you like to place content there, you can use this option. The page will only be opened, if it existis and if you do not set `routable: false` in the frontmatter of the page. Otherwise, the subpages are only expanded in the menu. Click the name to open the parent page and the arrow next to it to show its subpages.
+## Table of contents
 
-## Templates
-
-To present your content, I recommend using plugins. The theme should work fine with most of them. You find plugins for many content types like images, videos or even math on [the GRAV plugins page](https://getgrav.org/downloads/plugins). Vela tries not to make any assumtions on how you present your content.
-
-### Table of Contents
-
-Beside a default template Vela comes with only one additional template to manually generate a decimal structured table of contents. There are plugins for this, but I often need to present a different table of content than just the structure of the website.
-
-Just write Markdown like this to generate a decimal structure.
-
-```
-1. First part
-    1. Subpart of first part
-    1. Some other section
-        1. Dive into this topic
-        1. And stay at this level
-    1. Limits and other things
-    1. Applications in Science
-1. Second part
-    1. ...
-```
-
-which renders like:
-
-```
-1. First part
-    1.1 Subpart of first part
-    1.2 Some other section
-        1.2.1 Dive into this topic
-        1.2.2 And stay at this level
-    1.3 Limits and other things
-    1.4 Applications in Science
-2. Second part
-    ...
-```
-
-Note: Actually you dont even need this template. To generate the TOC without the template, you may simply enable markdown-extra and wrap the above markdown in a
-```
-<div class="toc-page" markdown="1">
-...
-</div>
-```
+Give a page the template `toc-page` and write a nested Markdown list. Vela numbers it: 1, 1.1, 1.2, 1.2.1. Without the template, turn on Markdown Extra and wrap the list in `<div class="toc-page" markdown="1">`.
 
 # Installation
 
@@ -125,5 +100,8 @@ Manually updating Vela is pretty simple. Here is what you will need to do to get
 
 # Credits
 
-Vela is inspired by the amazing [Learn2](https://github.com/getgrav/grav-theme-learn2) theme, but keeps things more simple and provides a touch enabled slideout navigation menu using [Slideout.js](https://github.com/Mango/slideout). The menu itself uses [Metismenu](https://github.com/onokumus/metismenu). Hamburger animation is provided by [Hamburgers](https://jonsuh.com/hamburgers). 
+The menu slides with [Slideout.js](https://github.com/Mango/slideout) and folds with [Metismenu](https://github.com/onokumus/metismenu), the button comes from [Hamburgers](https://jonsuh.com/hamburgers). Vela was inspired by [Learn2](https://github.com/getgrav/grav-theme-learn2).
 
+Fonts: [Jost](https://github.com/indestructible-type/Jost) and [Literata](https://github.com/googlefonts/literata), both under the SIL Open Font License (see `fonts`).
+
+The photos in `_demo` are not under the licence of the theme. They come from ESO, NOIRLab, ESA/Webb (CC BY 4.0) and NASA/CXC, the credit is on every page. If you use them, keep the credit.

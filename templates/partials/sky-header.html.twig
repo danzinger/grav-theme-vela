@@ -1,0 +1,15 @@
+{# The header of the "Night sky" look: a photo from the page or a constellation drawn from the title (js/sky.js) #}
+{% set photo = page.header.header_image ? page.media[page.header.header_image] : null %}
+{% set stars = page.header.constellation %}
+{# "Home" says nothing to a visitor: the start page then carries the name of the site #}
+{% set title = headline ?: (page.home and page.title|lower == 'home' ? site.title : page.title) %}
+{% set text = page.header.header_text ?: (page.home ? site.description ?: site.metadata.description) %}
+<header class="sky sky-head{{ page.home ? ' is-home' }}{{ photo ? ' has-photo' }}"{% if not photo or stars %} data-sky="{{ title|striptags|e('html_attr') }}"{% endif %}{% if stars %} data-stars="{{ stars|e('html_attr') }}"{% endif %}{% if photo %} data-photo{% endif %}>
+    {% if photo %}
+        {{ photo.cropResize(2400, 2400).quality(80).sizes('100vw').html('', page.header.header_alt|default(''), 'sky-photo')|raw }}
+    {% endif %}
+    {% if not photo or stars %}<canvas aria-hidden="true"></canvas>{% endif %}
+    <h1 class="page-title{{ title|striptags|length > 26 ? ' is-long' }}">{{ title }}</h1>
+    {% if text %}<p class="sky-text">{{ text }}</p>{% endif %}
+    {% if photo and page.header.header_credit %}<p class="sky-credit">{{ page.header.header_credit }}</p>{% endif %}
+</header>
