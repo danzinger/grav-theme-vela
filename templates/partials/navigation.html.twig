@@ -7,10 +7,10 @@
 {% set night = config.theme.look != 'classic' %}
 {% set brand = config.theme.title_in_menu %}
 {# Without a title and a logo of your own the menu shows the name of your site #}
-{% if night and not brand and not config.theme.custom_logo %}{% set brand = site.title|e('html') %}{% endif %}
+{% if night and (vela_site.mini or (not brand and not config.theme.custom_logo)) %}{% set brand = '<span data-site-name>' ~ (vela_site.name ?: site.title)|e('html') ~ '</span>' %}{% endif %}
 <div class="flex-container">
-    <a href="{{ base_url == '' ? '/' : base_url }}" class="sidebar-brand">
-      {% if config.theme.use_logo %}
+    <a href="{{ vela_site.mini ? vela_site.mini.url : (base_url == '' ? '/' : base_url) }}" class="sidebar-brand">
+      {% if config.theme.use_logo and (not night or config.theme.custom_logo or vela_site.menu != 'top') %}
         <img
           src="{{url('theme://images')}}/{{logo}}"
           style="object-fit: contain;
@@ -68,12 +68,12 @@
 
 {% set parents_routable = config.theme.parents_routable %}
 <ul class="metismenu"  id="metismenu" data-trigger-element=".has-arrow">
-    {{ _self.nav_loop(pages, parents_routable) }}
+    {% if night and vela_site.menu == 'top' %}
+        {% for link in vela_site.links %}<li><a href="{{ link.url }}" class="{{ link.active ? 'active-page' }} webkitNoSelect">{{ link.title|e('html') }}</a></li>{% endfor %}
+    {% else %}
+    {% if vela_site.mini %}<li><a href="{{ vela_site.mini.url }}" class="{{ vela_site.is_home ? 'active-page' }} webkitNoSelect">{{ vela_site.mini.menu == vela_site.mini.title ? 'THEME_VELA.START'|t : vela_site.mini.menu }}</a></li>{% endif %}
+    {{ _self.nav_loop(vela_site.mini ?: pages, parents_routable) }}
+    {% endif %}
 </ul>
 </nav>
-{% if night %}
-<button type="button" class="scheme-switch" data-default="{{ config.theme.scheme in ['light', 'dark'] ? config.theme.scheme : 'light dark' }}">
-    <span class="to-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>{{ 'THEME_VELA.LIGHT'|t }}</span>
-    <span class="to-dark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a.7.7 0 0 0-.9-.9 10 10 0 1 0 12.9 12.9.7.7 0 0 0-.9-.9z"/></svg>{{ 'THEME_VELA.DARK'|t }}</span>
-</button>
-{% endif %}
+{% if night %}{% include 'partials/scheme-switch.html.twig' %}{% endif %}

@@ -55,7 +55,9 @@ $('div.toggle-button')
         this.click();
     });
 
-//Uncomment to have the menu opend on page load. For developing...
-// $( document ).ready(function() {  
-//    slideout.toggle();
-// }); 
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && slideout.isOpen()) {
+        slideout.close();
+        $('.toggle-button').first().trigger('focus');
+    }
+});

@@ -4,9 +4,8 @@
 
     // Light or dark. Without a choice the page follows the setting of the device
     var meta = document.querySelector('meta[name="color-scheme"]');
-    var button = document.querySelector('.scheme-switch');
     var device = window.matchMedia('(prefers-color-scheme: dark)');
-    if (meta && button) {
+    Array.prototype.forEach.call(document.querySelectorAll('.scheme-switch'), function (button) {
         var start = button.getAttribute('data-default');
         button.addEventListener('click', function () {
             var now = meta.content === 'light' || meta.content === 'dark' ? meta.content : device.matches ? 'dark' : 'light';
@@ -19,7 +18,22 @@
             } catch (e) { /* storage is blocked: the choice lasts for this page */ }
             document.dispatchEvent(new Event('vela:scheme'));
         });
-    }
+    });
+
+    // A link in the menu to a part of this page: close the menu, then go there
+    Array.prototype.forEach.call(document.querySelectorAll('#menu a[href^="#"]'), function (link) {
+        var goal = link.hash && document.getElementById(link.hash.slice(1));
+        if (!goal || !window.slideout) return;
+        link.addEventListener('click', function (event) {
+            if (!window.slideout.isOpen()) return;
+            event.preventDefault();
+            window.slideout.once('close', function () {
+                history.pushState(null, '', link.hash);
+                goal.scrollIntoView();
+            });
+            window.slideout.close();
+        });
+    });
 
     var content = document.querySelector('.content');
     if (!content) return;

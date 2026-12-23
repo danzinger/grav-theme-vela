@@ -1,0 +1,2 @@
+{# js/shop.js fills it from the opening hours, in the time of the shop #}
+{% if hours.items %}<p class="open-now" data-hours="{{ hours.items|json_encode|e('html_attr') }}" data-timezone="{{ hours.timezone|e('html_attr') }}" data-open="{{ 'THEME_VELA.OPEN_NOW'|t }}" data-closed="{{ 'THEME_VELA.CLOSED_NOW'|t }}" data-until="{{ 'THEME_VELA.UNTIL'|t }}" data-opens="{{ 'THEME_VELA.OPENS_AT'|t }}" hidden></p>{% endif %}

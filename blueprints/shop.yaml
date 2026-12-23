@@ -1,0 +1,288 @@
+title: Shop window
+'@extends':
+  type: default
+  context: blueprints://pages
+
+form:
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+        vela:
+          unset@: true
+        shop_top:
+          type: tab
+          title: First screen
+          fields:
+            header.header_text:
+              type: textarea
+              label: One sentence below the name
+              rows: 2
+              help: What you do and what makes it special
+            header.header_image:
+              type: filepicker
+              label: Your best photo
+              help: It appears as a round planet next to the name. Upload it below, then choose it here.
+              folder: 'self@'
+              preview_images: true
+              accept:
+                - .jpg
+                - .jpeg
+                - .png
+                - .webp
+            header.header_alt:
+              type: text
+              label: What the photo shows
+              help: For visitors who cannot see it
+            header.palette:
+              type: select
+              label: Colours
+              options:
+                '': Like the rest of the site
+                night: Midnight
+                dawn: Dawn
+                ember: Ember
+                sun: Sun
+                rose: Rose
+                jade: Jade
+                gold: Gold
+                violet: Violet
+        shop_goods:
+          type: tab
+          title: Products
+          fields:
+            header.products.title:
+              type: text
+              label: Heading
+              placeholder: Products
+            header.products.text:
+              type: textarea
+              label: Text
+              rows: 2
+            header.products.order:
+              type: toggle
+              label: Order button for WhatsApp
+              help: Every product gets a button that opens WhatsApp with the name of the product. Your number is in the part Contact.
+              highlight: 1
+              default: 1
+              options:
+                1: PLUGIN_ADMIN.YES
+                0: PLUGIN_ADMIN.NO
+              validate:
+                type: bool
+            header.products.items:
+              type: list
+              label: Products
+              style: vertical
+              collapsed: true
+              btnLabel: Add a product
+              fields:
+                .name:
+                  type: text
+                  label: Name
+                .price:
+                  type: text
+                  label: Price
+                  placeholder: ₹ 250
+                .text:
+                  type: textarea
+                  label: Text
+                  rows: 2
+                .image:
+                  type: filepicker
+                  label: Photo
+                  folder: 'self@'
+                  preview_images: true
+                  accept:
+                    - .jpg
+                    - .jpeg
+                    - .png
+                    - .webp
+        shop_prices:
+          type: tab
+          title: Price list
+          fields:
+            header.prices.title:
+              type: text
+              label: Heading
+              placeholder: Prices
+            header.prices.text:
+              type: textarea
+              label: Text
+              rows: 2
+            header.prices.items:
+              type: list
+              label: Lines
+              style: vertical
+              collapsed: true
+              btnLabel: Add a line
+              fields:
+                .group:
+                  type: text
+                  label: Group
+                  help: Lines with the same group stand together, for example Cut or Colour
+                .name:
+                  type: text
+                  label: Name
+                .price:
+                  type: text
+                  label: Price
+                .text:
+                  type: text
+                  label: Small text below
+        shop_way:
+          type: tab
+          title: Timeline
+          fields:
+            header.journey.title:
+              type: text
+              label: Heading
+              help: For a trip, a timetable or the story of your shop. It appears as a constellation that draws itself from star to star.
+            header.journey.text:
+              type: textarea
+              label: Text
+              rows: 2
+            header.journey.items:
+              type: list
+              label: Stops
+              style: vertical
+              collapsed: true
+              btnLabel: Add a stop
+              fields:
+                .when:
+                  type: text
+                  label: When
+                  placeholder: Day 1
+                .title:
+                  type: text
+                  label: Title
+                .text:
+                  type: textarea
+                  label: Text
+                  rows: 3
+                .image:
+                  type: filepicker
+                  label: Photo
+                  folder: 'self@'
+                  preview_images: true
+                  accept:
+                    - .jpg
+                    - .jpeg
+                    - .png
+                    - .webp
+        shop_pictures:
+          type: tab
+          title: Pictures
+          fields:
+            header.gallery.title:
+              type: text
+              label: Heading
+              placeholder: Pictures
+            header.gallery.items:
+              type: list
+              label: Pictures
+              style: vertical
+              collapsed: true
+              btnLabel: Add a picture
+              fields:
+                .image:
+                  type: filepicker
+                  label: Photo
+                  folder: 'self@'
+                  preview_images: true
+                  accept:
+                    - .jpg
+                    - .jpeg
+                    - .png
+                    - .webp
+                .text:
+                  type: text
+                  label: Text below
+        shop_hours:
+          type: tab
+          title: Opening hours
+          fields:
+            header.hours.title:
+              type: text
+              label: Heading
+              placeholder: Opening hours
+            header.hours.items:
+              type: list
+              label: Hours
+              style: vertical
+              collapsed: true
+              btnLabel: Add days
+              fields:
+                .from:
+                  type: select
+                  label: From
+                  options:
+                    1: Monday
+                    2: Tuesday
+                    3: Wednesday
+                    4: Thursday
+                    5: Friday
+                    6: Saturday
+                    7: Sunday
+                .to:
+                  type: select
+                  label: To
+                  options:
+                    1: Monday
+                    2: Tuesday
+                    3: Wednesday
+                    4: Thursday
+                    5: Friday
+                    6: Saturday
+                    7: Sunday
+                .open:
+                  type: text
+                  label: Opens
+                  placeholder: '09:00'
+                .close:
+                  type: text
+                  label: Closes
+                  placeholder: '19:00'
+                  help: Leave both times empty on days when you are closed
+            header.hours.note:
+              type: text
+              label: Note
+              placeholder: Closed on public holidays
+            header.hours.timezone:
+              type: text
+              label: Time zone
+              placeholder: Asia/Kolkata
+              help: So that Open now is right for visitors from everywhere
+        shop_contact:
+          type: tab
+          title: Contact
+          fields:
+            header.contact.title:
+              type: text
+              label: Heading
+              placeholder: Contact
+            header.contact.phone:
+              type: text
+              label: Phone
+              placeholder: '+91 98765 43210'
+            header.contact.whatsapp:
+              type: text
+              label: WhatsApp
+              help: With the country code
+              placeholder: '+91 98765 43210'
+            header.contact.email:
+              type: text
+              label: Email
+            header.contact.instagram:
+              type: text
+              label: Instagram
+              placeholder: your.shop
+            header.contact.address:
+              type: textarea
+              label: Address
+              rows: 3
+            header.contact.map:
+              type: text
+              label: Link to the map
+              help: Copy it from Google Maps. Without it, the button Directions searches for your address.

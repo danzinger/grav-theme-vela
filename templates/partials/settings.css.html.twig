@@ -20,7 +20,7 @@
         } 
     {% endif %}
     {% endif %}
-    {% if config.theme.desktop_mode %}
+    {% if config.theme.desktop_mode and (not night or vela_site.menu != 'top') %}
         @media screen and (min-width: {{config.theme.desktop_min_width}}px) {
             .slideout-panel {
             margin-left: 320px;

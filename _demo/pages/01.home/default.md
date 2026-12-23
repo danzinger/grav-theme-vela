@@ -1,16 +1,19 @@
 ---
-title: 'The Southern Sky'
+title: 'Vela'
 menu: 'Start'
-header_image: vela-remnant.jpg
-header_text: 'A field guide to Vela, the sails of a ship that no longer exists.'
-header_credit: 'Vela supernova remnant. CTIO/NOIRLab/DOE/NSF/AURA, T.A. Rector, M. Zamani, D. de Martin, CC BY 4.0'
-header_alt: 'Blue and orange threads of glowing gas, the constellation Vela is drawn on top'
-constellation: vela
-routes:
-  aliases:
-    - /welcome
+menu_position: top
+palette: dawn
+tiles: false
+header_text: 'Seven places under seven skies. Pick a shop, take a trip or explore the stars.'
+metadata:
+    description: 'A website for your shop, your trips or your art, with your name in the stars. Every page has its own constellation.'
 ---
 
-Eleven thousand years ago, while people were learning to farm, a star in the constellation Vela blew itself apart. For a few weeks it may have been bright enough to see by day. The gas is still flying. You are looking at it.
-
-This field guide takes you through one constellation: the stars you can find with your own eyes, the clouds that need the largest telescopes in the world, and the numbers that explain both.
+* [Malar Hair Studio in Madurai](/salon)
+* [Rosh juice bar in Rajshahi](/juice)
+* [Laghman House in Kashgar](/noodles)
+* [Harbour & Hand watches in Sydney](/watches)
+* [Two Hands Pottery in Kozhikode](/pottery)
+* [Nine days in southern India](/journey)
+* [Snowland Breakers in Lhasa](/dance)
+* [A field guide to the southern sky](/guide)

@@ -2,14 +2,14 @@ name: Vela
 slug: vela
 type: theme
 version: 2.0.0
-description: Courses, handbooks and documentation under the night sky. Every page gets its own constellation, drawn from its title. App-like menu for many subpages, light and dark, no external requests.
+description: A website for your shop, your trips or your handbook, with your name in the stars. Products with WhatsApp orders, price list, opening hours, a timeline that draws itself. Eight sets of colours, light and dark, no external requests.
 icon: rebel
 author:
   name: Matthias Danzinger
   email: matthias.danzinger@gmail.com
 homepage: https://github.com/danzinger/grav-theme-vela
 demo: https://demo.matthiasdanzinger.at/vela
-keywords: grav, theme, vela, documentation, course, dark-mode, app, mobile-first
+keywords: grav, theme, vela, shop, business, one-page, restaurant, travel, documentation, course, dark-mode, mobile-first
 bugs: https://github.com/danzinger/grav-theme-vela/issues
 readme: https://github.com/danzinger/grav-theme-vela/blob/master/README.md
 license: MIT
@@ -32,9 +32,32 @@ form:
           options:
             night: Night sky
             classic: Classic (Vela 1)
-        scheme:
+        palette:
           type: select
           label: Colours
+          help: Only for the look "Night sky". One page can have colours of its own.
+          default: night
+          options:
+            night: Midnight
+            dawn: Dawn
+            ember: Ember
+            sun: Sun
+            rose: Rose
+            jade: Jade
+            gold: Gold
+            violet: Violet
+        menu_position:
+          type: select
+          label: Menu
+          help: Automatic means at the top if your first page is a "Shop window", otherwise at the side.
+          default: auto
+          options:
+            auto: Automatic
+            top: At the top
+            side: At the side
+        scheme:
+          type: select
+          label: Light or dark
           help: Only for the look "Night sky". Visitors can switch between light and dark at the bottom of the menu.
           default: auto
           options:

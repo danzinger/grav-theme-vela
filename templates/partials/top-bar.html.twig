@@ -1,0 +1,8 @@
+{# Name and links in one line above the header. On small screens the menu button takes over #}
+<div class="top-bar">
+    <a class="top-name" href="{{ vela_site.home.url ?: '/' }}" data-site-name>{{ vela_site.name|e('html') }}</a>
+    <nav class="top-links" aria-label="{{ 'THEME_VELA.PAGES'|t }}">
+        {% for link in vela_site.links %}<a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title|e('html') }}</a>{% endfor %}
+        {% include 'partials/scheme-switch.html.twig' %}
+    </nav>
+</div>

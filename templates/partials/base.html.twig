@@ -2,11 +2,11 @@
 {% set night = config.theme.look != 'classic' %}
 {% set scheme = config.theme.scheme in ['light', 'dark'] ? config.theme.scheme : 'light dark' %}
 <!DOCTYPE html>
-<html lang="{{ grav.language.getActive ?: theme_config.default_lang }}">
+<html lang="{{ grav.language.getActive ?: theme_config.default_lang ?: config.site.default_lang ?: 'en' }}"{% if night %} data-palette="{{ vela_site.palette|default('night') }}"{% endif %}>
     <head>
     {% block head %}
         <meta charset="utf-8" />
-        <title>{% if header.title %}{{ header.title|e('html') }} | {% endif %}{{ site.title|e('html') }}</title>
+        <title>{% if header.title and header.title != (vela_site.mini ? vela_site.name : site.title) %}{{ header.title|e('html') }} | {% endif %}{{ (vela_site.mini ? vela_site.name : site.title)|e('html') }}</title>
 
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,7 +25,7 @@
         {% block stylesheets %}
             {% do assets.addCss('theme://css-compiled/main.min.css', 99) %}
             {% if not config.plugins['markdown-notices'].built_in_css %}{% if not night %}{% do assets.addCss('theme://css-compiled/markdown-notices.min.css', 98) %}{% endif %}{% endif %} 
-            {% if night %}{% do assets.addCss('theme://css/night.css', {priority: 98, pipeline: false}) %}{% endif %}
+            {% if night %}{% do assets.addCss('theme://css/night.css', {priority: 98, pipeline: false}) %}{% do assets.addCss('theme://css/shop.css', {priority: 98, pipeline: false}) %}{% endif %}
             {% if url('theme://css-compiled/custom.css') %}{% do assets.addCss('theme://css-compiled/custom.css', {priority: 97, pipeline: not night}) %}{% endif %}
         {% endblock %} 
         {{ assets.css()|raw }} 
@@ -37,13 +37,14 @@
             {% if night %}
                 {% do assets.addJs('theme://js/night.js', {group: 'bottom'}) %}
                 {% do assets.addJs('theme://js/sky.js', {group: 'bottom'}) %}
+                {% if page.template == 'shop' %}{% do assets.addJs('theme://js/shop.js', {group: 'bottom'}) %}{% endif %}
             {% endif %}
         {% endblock %}
         {{ assets.js()|raw }}
         {% include 'partials/settings.css.html.twig' %}
     {% endblock head%} 
     </head>
-    <body{% if night %} class="vela-night"{% endif %}>
+    <body{% if night %} class="vela-night menu-{{ vela_site.menu|default('side') }}{{ page.template == 'shop' ? ' is-shop' }}"{% endif %}>
     {% block header %}
         {% block header_navigation %}
         <div class="main-nav" id="menu"> 
@@ -56,6 +57,7 @@
         <main id="panel" class="slideout-panel"> 
             {% block content %}{% endblock %}
         </main>
+        {% if night and vela_site.contact %}{% include 'partials/shop/quick-bar.html.twig' %}{% endif %}
     {% endblock %}
 
     {% block bottom %}

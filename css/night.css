@@ -23,6 +23,7 @@
     --vela-sky-top: light-dark(#e3eaf5, #060a20);
     --vela-sky-low: light-dark(#f2f5fa, #0b1230);
     --vela-menu: #0a1029;
+    --vela-spark: #ffb784;
     --sky-night: 0;
 }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; --sky-night: 1; }
@@ -46,7 +47,7 @@ body.vela-night { font-family: var(--vela-serif); font-size: 1.125rem; line-heig
 .vela-night strong { font-weight: 700; }
 .vela-night button, .vela-night input, .vela-night select, .vela-night textarea { font-family: var(--vela-sans); }
 .vela-night :focus-visible { outline: 3px solid var(--vela-warm); outline-offset: 3px; border-radius: 2px; }
-.vela-night ::selection { background: #ffb784; color: #0a1029; }
+.vela-night ::selection { background: var(--vela-spark); color: #0a1029; }
 
 .vela-night .content { max-width: none; padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.25rem, 5vw, 5rem) 4rem; overflow: visible; }
 .vela-night .content > * { max-width: 42rem; }
@@ -175,7 +176,7 @@ body.vela-night { font-family: var(--vela-serif); font-size: 1.125rem; line-heig
 .vela-night .slideout-menu { display: none; flex-direction: column; }
 .slideout-open .vela-night .slideout-menu { display: flex; }
 .vela-night .sidebar-brand { gap: .7rem; padding: 1.5rem 1.25rem 1.25rem; justify-content: flex-start; font-size: 1.6rem; font-weight: 500; line-height: 1.1; color: #fff; }
-.vela-night .sidebar-brand:hover { color: #ffb784; }
+.vela-night .sidebar-brand:hover { color: var(--vela-spark); }
 .vela-night .sidebar-brand img { flex: none; }
 .vela-night .sidebar-nav { flex: 1; padding-bottom: 1rem; }
 .vela-night .sidebar-nav a, .vela-night .sidebar-nav li, .vela-night .sidebar-nav ul { font-size: 1.08rem; font-weight: 400; line-height: 1.3; background: none; }
@@ -183,10 +184,12 @@ body.vela-night { font-family: var(--vela-serif); font-size: 1.125rem; line-heig
 .vela-night .sidebar-nav .metismenu a:hover, .vela-night .sidebar-nav .metismenu .submenu-toggle:hover { color: #fff; background: #ffffff12; }
 .vela-night .sidebar-nav .metismenu a[aria-expanded="true"], .vela-night .sidebar-nav .metismenu .mm-active > .parent-link, .vela-night .sidebar-nav .metismenu .mm-active > .submenu-toggle { color: #fff; background: none; }
 .vela-night .sidebar-nav .metismenu .submenu-toggle { color: #c4cdea; font-size: 1.08rem; }
-.vela-night .sidebar-nav .metismenu .active-page { color: #ffb784 !important; font-weight: 500; }
-.vela-night .sidebar-nav :focus-visible { outline: 2px solid #ffb784; outline-offset: -3px; }
+.vela-night .sidebar-nav .metismenu .active-page { color: var(--vela-spark) !important; font-weight: 500; }
+.vela-night .sidebar-nav :focus-visible { outline: 2px solid var(--vela-spark); outline-offset: -3px; }
 .vela-night .sidebar-nav .metismenu ul { margin-left: 1.5rem; }
 .vela-night .sidebar-nav .metismenu ul ul { margin-left: 1.2rem; }
+.vela-night .sidebar-nav .metismenu .has-parent-link > ul { flex-basis: calc(100% - 1.5rem); }
+.vela-night .sidebar-nav .metismenu ul .has-parent-link > ul { flex-basis: calc(100% - 1.2rem); }
 .vela-night .sidebar-nav .metismenu ul > li { padding: 0; border: 0; background: none; }
 .vela-night .sidebar-nav .metismenu ul > li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #4a5a9a; }
 .vela-night .sidebar-nav .metismenu ul > li:first-child::before { top: 1.3rem; }
@@ -194,7 +197,7 @@ body.vela-night { font-family: var(--vela-serif); font-size: 1.125rem; line-heig
 .vela-night .sidebar-nav .metismenu ul > li:only-child::before { content: none; }
 .vela-night .sidebar-nav .metismenu ul > li > a { padding: .48rem 1.25rem .48rem 1.1rem; }
 .vela-night .sidebar-nav .metismenu ul > li > a::before { content: ""; position: absolute; left: -2.5px; top: 1.3rem; translate: 0 -50%; width: 6px; height: 6px; border-radius: 50%; background: #aab8e6; box-shadow: 0 0 0 4px var(--vela-menu); }
-.vela-night .sidebar-nav .metismenu ul > li > a.active-page::before { left: -4.5px; width: 10px; height: 10px; background: #ffb784; box-shadow: 0 0 0 3px var(--vela-menu), 0 0 14px 4px #ffb78499; }
+.vela-night .sidebar-nav .metismenu ul > li > a.active-page::before { left: -4.5px; width: 10px; height: 10px; background: var(--vela-spark); box-shadow: 0 0 0 3px var(--vela-menu), 0 0 14px 4px var(--vela-spark); }
 
 .scheme-switch { display: flex; align-items: center; gap: .6rem; margin: 0; padding: 1rem 1.25rem; border: 0; background: none; color: #c4cdea; font-size: 1rem; text-align: left; cursor: pointer; }
 .scheme-switch:hover { color: #fff; }

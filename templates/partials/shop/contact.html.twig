@@ -1,0 +1,41 @@
+{% import 'partials/shop/icons.html.twig' as icon %}
+{% import 'partials/shop/links.html.twig' as link %}
+{% set contact = page.header.contact %}
+{% set hours = page.header.hours %}
+<section class="sky shop-end" id="contact">
+    <div class="end-grid">
+        {% if hours.items %}
+        <div class="hours" id="hours">
+            <h2>{{ (hours.title ?: 'THEME_VELA.HOURS'|t)|e('html') }}</h2>
+            {% include 'partials/shop/open-now.html.twig' %}
+            <dl>
+            {% for row in hours.items %}
+                {% if row.from %}
+                <div data-from="{{ row.from }}" data-to="{{ row.to ?: row.from }}">
+                    <dt>{{ ('THEME_VELA.DAY_' ~ row.from)|t }}{% if row.to and row.to != row.from %} – {{ ('THEME_VELA.DAY_' ~ row.to)|t }}{% endif %}</dt>
+                    <dd>{{ row.open ? (row.open ~ ' – ' ~ row.close)|e('html') : 'THEME_VELA.CLOSED'|t }}</dd>
+                </div>
+                {% endif %}
+            {% endfor %}
+            </dl>
+            {% if hours.note %}<p>{{ hours.note|e('html') }}</p>{% endif %}
+        </div>
+        {% endif %}
+        {% if contact.phone or contact.whatsapp or contact.email or contact.address or contact.instagram %}
+        <div class="reach">
+            <h2>{{ (contact.title ?: 'THEME_VELA.CONTACT'|t)|e('html') }}</h2>
+            {% if contact.address %}<address>{{ contact.address|e('html')|nl2br }}</address>{% endif %}
+            <p class="reach-lines">
+                {% if contact.phone %}<a href="{{ link.phone(contact.phone) }}">{{ contact.phone|e('html') }}</a>{% endif %}
+                {% if contact.email %}<a href="mailto:{{ contact.email|e('html_attr') }}">{{ contact.email|e('html') }}</a>{% endif %}
+                {% if contact.instagram %}{% set insta = contact.instagram|trim('@') %}<a href="{{ insta starts with 'http' ? insta|e('html_attr') : 'https://www.instagram.com/' ~ insta|url_encode }}">{{ insta starts with 'http' ? 'Instagram' : '@' ~ insta|e('html') }}</a>{% endif %}
+            </p>
+            <div class="shop-actions">
+                {% if contact.whatsapp %}<a class="button" href="{{ link.whatsapp(contact.whatsapp) }}">{{ icon.whatsapp() }}{{ 'THEME_VELA.WRITE'|t }}</a>{% endif %}
+                {% if contact.address or contact.map %}<a class="button is-quiet" href="{{ link.map(contact) }}">{{ icon.pin() }}{{ 'THEME_VELA.DIRECTIONS'|t }}</a>{% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    <p class="end-name" data-site-name>{{ page.title|e('html') }}</p>
+</section>

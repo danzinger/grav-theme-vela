@@ -5,7 +5,10 @@
  * <div class="sky" data-sky="Page title"><canvas></canvas></div>
  *   data-stars="vela"   a real constellation instead of the one from the title: vela, false-cross, crux
  *   data-photo          the sky lies on a photo: only the constellation is drawn, no star field
+ *   data-planet         there is a round photo at the right (shop window), the constellation stays left of it
  *   data-mini           small version for the chapter tiles: no letters, no motion
+ *
+ * Change data-sky at any time and the stars swim to their new places. The colours come from css/shop.css (--sky-...).
  */
 (function () {
     'use strict';
@@ -139,16 +142,31 @@
         this.visible = false;
     }
 
+    // Every colour is written as "red,green,blue"
     Sky.prototype.colors = function () {
         var style = getComputedStyle(this.element);
-        var night = this.photo || style.getPropertyValue('--sky-night').trim() === '1';
+        function get(name, other) { return style.getPropertyValue(name).trim() || other; }
+        var night = this.photo || get('--sky-night') === '1' || get('--sky-always') === '1';
+        var chart = get('--sky-chart', '20,34,74'), line = get('--sky-line', '176,200,255');
         return {
             night: night,
-            star: night ? '232,238,255' : '20,34,74',
-            line: this.photo ? 'rgba(255,255,255,.8)' : night ? 'rgba(176,200,255,.55)' : 'rgba(20,34,74,.5)',
-            grid: night ? 'rgba(150,175,255,.10)' : 'rgba(20,34,74,.13)',
-            name: this.photo ? '#fff' : night ? 'rgba(214,224,255,.85)' : 'rgba(20,34,74,.8)'
+            star: night ? '232,238,255' : chart,
+            line: this.photo ? 'rgba(255,255,255,.8)' : night ? 'rgba(' + line + ',.62)' : 'rgba(' + chart + ',.5)',
+            grid: night ? 'rgba(' + line + ',.11)' : 'rgba(' + chart + ',.13)',
+            name: this.photo ? '#fff' : night ? 'rgba(' + line + ',.95)' : 'rgba(' + chart + ',.8)',
+            halo: get('--sky-halo', '170,195,255'),
+            tints: get('--sky-tints', '110,140,255;150,120,230;90,170,230;255,170,140').split(';')
         };
+    };
+
+    // Find the place for every star in this size of the header
+    Sky.prototype.place = function () {
+        var w = this.w, h = this.h, wide = w > 760;
+        fit(this.figure, this.mini
+            ? { x: w * 0.14, y: h * 0.18, w: w * 0.72, h: h * 0.64 }
+            : this.element.hasAttribute('data-planet')
+                ? wide ? { x: w * 0.06, y: h * 0.15, w: w * 0.44, h: h * 0.3 } : { x: w * 0.08, y: h * 0.12, w: w * 0.84, h: h * 0.17 }
+                : wide ? { x: w * 0.54, y: h * 0.13, w: w * 0.39, h: h * 0.6 } : { x: w * 0.12, y: h * 0.12, w: w * 0.76, h: h * 0.4 });
     };
 
     Sky.prototype.resize = function () {
@@ -162,14 +180,28 @@
             c.height = Math.round(box.height * ratio);
         });
         this.ratio = ratio;
-        var wide = this.w > 760;
-        fit(this.figure, this.mini
-            ? { x: this.w * 0.14, y: this.h * 0.18, w: this.w * 0.72, h: this.h * 0.64 }
-            : wide
-                ? { x: this.w * 0.54, y: this.h * 0.13, w: this.w * 0.39, h: this.h * 0.6 }
-                : { x: this.w * 0.12, y: this.h * 0.12, w: this.w * 0.76, h: this.h * 0.4 });
+        this.morph = null;
+        this.place();
         this.drawBack();
         this.draw(this.begin === null || still.matches || this.mini ? 1e9 : performance.now() - this.begin);
+    };
+
+    // The title changed, perhaps while somebody types: the same night, other stars
+    Sky.prototype.rename = function () {
+        var before = this.figure.stars;
+        this.title = this.element.getAttribute('data-sky') || '';
+        this.figure = fromTitle(this.title);
+        if (!this.w) return;
+        this.place();
+        if (still.matches || this.mini) { this.draw(1e9); return; }
+        this.figure.stars.forEach(function (s, n) {
+            var old = before[n] || before[n % before.length];
+            s.from = { x: old.px, y: old.py, mag: before[n] ? old.mag : 5 };
+            s.to = { x: s.px, y: s.py, mag: s.mag };
+        });
+        this.morph = performance.now();
+        this.begin = this.morph - 3000;
+        this.run();
     };
 
     Sky.prototype.disc = function (c, x, y, r, color) {
@@ -195,9 +227,9 @@
         }
 
         if (col.night) {
-            var tints = ['110,140,255', '150,120,230', '90,170,230', '255,170,140'];
+            var tints = col.tints;
             for (i = 0; i < (this.mini ? 14 : 46); i++) {
-                var p = band(0.5), r = h * (0.16 + next() * 0.34), tint = tints[Math.floor(next() * next() * 4)];
+                var p = band(0.5), r = h * (0.16 + next() * 0.34), tint = tints[Math.floor(next() * next() * tints.length)];
                 var glow = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r);
                 glow.addColorStop(0, 'rgba(' + tint + ',' + (0.03 + next() * 0.05) + ')');
                 glow.addColorStop(1, 'rgba(' + tint + ',0)');
@@ -250,11 +282,24 @@
             });
         }
 
+        var settled = 1;
+        if (this.morph) {
+            var go = Math.min(1, (performance.now() - this.morph) / 750), ease = go < 0.5 ? 4 * go * go * go : 1 - Math.pow(-2 * go + 2, 3) / 2;
+            settled = go;
+            this.figure.stars.forEach(function (s) {
+                s.px = s.from.x + (s.to.x - s.from.x) * ease;
+                s.py = s.from.y + (s.to.y - s.from.y) * ease;
+                s.mag = s.from.mag + (s.to.mag - s.from.mag) * ease;
+            });
+            if (go === 1) this.morph = null;
+        }
+
         // One line after the other
         var lines = this.figure.lines, stars = this.figure.stars, step = 1500 / lines.length;
         c.strokeStyle = col.line;
-        c.lineWidth = mini ? 0.9 : this.photo ? 1.5 : 1.2;
+        c.lineWidth = mini ? 0.9 : this.photo ? 1.5 : 1.7;
         c.lineCap = 'round';
+        c.globalAlpha = settled * settled;
         lines.forEach(function (l, n) {
             var part = Math.max(0, Math.min(1, (time - 250 - n * step) / (step * 1.6)));
             if (!part) return;
@@ -268,12 +313,13 @@
             c.stroke();
         });
 
+        c.globalAlpha = 1;
         stars.forEach(function (s) {
-            var r = Math.max(1.3, 5.4 - s.mag * 0.95) * (mini ? 0.55 : 1);
+            var r = Math.max(1.3, 6.4 - s.mag * 1.05) * (mini ? 0.55 : 1);
             if (col.night) {
                 var halo = c.createRadialGradient(s.px, s.py, 0, s.px, s.py, r * 5);
-                halo.addColorStop(0, 'rgba(170,195,255,.55)');
-                halo.addColorStop(1, 'rgba(170,195,255,0)');
+                halo.addColorStop(0, 'rgba(' + col.halo + ',.6)');
+                halo.addColorStop(1, 'rgba(' + col.halo + ',0)');
                 c.fillStyle = halo;
                 c.fillRect(s.px - r * 5, s.py - r * 5, r * 10, r * 10);
             }
@@ -281,7 +327,7 @@
         });
 
         if (!mini) {
-            c.globalAlpha = Math.max(0, Math.min(1, (time - 1300) / 700));
+            c.globalAlpha = Math.max(0, Math.min(1, (time - 1300) / 700)) * settled;
             c.fillStyle = col.name;
             c.font = 'italic 16px Literata, Georgia, serif';
             stars.forEach(function (s) { c.fillText(s.name || '', s.px + 11, s.py - 8); });
@@ -310,12 +356,13 @@
         var self = this, last = 0;
         if (this.running || still.matches || this.mini) return;
         this.running = true;
+        this.visible = true;
         if (this.begin === null) this.begin = performance.now();
         window.requestAnimationFrame(function frame(now) {
             if (!self.visible || document.hidden) { self.running = false; return; }
             var time = now - self.begin;
             // The lines and a meteor need every frame, sparkling stars do not
-            if (time < 2600 || self.meteor || now - last > 80) {
+            if (time < 2600 || self.meteor || self.morph || now - last > 80) {
                 self.draw(time);
                 last = now;
             }
@@ -338,6 +385,7 @@
     };
 
     var skies = Array.prototype.map.call(document.querySelectorAll('[data-sky]'), function (e) { return new Sky(e); });
+    window.velaRandom = function (text) { return random(seed(text)); };
     if (!skies.length) return;
 
     var sizes = new ResizeObserver(function (entries) {
@@ -354,13 +402,23 @@
             });
         });
     });
+    var names = new MutationObserver(function (changes) {
+        skies.forEach(function (s) {
+            if (!changes.some(function (c) { return c.target === s.element; })) return;
+            s.rename();
+            var head = s.mini ? null : s.element.querySelector('h1');
+            if (head) head.classList.toggle('is-long', s.title.length > (s.element.classList.contains('shop-head') ? 16 : 26));
+        });
+    });
     skies.forEach(function (s) {
         s.resize();
+        names.observe(s.element, { attributes: true, attributeFilter: ['data-sky'] });
         sizes.observe(s.element);
         if (!s.mini) { seen.observe(s.element); s.listen(); }
     });
     function redraw() { skies.forEach(function (s) { s.resize(); }); }
     document.addEventListener('vela:scheme', redraw);
+    document.addEventListener('theme:colors', redraw);
     document.addEventListener('visibilitychange', function () { skies.forEach(function (s) { if (s.visible) s.run(); }); });
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
     if (document.fonts) document.fonts.ready.then(redraw);

@@ -1,0 +1,11 @@
+{# On phones: the three things most visitors want, always under the thumb #}
+{% import 'partials/shop/icons.html.twig' as icon %}
+{% import 'partials/shop/links.html.twig' as link %}
+{% set contact = vela_site.contact %}
+{% if contact.phone or contact.whatsapp or contact.address or contact.map %}
+<nav class="quick-bar" aria-label="{{ 'THEME_VELA.CONTACT'|t }}">
+    {% if contact.phone %}<a href="{{ link.phone(contact.phone) }}">{{ icon.phone() }}{{ 'THEME_VELA.CALL'|t }}</a>{% endif %}
+    {% if contact.whatsapp %}<a href="{{ link.whatsapp(contact.whatsapp) }}">{{ icon.whatsapp() }}{{ 'THEME_VELA.WHATSAPP'|t }}</a>{% endif %}
+    {% if contact.address or contact.map %}<a href="{{ link.map(contact) }}">{{ icon.pin() }}{{ 'THEME_VELA.DIRECTIONS'|t }}</a>{% endif %}
+</nav>
+{% endif %}

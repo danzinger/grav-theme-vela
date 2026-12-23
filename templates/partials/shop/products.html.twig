@@ -1,0 +1,25 @@
+{% import 'partials/shop/icons.html.twig' as icon %}
+{% import 'partials/shop/links.html.twig' as link %}
+{% set products = page.header.products %}
+<section class="shop-part products" id="products">
+    <h2>{{ (products.title ?: 'THEME_VELA.PRODUCTS'|t)|e('html') }}</h2>
+    {% if products.text %}<p class="part-text">{{ products.text|e('html') }}</p>{% endif %}
+    <ul class="goods{{ products.items|length < 4 ? ' is-few' : (products.items|length in [5, 6, 9] ? ' in-threes') }}">
+        {% for item in products.items %}
+        {% if item.name %}
+        {% set photo = item.image ? page.media[item.image] : null %}
+        <li>
+            <span class="sky goods-photo"{% if not photo %} data-sky="{{ item.name|striptags|e('html_attr') }}" data-mini{% endif %}>
+                {% if photo %}{{ photo.cropZoom(900, 1000).quality(78).loading('lazy').html('', item.name|e('html_attr'), 'sky-photo')|raw }}{% else %}<canvas aria-hidden="true"></canvas>{% endif %}
+            </span>
+            <h3>{{ item.name|e('html') }}</h3>
+            {% if item.price %}<p class="price">{{ item.price|e('html') }}</p>{% endif %}
+            {% if item.text %}<p class="goods-text">{{ item.text|e('html') }}</p>{% endif %}
+            {% if products.order and page.header.contact.whatsapp %}
+            <a class="order" href="{{ link.whatsapp(page.header.contact.whatsapp, 'THEME_VELA.HELLO'|t ~ ' ' ~ item.name ~ (item.price ? ' (' ~ item.price ~ ')')) }}">{{ icon.whatsapp() }}{{ 'THEME_VELA.ORDER'|t }}<span class="hidden-text">: {{ item.name|e('html') }}</span></a>
+            {% endif %}
+        </li>
+        {% endif %}
+        {% endfor %}
+    </ul>
+</section>

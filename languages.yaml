@@ -1,18 +1,72 @@
 en:
   THEME_VELA:
     PAGES: Pages
+    START: Start
     PREVIOUS: Previous
     NEXT: Next
     ON_THIS_PAGE: On this page
     LIGHT: Light colours
     DARK: Dark colours
     ERROR: Page not found
+    PRODUCTS: Products
+    JOURNEY: The journey
+    PRICES: Prices
+    GALLERY: Pictures
+    HOURS: Opening hours
+    CONTACT: Contact
+    ORDER: Order on WhatsApp
+    HELLO: 'Hello, I would like:'
+    CALL: Call
+    WRITE: Write on WhatsApp
+    WHATSAPP: WhatsApp
+    DIRECTIONS: Directions
+    EMAIL: Email
+    INSTAGRAM: Instagram
+    CLOSED: closed
+    OPEN_NOW: Open now
+    CLOSED_NOW: Closed now
+    UNTIL: until
+    OPENS_AT: opens at
+    DAY_1: Monday
+    DAY_2: Tuesday
+    DAY_3: Wednesday
+    DAY_4: Thursday
+    DAY_5: Friday
+    DAY_6: Saturday
+    DAY_7: Sunday
 de:
   THEME_VELA:
     PAGES: Seiten
+    START: Start
     PREVIOUS: Zurück
     NEXT: Weiter
     ON_THIS_PAGE: Auf dieser Seite
     LIGHT: Helle Farben
     DARK: Dunkle Farben
     ERROR: Seite nicht gefunden
+    PRODUCTS: Angebot
+    JOURNEY: Die Reise
+    PRICES: Preise
+    GALLERY: Bilder
+    HOURS: Öffnungszeiten
+    CONTACT: Kontakt
+    ORDER: Per WhatsApp bestellen
+    HELLO: 'Hallo, ich möchte gern:'
+    CALL: Anrufen
+    WRITE: Per WhatsApp schreiben
+    WHATSAPP: WhatsApp
+    DIRECTIONS: Route
+    EMAIL: E-Mail
+    INSTAGRAM: Instagram
+    CLOSED: geschlossen
+    OPEN_NOW: Jetzt geöffnet
+    CLOSED_NOW: Jetzt geschlossen
+    UNTIL: bis
+    OPENS_AT: öffnet um
+    DAY_1: Montag
+    DAY_2: Dienstag
+    DAY_3: Mittwoch
+    DAY_4: Donnerstag
+    DAY_5: Freitag
+    DAY_6: Samstag
+    DAY_7: Sonntag

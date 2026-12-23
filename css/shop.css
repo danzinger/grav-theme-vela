@@ -1,0 +1,243 @@
+/*
+ * Colours, top menu and the "Shop window" page of the "Night sky" look.
+ *
+ * Every set of colours is a sky: --vela-sky-top, -mid and -low are the gradient, --sky-line and --sky-halo colour the
+ * constellation, --sky-always: 1 keeps the stars white in the light scheme too.
+ */
+:root {
+    --vela-sky-mid: light-dark(#eaeff8, #080e28);
+    --vela-on-sky: var(--vela-ink);
+    --vela-accent: light-dark(#1d4fc0, #9dbdff);
+    --vela-on-accent: light-dark(#fff, #0a1029);
+}
+:root[data-palette="dawn"] {
+    --vela-paper: light-dark(#fdf7f8, #170f2b); --vela-raised: light-dark(#f5e6ec, #2a1c46); --vela-ink: light-dark(#2b1a45, #f0e4f2);
+    --vela-quiet: light-dark(#735c86, #b7a2c6); --vela-line: light-dark(#e6d0dc, #46315f); --vela-link: light-dark(#a1286a, #ffa8b8); --vela-warm: light-dark(#b23a2c, #ffb08c);
+    --vela-sky-top: #15123c; --vela-sky-mid: #59286f; --vela-sky-low: #b63f5f; --vela-on-sky: #fff; --vela-menu: #1a1238; --vela-spark: #ffb08c;
+    --vela-accent: #ffc27a; --vela-on-accent: #351436;
+    --sky-always: 1; --sky-line: 255,214,190; --sky-halo: 255,190,170; --sky-tints: 255,140,120;190,90,190;110,110,230;255,190,120;
+}
+:root[data-palette="ember"] {
+    --vela-paper: light-dark(#fdf8f5, #1b0b0b); --vela-raised: light-dark(#f6e6de, #331615); --vela-ink: light-dark(#3a1212, #f8e5dc);
+    --vela-quiet: light-dark(#80574e, #c9a296); --vela-line: light-dark(#ead2c7, #56281f); --vela-link: light-dark(#ad2a10, #ffac85); --vela-warm: light-dark(#ad2a10, #ffc36b);
+    --vela-sky-top: #21070d; --vela-sky-mid: #761719; --vela-sky-low: #be3b10; --vela-on-sky: #fff; --vela-menu: #26090d; --vela-spark: #ffc36b;
+    --vela-accent: #ffc94d; --vela-on-accent: #3a1005;
+    --sky-always: 1; --sky-line: 255,214,150; --sky-halo: 255,180,90; --sky-tints: 255,120,50;255,70,40;255,190,80;200,40,60;
+}
+:root[data-palette="sun"] {
+    --vela-paper: light-dark(#fffaf0, #1d1003); --vela-raised: light-dark(#ffeec6, #382006); --vela-ink: light-dark(#3d1b00, #ffeccb);
+    --vela-quiet: light-dark(#80593a, #cfab7d); --vela-line: light-dark(#f0dab0, #5c3a10); --vela-link: light-dark(#a53c00, #ffc14d); --vela-warm: light-dark(#a53c00, #ff9d4d);
+    --vela-sky-top: light-dark(#ff9d1f, #1f0c02); --vela-sky-mid: light-dark(#ffbf33, #5a2402); --vela-sky-low: light-dark(#ffdf70, #9c4a00); --vela-on-sky: light-dark(#3d1b00, #fff); --vela-menu: #3a1700; --vela-spark: #ffc83d;
+    --vela-accent: light-dark(#3d1b00, #ffc83d); --vela-on-accent: light-dark(#fff3d1, #3d1b00);
+    --sky-chart: 92,34,0; --sky-line: 255,222,140; --sky-halo: 255,200,90; --sky-tints: 255,170,40;255,110,20;255,210,90;230,80,20;
+}
+:root[data-palette="rose"] {
+    --vela-paper: light-dark(#fdf6f9, #1e0916); --vela-raised: light-dark(#f7e2eb, #361428); --vela-ink: light-dark(#3d0f28, #fae2ec);
+    --vela-quiet: light-dark(#83526a, #cb9db3); --vela-line: light-dark(#eccbda, #58223f); --vela-link: light-dark(#b01557, #ff9dc3); --vela-warm: light-dark(#b01557, #ffb0a8);
+    --vela-sky-top: #35082b; --vela-sky-mid: #8b1650; --vela-sky-low: #cd3667; --vela-on-sky: #fff; --vela-menu: #300a26; --vela-spark: #ffb3c7;
+    --vela-accent: #ffd3dc; --vela-on-accent: #5a0a35;
+    --sky-always: 1; --sky-line: 255,215,228; --sky-halo: 255,170,200; --sky-tints: 255,100,160;255,150,170;190,70,200;255,180,150;
+}
+:root[data-palette="jade"] {
+    --vela-paper: light-dark(#f4faf7, #06170f); --vela-raised: light-dark(#dff0e8, #0e2c20); --vela-ink: light-dark(#0c3024, #dcf2e7);
+    --vela-quiet: light-dark(#48695b, #94bba8); --vela-line: light-dark(#c3ded1, #1d4a37); --vela-link: light-dark(#08704f, #7fe0b4); --vela-warm: light-dark(#8a5a00, #f3d27a);
+    --vela-sky-top: #031b18; --vela-sky-mid: #07483c; --vela-sky-low: #147a59; --vela-on-sky: #fff; --vela-menu: #04211b; --vela-spark: #f3d27a;
+    --vela-accent: #f6d782; --vela-on-accent: #0c3024;
+    --sky-always: 1; --sky-line: 190,245,215; --sky-halo: 130,235,190; --sky-tints: 40,200,140;60,220,190;150,240,120;40,140,170;
+}
+:root[data-palette="gold"] {
+    --vela-paper: light-dark(#fafaf8, #0e1015); --vela-raised: light-dark(#edede8, #1c1f28); --vela-ink: light-dark(#17191f, #ece8dd);
+    --vela-quiet: light-dark(#63625c, #a5a194); --vela-line: light-dark(#dad8ce, #34363f); --vela-link: light-dark(#7d5a0a, #e6c675); --vela-warm: light-dark(#7d5a0a, #e6c675);
+    --vela-sky-top: #07090f; --vela-sky-mid: #10141f; --vela-sky-low: #232533; --vela-on-sky: #fff; --vela-menu: #0b0d14; --vela-spark: #e6c675;
+    --vela-accent: #e2bf68; --vela-on-accent: #14120a;
+    --sky-always: 1; --sky-line: 230,198,117; --sky-halo: 230,190,100; --sky-tints: 220,180,90;110,120,170;220,180,90;90,100,140;
+}
+:root[data-palette="violet"] {
+    --vela-paper: light-dark(#f8f6fe, #110a26); --vela-raised: light-dark(#e9e3fb, #221646); --vela-ink: light-dark(#1f1145, #e9e2fc);
+    --vela-quiet: light-dark(#635687, #aa9dd0); --vela-line: light-dark(#d6cdf2, #38296a); --vela-link: light-dark(#5a24c4, #c0a4ff); --vela-warm: light-dark(#a51f77, #7de8e0);
+    --vela-sky-top: #100737; --vela-sky-mid: #3f1893; --vela-sky-low: #7a35dc; --vela-on-sky: #fff; --vela-menu: #150a38; --vela-spark: #7de8e0;
+    --vela-accent: #8df2e6; --vela-on-accent: #160a3a;
+    --sky-always: 1; --sky-line: 205,225,255; --sky-halo: 150,220,255; --sky-tints: 120,90,255;220,80,230;70,190,255;150,110,255;
+}
+
+.sky, .journey { background: linear-gradient(var(--vela-sky-top), var(--vela-sky-mid) 55%, var(--vela-sky-low)); }
+.sky-head .page-title, .sky-text { color: var(--vela-on-sky); }
+.vela-night .hamburger-inner, .vela-night .hamburger-inner::before, .vela-night .hamburger-inner::after { background-color: var(--vela-on-sky) !important; }
+.hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Top menu
+------------------------------------------------------------------- */
+.menu-top .slideout-panel { overflow-x: clip; }
+.top-bar { position: absolute; inset: 0 0 auto; z-index: 2; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; min-height: 4.4rem; padding: .7rem clamp(1.25rem, 5vw, 5rem); color: var(--vela-on-sky); font-family: var(--vela-sans); }
+.vela-night .top-bar a { color: inherit; text-decoration: none; }
+.top-name { font-size: 1.35rem !important; font-weight: 500; line-height: 1.15; }
+.top-links { display: flex; align-items: center; gap: .25rem 1.7rem; }
+.top-links a { padding: .5rem 0; font-size: 1.1rem !important; background: linear-gradient(currentColor, currentColor) 0 calc(100% - .4rem) / 0 2px no-repeat; transition: background-size .25s; }
+.top-links a:hover, .top-links a[aria-current] { background-size: 100% 2px; }
+.top-links .scheme-switch { padding: .5rem; margin-right: -.5rem; color: inherit; font-size: 0; }
+.top-links .scheme-switch svg { width: 1.45rem; height: 1.45rem; }
+.top-links .scheme-switch:hover { color: inherit; }
+.has-photo-top .top-bar { color: #fff; }
+@media (min-width: 901px) { .menu-top .toggle-button { display: none; } }
+@media (max-width: 900px) { .top-links { display: none; } .top-bar { justify-content: center; padding-inline: 4.5rem; } .top-name { text-align: center; } }
+
+/* The start page of the demo: name field and starters (without the demo script: a plain list of links) */
+.sky-head.is-home:has(+ .content [data-demo-start]) { min-height: min(62vh, 40rem); min-height: min(62svh, 40rem); }
+.vela-night .content > [data-demo-start] { max-width: none; }
+.vela-night [data-demo-start] > ul:only-child { list-style: none; padding: 0; font-family: var(--vela-sans); font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem); line-height: 1.3; }
+
+/* Buttons
+------------------------------------------------------------------- */
+.shop-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; margin-top: 1.6rem; }
+.vela-night .button { display: inline-flex; align-items: center; gap: .6rem; padding: .8rem 1.35rem; border: 2px solid var(--vela-accent); border-radius: 100px; background: var(--vela-accent); color: var(--vela-on-accent); font-family: var(--vela-sans); font-size: 1.15rem; font-weight: 500; line-height: 1.2; text-decoration: none; transition: translate .2s; }
+.vela-night .button:hover { translate: 0 -2px; }
+.vela-night .button.is-quiet { background: none; border-color: currentColor; color: inherit; }
+.button svg, .order svg, .quick-bar svg { flex: none; width: 1.45rem; height: 1.45rem; }
+.vela-night .open-now { display: flex; align-items: center; gap: .55rem; margin: 0; font-family: var(--vela-sans); font-size: 1.1rem; line-height: 1.3; }
+.vela-night .open-now[hidden] { display: none; }
+.open-now::before { content: ""; flex: none; width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid currentColor; box-sizing: border-box; }
+.open-now.is-open::before { border: 0; background: #57e08d; box-shadow: 0 0 0 4px #57e08d40; }
+
+/* First screen: the name is a constellation, the photo is a planet
+------------------------------------------------------------------- */
+.shop-head { color: var(--vela-on-sky); }
+.shop-head canvas { z-index: 0; pointer-events: none; }
+.shop-head > :is(h1, p, div) { position: relative; z-index: 1; }
+.shop-head .page-title { max-width: 11ch; font-size: clamp(3rem, 1.6rem + 5.6vw, 7rem); text-wrap: balance; }
+.shop-head .page-title.is-long { max-width: 14ch; font-size: clamp(2.5rem, 1.5rem + 4vw, 5.2rem); }
+.planet { position: absolute; z-index: -1; right: -4vw; top: 50%; translate: 0 -50%; width: min(48vw, 88vh); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 1px rgb(var(--sky-halo, 170,195,255), .35), 0 0 9vw rgb(var(--sky-halo, 170,195,255), .45); }
+.planet-photo { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.planet::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, transparent 48%, color-mix(in srgb, var(--vela-sky-top) 62%, transparent) 82%, color-mix(in srgb, var(--vela-sky-top) 88%, transparent)); box-shadow: inset 14px 12px 40px rgb(255 255 255 / .22); }
+@media (prefers-reduced-motion: no-preference) { .planet { animation: planet-rise 1.6s cubic-bezier(.16, .8, .3, 1) both; } }
+@keyframes planet-rise { from { opacity: 0; transform: translate(9%, 14%) scale(.9); } }
+@media (max-width: 760px) {
+    .shop-head.is-home { min-height: 92vh; min-height: 92svh; padding-bottom: 1.75rem; }
+    .planet { width: 86vw; right: -22vw; top: 43%; }
+    .has-planet .sky-text { max-width: 21rem; }
+}
+
+/* The parts of the page
+------------------------------------------------------------------- */
+:root { scroll-padding-top: 1rem; }
+@media (prefers-reduced-motion: no-preference) { :root { scroll-behavior: smooth; } }
+.shop { --side: clamp(1.25rem, 5vw, 5rem); }
+.vela-night .shop-intro { padding-block: clamp(2.5rem, 6vw, 5.5rem) 0; font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); line-height: 1.6; }
+.vela-night .shop-intro > * { max-width: 38rem; }
+.shop-part { padding: clamp(3.25rem, 7vw, 6.5rem) var(--side) 0; }
+.vela-night .shop h2 { margin: 0; font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.6rem); font-weight: 400; line-height: 1.05; letter-spacing: -.015em; }
+.vela-night .shop h3 { margin: 0; font-size: 1.45rem; line-height: 1.2; }
+.vela-night .shop-part p, .vela-night .journey p, .vela-night .shop-end p, .vela-night .shop dl, .vela-night .shop dd { margin: 0; }
+.vela-night .part-text { max-width: 36rem; margin-top: .9rem !important; font-size: 1.15rem; text-wrap: pretty; }
+
+.vela-night .goods { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: 2.75rem clamp(1rem, 2.4vw, 2.25rem); margin: 2.25rem 0 0; padding: 0; list-style: none; }
+.vela-night .goods.is-few { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); max-width: 78rem; }
+.goods li { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; align-content: start; align-items: baseline; margin: 0; }
+.goods-photo { grid-column: 1 / -1; display: block; aspect-ratio: 9 / 10; margin-bottom: .6rem; border-radius: 4px; }
+.goods-photo .sky-photo { z-index: 0; }
+.vela-night .price { font-family: var(--vela-sans); font-size: 1.3rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--vela-link); white-space: nowrap; }
+.vela-night .goods-text { grid-column: 1 / -1; color: var(--vela-quiet); font-size: 1.06rem; line-height: 1.5; }
+.vela-night .order { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: .5rem; margin-top: .4rem; padding: .6rem 1.1rem; border-radius: 100px; background: var(--vela-raised); color: var(--vela-ink); font-family: var(--vela-sans); font-size: 1.05rem; font-weight: 500; line-height: 1.2; text-decoration: none; transition: background-color .2s, color .2s; }
+.vela-night .order:hover { background: var(--vela-link); color: var(--vela-paper); }
+@media (max-width: 560px) {
+    .vela-night .goods:not(.is-few) { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
+    .vela-night .goods:not(.is-few) li { grid-template-columns: 1fr; }
+    .vela-night .goods:not(.is-few) h3 { font-size: 1.2rem; }
+    .vela-night .goods:not(.is-few) .goods-text { font-size: .98rem; }
+    .vela-night .goods:not(.is-few) .order { justify-self: stretch; justify-content: center; padding-inline: .5rem; font-size: .95rem; line-height: 1.15; }
+}
+
+.price-groups { columns: 25rem 2; column-gap: clamp(2.5rem, 7vw, 7rem); max-width: 76rem; margin-top: 2.25rem; }
+.price-group { break-inside: avoid; margin-bottom: 2.75rem; }
+.price-group h3 { margin-bottom: .6rem !important; color: var(--vela-link); }
+.price-line { display: grid; grid-template-columns: 1fr auto; column-gap: .8rem; padding: .6rem 0; }
+.price-line dt { display: flex; align-items: baseline; gap: .7rem; font-size: 1.2rem; line-height: 1.35; }
+.price-line dt::after { content: ""; flex: 1; align-self: flex-end; margin-bottom: .45em; min-width: 1.5rem; height: 3px; background: radial-gradient(circle, var(--vela-quiet) 0 1.1px, transparent 1.5px) 0 50% / 9px 3px repeat-x; }
+.price-line .amount { align-self: end; font-family: var(--vela-sans); font-size: 1.2rem; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.35; }
+.price-line .no-price { grid-column: 1 / -1; }
+.price-line .no-price::after { content: none; }
+.price-line .note { grid-column: 1; color: var(--vela-quiet); font-size: 1.02rem; line-height: 1.45; }
+
+.vela-night .pictures { columns: 3 17rem; column-gap: 1rem; margin: 2.25rem 0 0; padding: 0; list-style: none; }
+.pictures li { break-inside: avoid; margin: 0 0 1rem; }
+.pictures figure { margin: 0 !important; }
+.pictures img { height: auto; border-radius: 4px; }
+@media (max-width: 560px) { .vela-night .pictures { columns: 2; column-gap: .75rem; } .pictures li { margin-bottom: .75rem; } }
+
+/* The journey
+------------------------------------------------------------------- */
+.journey { position: relative; isolation: isolate; margin-top: clamp(3.5rem, 8vw, 7rem); padding: clamp(4rem, 9vw, 8rem) var(--side) clamp(3rem, 6vw, 5rem); color: var(--vela-on-sky); --way: rgb(var(--sky-line, 176,200,255)); }
+:root:not([data-palette]) .journey, :root[data-palette="night"] .journey, :root[data-palette="sun"] .journey { --way: light-dark(rgb(var(--sky-chart, 20,34,74)), rgb(var(--sky-line, 176,200,255))); }
+.journey-sky { position: sticky; top: 0; z-index: -1; display: block; width: calc(100% + 2 * var(--side)); height: 100vh; margin: calc(-1 * clamp(4rem, 9vw, 8rem)) calc(-1 * var(--side)) calc(clamp(4rem, 9vw, 8rem) - 100vh); pointer-events: none; }
+.vela-night .journey .part-text { font-size: 1.25rem; }
+.journey-head { max-width: 46rem; }
+.way-box { position: relative; max-width: 82rem; margin: clamp(2rem, 5vw, 4rem) auto 0; }
+.vela-night .stops { list-style: none; margin: 0; padding: 0; }
+.journey-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.way-ahead { stroke: var(--way); stroke-width: 1; stroke-dasharray: 1 9; stroke-linecap: round; opacity: .5; }
+.way { stroke: var(--way); stroke-width: 2; stroke-linecap: round; }
+.small-star { fill: var(--way); opacity: .8; }
+.comet-head { fill: var(--vela-on-sky); }
+.comet-glow { fill: var(--way); opacity: .28; }
+.stop { position: relative; box-sizing: border-box; margin: 0; }
+.star { position: absolute; left: var(--star-x, 1.5rem); top: var(--star-y, 1.25rem); width: 13px; height: 13px; translate: -50% -50%; border-radius: 50%; background: var(--vela-on-sky); scale: .5; transition: scale .5s cubic-bezier(.2, 1.9, .4, 1); }
+.star::before { content: ""; position: absolute; inset: -24px; border-radius: 50%; background: radial-gradient(circle, var(--way), transparent 68%); opacity: 0; transition: opacity .6s; }
+.is-lit .star { scale: 1; }
+.is-lit .star::before { opacity: .5; }
+.vela-night .when { font-family: var(--vela-sans); font-size: 1.15rem; line-height: 1.3; }
+.vela-night .stop h3 { margin: .15rem 0 .6rem; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.5rem); font-weight: 400; line-height: 1.1; }
+.vela-night .stop p { text-wrap: pretty; }
+.stop-photo img { width: 100%; height: auto; border-radius: 4px; }
+.has-journey .stop-text, .has-journey .stop-photo { transition: opacity .7s, translate .9s cubic-bezier(.16, .8, .3, 1); }
+.has-journey .stop:not(.is-lit) .stop-text { opacity: .62; }
+.has-journey .stop:not(.is-lit) .stop-photo { opacity: .4; }
+@media (min-width: 761px) {
+    .stop { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18rem; align-items: center; min-height: 25rem; padding: 1.5rem 0 3.5rem; }
+    .stop.no-photo { min-height: 13rem; }
+    .stop-text { grid-area: 1 / 1; text-align: right; }
+    .stop-photo { grid-area: 1 / 2; }
+    .stop:nth-child(even) .stop-text { grid-area: 1 / 2; text-align: left; }
+    .stop:nth-child(even) .stop-photo { grid-area: 1 / 1; }
+}
+@media (min-width: 761px) and (max-width: 1050px) { .stop { column-gap: 11rem; } }
+@media (min-width: 1100px) { .goods.in-threes { grid-template-columns: repeat(3, 1fr) !important; max-width: 82rem; } }
+@media (max-width: 760px) {
+    .stop { padding: 0 0 3.25rem 3.6rem; }
+    .stop-photo { margin-top: 1rem; }
+}
+.whole-way { max-width: 74rem; margin: clamp(2rem, 5vw, 4rem) auto 0; }
+.whole-way svg { display: block; width: 100%; height: auto; overflow: visible; }
+.whole-way .way { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .5s ease-out; }
+.is-complete .whole-way .way { stroke-dashoffset: 0; }
+.whole-star { fill: var(--vela-on-sky); }
+.whole-way text { font-size: 16px; fill: var(--vela-on-sky); font-family: var(--vela-sans); text-anchor: middle; }
+@media (max-width: 760px) { .whole-way text { display: none; } .whole-way { margin-inline: -.5rem; } .whole-way .way { stroke-width: 4; } .whole-star { scale: 1.8; transform-box: fill-box; transform-origin: center; } }
+
+/* Hours, contact and the name once more
+------------------------------------------------------------------- */
+.shop-end { margin-top: clamp(4rem, 9vw, 8rem); padding: clamp(3rem, 6vw, 5.5rem) var(--side) 0; color: var(--vela-on-sky); }
+.journey + .shop-end { margin-top: 0; background: var(--vela-sky-low); }
+.end-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 3rem clamp(2.5rem, 8vw, 8rem); max-width: 72rem; }
+.vela-night .shop-end h2 { margin-bottom: 1.1rem; font-size: clamp(1.8rem, 1.5rem + 1.2vw, 2.5rem); }
+.hours .open-now { margin-bottom: .9rem !important; }
+.hours dl > div { display: flex; justify-content: space-between; gap: 1.5rem; padding: .5rem 0; font-family: var(--vela-sans); font-size: 1.15rem; font-variant-numeric: tabular-nums; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.hours .is-today { font-weight: 600; }
+.vela-night .hours > p:last-child { margin-top: .8rem; }
+.vela-night .shop-end address { font-style: normal; font-size: 1.2rem; }
+.vela-night .shop-end .reach-lines { display: grid; justify-items: start; gap: .3rem; margin-top: .9rem; }
+.vela-night .shop-end a:not(.button) { color: inherit; font-family: var(--vela-sans); font-size: 1.2rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.vela-night .shop-end a:not(.button):hover { text-decoration-thickness: 2px; }
+.vela-night .end-name { margin: clamp(2.5rem, 6vw, 5rem) 0 0 -.05em !important; padding-bottom: 1.5rem; font-family: var(--vela-sans); font-size: clamp(2.6rem, 11vw, 10rem); line-height: 1; letter-spacing: -.03em; opacity: .22; overflow-wrap: anywhere; }
+
+/* On phones: call, write, find us
+------------------------------------------------------------------- */
+.quick-bar { display: none; }
+@media (max-width: 760px) {
+    .quick-bar { position: fixed; inset: auto 0 0; z-index: 5; display: flex; background: var(--vela-menu); padding-bottom: env(safe-area-inset-bottom); }
+    .vela-night .quick-bar a { flex: 1; display: grid; justify-items: center; gap: .2rem; padding: .6rem .25rem .55rem; color: #fff; font-family: var(--vela-sans); font-size: .95rem; line-height: 1.2; text-decoration: none; }
+    .quick-bar a:active { background: #ffffff1f; }
+    .slideout-open .quick-bar { display: none; }
+    .vela-night:has(.quick-bar) .slideout-panel { padding-bottom: 4rem; }
+    .vela-night:has(.quick-bar) .slideout-panel { background-color: var(--vela-sky-low); }
+    .vela-night .shop { background: var(--vela-paper); }
+}
+@media print { .quick-bar, .top-links, .journey-sky, .order { display: none !important; } }

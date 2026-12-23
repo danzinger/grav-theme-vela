@@ -2,7 +2,8 @@
 {% set below = page.home and page.children.visible.count == 0 ? pages.children.visible : page.children.visible %}
 {% if page.header.tiles is not same as(false) and below|length > (page.home ? 1 : 0) %}
 <ul class="tiles">
-    {% for p in below if p.path != page.path %}
+    {% for p in below %}
+        {% if p.path != page.path %}
         {% set photo = p.header.header_image ? p.media[p.header.header_image] : null %}
         <li>
             <a href="{{ p.routable ? p.url : (p.children.visible.first.url ?: p.url) }}">
@@ -13,6 +14,7 @@
                 {% if p.header.header_text %}<span class="tile-text">{{ p.header.header_text }}</span>{% endif %}
             </a>
         </li>
+        {% endif %}
     {% endfor %}
 </ul>
 {% endif %}

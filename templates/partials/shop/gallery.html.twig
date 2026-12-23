@@ -1,0 +1,9 @@
+{% set gallery = page.header.gallery %}
+<section class="shop-part gallery" id="gallery">
+    <h2>{{ (gallery.title ?: 'THEME_VELA.GALLERY'|t)|e('html') }}</h2>
+    <ul class="pictures">
+        {% for item in gallery.items %}
+        {% if item.image and page.media[item.image] %}<li><figure>{{ page.media[item.image].cropResize(1200, 1600).quality(80).loading('lazy').html('', item.text|e('html_attr'))|raw }}{% if item.text %}<figcaption>{{ item.text|e('html') }}</figcaption>{% endif %}</figure></li>{% endif %}
+        {% endfor %}
+    </ul>
+</section>

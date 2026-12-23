@@ -1,0 +1,20 @@
+{# The first screen of a shop: its name as a constellation, its photo as a planet #}
+{% import 'partials/shop/icons.html.twig' as icon %}
+{% import 'partials/shop/links.html.twig' as link %}
+{% set photo = page.header.header_image ? page.media[page.header.header_image] : null %}
+{% set contact = page.header.contact %}
+{% set title = page.title %}
+<header class="sky sky-head shop-head is-home{{ photo ? ' has-planet' }}" data-sky="{{ title|striptags|e('html_attr') }}" data-site-art="data-sky"{% if photo %} data-planet{% endif %}>
+    {% if photo %}<span class="planet">{{ photo.cropZoom(1100, 1100).quality(80).html('', page.header.header_alt|default(''), 'planet-photo')|raw }}</span>{% endif %}
+    <canvas aria-hidden="true"></canvas>
+    <h1 class="page-title{{ title|striptags|length > 16 ? ' is-long' }}" data-site-name>{{ title|e('html') }}</h1>
+    {% if page.header.header_text %}<p class="sky-text">{{ page.header.header_text|e('html') }}</p>{% endif %}
+    <div class="shop-actions">
+        {% if contact.whatsapp %}<a class="button" href="{{ link.whatsapp(contact.whatsapp) }}">{{ icon.whatsapp() }}{{ 'THEME_VELA.WRITE'|t }}</a>
+        {% elseif contact.phone %}<a class="button" href="{{ link.phone(contact.phone) }}">{{ icon.phone() }}{{ 'THEME_VELA.CALL'|t }}</a>
+        {% elseif vela_site.links|length %}
+            <a class="button" href="{{ vela_site.links[0].url }}">{{ vela_site.links[0].title|e('html') }}</a>
+        {% endif %}
+        {% include 'partials/shop/open-now.html.twig' with { hours: page.header.hours } %}
+    </div>
+</header>

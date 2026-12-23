@@ -2,6 +2,12 @@
 ##  12/23/2026
 
 1. [](#new)
+    * New page type "Shop window": products with an order button for WhatsApp, price list, timeline, pictures, opening hours with "Open now", contact. Every part is a form in the admin
+    * The timeline draws itself from star to star while you scroll
+    * Eight sets of colours, light and dark: Midnight, Dawn, Ember, Sun, Rose, Jade, Gold, Violet
+    * Menu at the top for small sites, with links to the parts of the page
+    * On phones: call, WhatsApp and directions at the bottom of the screen
+    * `mini_site: true` turns a page and its subpages into a site of its own
     * New look "Night sky": every page gets its own constellation, drawn from the letters of its title
     * Photo, text and credit in the header of a page (`header_image`, `header_text`, `header_credit`), with fields in the admin
     * Light and dark, like the visitor's device, with a switch in the menu

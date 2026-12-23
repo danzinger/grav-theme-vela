@@ -1,0 +1,14 @@
+{# "Shop window": everything a small business needs on one page. Only the parts that are filled in appear #}
+{% extends 'partials/page.html.twig' %}
+{% block sky_header %}{% include 'partials/shop/header.html.twig' %}{% endblock %}
+{% block main %}
+    {% if config.theme.look == 'classic' %}<div class="content"><h1 class="page-title">{{ page.title|e('html') }}</h1><hr class="header-hr">{% endif %}
+    <div class="shop">
+        {% if page.content|striptags|trim %}<div class="content shop-intro">{{ page.content|raw }}</div>{% endif %}
+        {% for part in ['products', 'journey', 'prices', 'gallery'] %}
+            {% if attribute(page.header, part).items %}{% include 'partials/shop/' ~ part ~ '.html.twig' %}{% endif %}
+        {% endfor %}
+        {% if page.header.contact or page.header.hours.items %}{% include 'partials/shop/contact.html.twig' %}{% endif %}
+    </div>
+    {% if config.theme.look == 'classic' %}</div>{% endif %}
+{% endblock %}

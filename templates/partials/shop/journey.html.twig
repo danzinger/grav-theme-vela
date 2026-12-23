@@ -1,0 +1,26 @@
+{# The timeline: a constellation that draws itself from star to star while you scroll (js/shop.js) #}
+{% set journey = page.header.journey %}
+<section class="journey" id="journey" data-journey="{{ (journey.title ?: page.title)|e('html_attr') }}">
+    <canvas class="journey-sky" aria-hidden="true"></canvas>
+    <div class="journey-head">
+        <h2>{{ (journey.title ?: 'THEME_VELA.JOURNEY'|t)|e('html') }}</h2>
+        {% if journey.text %}<p class="part-text">{{ journey.text|e('html') }}</p>{% endif %}
+    </div>
+    <div class="way-box"><ol class="stops">
+        {% for item in journey.items %}
+        {% if item.title %}
+        {% set photo = item.image ? page.media[item.image] : null %}
+        <li class="stop{{ photo ? '' : ' no-photo' }}">
+            <span class="star" aria-hidden="true"></span>
+            <div class="stop-text">
+                {% if item.when %}<p class="when">{{ item.when|e('html') }}</p>{% endif %}
+                <h3>{{ item.title|e('html') }}</h3>
+                {% if item.text %}<p>{{ item.text|e('html')|nl2br }}</p>{% endif %}
+            </div>
+            {% if photo %}<div class="stop-photo">{{ photo.cropZoom(1000, 760).quality(78).loading('lazy').html('', item.title|e('html_attr'))|raw }}</div>{% endif %}
+        </li>
+        {% endif %}
+        {% endfor %}
+    </ol></div>
+    <div class="whole-way" aria-hidden="true"></div>
+</section>

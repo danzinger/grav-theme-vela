@@ -7,7 +7,11 @@
             <div class="hamburger-inner"></div>
         </div>
     </div>
-    {% if night %}{% include 'partials/sky-header.html.twig' %}{% endif %}
+    {% if night %}
+        {% if vela_site.menu == 'top' %}{% include 'partials/top-bar.html.twig' %}{% endif %}
+        {% block sky_header %}{% include 'partials/sky-header.html.twig' %}{% endblock %}
+    {% endif %}
+    {% block main %}
     <div class="content">
         {% if night %}
         <nav class="on-this-page" aria-labelledby="on-this-page" hidden><strong id="on-this-page">{{ 'THEME_VELA.ON_THIS_PAGE'|t }}</strong><ol></ol></nav>
@@ -21,4 +25,5 @@
             {% include 'partials/neighbours.html.twig' %}
         {% endif %}
     </div>
+    {% endblock %}
 {% endblock %}

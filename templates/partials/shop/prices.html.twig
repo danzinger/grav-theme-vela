@@ -1,0 +1,25 @@
+{% set prices = page.header.prices %}
+<section class="shop-part prices" id="prices">
+    <h2>{{ (prices.title ?: 'THEME_VELA.PRICES'|t)|e('html') }}</h2>
+    {% if prices.text %}<p class="part-text">{{ prices.text|e('html') }}</p>{% endif %}
+    {% set open = false %}
+    {% set last = '' %}
+    <div class="price-groups">
+        {% for item in prices.items %}
+        {% if item.name %}
+            {% if not open or (item.group and item.group != last) %}
+                {% if open %}</dl></div>{% endif %}
+                <div class="price-group">{% if item.group %}<h3>{{ item.group|e('html') }}</h3>{% endif %}<dl>
+                {% set open = true %}
+                {% set last = item.group %}
+            {% endif %}
+            <div class="price-line">
+                <dt{% if not item.price %} class="no-price"{% endif %}>{{ item.name|e('html') }}</dt>
+                {% if item.price %}<dd class="amount">{{ item.price|e('html') }}</dd>{% endif %}
+                {% if item.text %}<dd class="note">{{ item.text|e('html') }}</dd>{% endif %}
+            </div>
+        {% endif %}
+        {% endfor %}
+        {% if open %}</dl></div>{% endif %}
+    </div>
+</section>
