@@ -35,8 +35,15 @@ slideout
     });
 
 // Toggle button
-$('.toggle-button').on('click', function() {
+$('.toggle-button').on('click', function(eve) {
     slideout.toggle();
+    //opened with keyboard or screen reader (no mouse or touch, so detail is 0): continue in the menu, it comes
+    //before the button in the page. Wait until it is open, otherwise screen readers jump back to the button
+    if (eve.originalEvent && eve.originalEvent.detail === 0 && slideout.isOpen()) {
+        slideout.once('open', function() {
+            if (slideout.isOpen()) $('#menu a').first().trigger('focus');
+        });
+    }
 });
 
 //make the toggle button (a div) usable with keyboard and screen reader
@@ -45,9 +52,7 @@ $('div.toggle-button')
     .on('keydown', function(eve) {
         if (eve.key !== 'Enter' && eve.key !== ' ') return;
         eve.preventDefault();
-        slideout.toggle();
-        //the menu comes before the button in the page, so continue there
-        if (slideout.isOpen()) $('#menu a').first().trigger('focus');
+        this.click();
     });
 
 //Uncomment to have the menu opend on page load. For developing...

@@ -1,3 +1,13 @@
+# v1.3.1
+##  12/23/2026
+
+1. [](#bugfix)
+    * Grav 2: saving the theme settings in the admin switched off the logo
+    * Grav 2: uploading a logo in the admin did not work
+    * Theme updates no longer overwrite `css-compiled/custom.css`. The file is not included anymore, just create it if you need it
+    * Screen readers: the focus stays in the menu after opening it, and pages without subpages are no longer announced as collapsed
+    * Grav 2: the label of the hamburger animation setting showed HTML code
+
 # v1.3.0
 ##  12/23/2026
 
