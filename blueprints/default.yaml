@@ -9,16 +9,14 @@ form:
       type: tabs
       active: 1
       fields:
-        vela:
-          type: tab
-          title: Header
+        content:
           fields:
             header.header_image:
               type: filepicker
               folder: 'self@'
               preview_images: true
-              label: Photo
-              help: A picture of this page for the header. Without one, Vela draws a constellation from the title.
+              label: Big photo
+              help: Upload a photo above, then choose it here. Without one, Vela draws the sky from your title.
               accept:
                 - .jpg
                 - .jpeg
@@ -27,18 +25,36 @@ form:
             header.header_text:
               type: textarea
               rows: 2
-              label: Text below the title
-              help: One or two sentences. They also appear on the tile of this page.
+              label: Sentence under the title
+            header.palette:
+              type: select
+              label: Colours of this page
+              default: ''
+              options:
+                '': Like the rest of the site
+                night: Midnight
+                dawn: Dawn
+                ember: Ember
+                sun: Sun
+                rose: Rose
+                jade: Jade
+                gold: Gold
+                violet: Violet
+                own: Your own colour
+        vela:
+          type: tab
+          title: More
+          fields:
+            header.header_alt:
+              type: text
+              label: What the photo shows
+              help: For visitors who cannot see it
             header.header_credit:
               type: text
               label: Photo credit
-            header.header_alt:
-              type: text
-              label: Description of the photo
-              help: For visitors who cannot see the photo. Leave it empty if the photo is only decoration.
             header.tiles:
               type: toggle
-              label: Show subpages as tiles
+              label: Show the pages below as tiles
               default: 1
               highlight: 1
               options:

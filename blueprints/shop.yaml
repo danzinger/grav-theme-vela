@@ -10,44 +10,9 @@ form:
       active: 1
       fields:
         vela:
-          unset@: true
-        shop_top:
-          type: tab
-          title: First screen
           fields:
-            header.header_text:
-              type: textarea
-              label: One sentence below the name
-              rows: 2
-              help: What you do and what makes it special
-            header.header_image:
-              type: filepicker
-              label: Your best photo
-              help: It appears as a round planet next to the name. Upload it below, then choose it here.
-              folder: 'self@'
-              preview_images: true
-              accept:
-                - .jpg
-                - .jpeg
-                - .png
-                - .webp
-            header.header_alt:
-              type: text
-              label: What the photo shows
-              help: For visitors who cannot see it
-            header.palette:
-              type: select
-              label: Colours
-              options:
-                '': Like the rest of the site
-                night: Midnight
-                dawn: Dawn
-                ember: Ember
-                sun: Sun
-                rose: Rose
-                jade: Jade
-                gold: Gold
-                violet: Violet
+            header.tiles:
+              unset@: true
         shop_goods:
           type: tab
           title: Products

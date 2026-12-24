@@ -1,6 +1,10 @@
 enabled: true
 look: night
-palette: night
+palette: dawn
+own_color: '#b63f5f'
+start_page: true
+add_page: ''
+add_page_start: false
 menu_position: auto
 scheme: auto
 title_in_menu: ''
@@ -8,8 +12,8 @@ use_logo: true
 logo_size: 55
 size_dimension: 0
 hamburger_animation: hamburger--spin
-parents_routable: '0'
-desktop_mode: '1'
+parents_routable: false
+desktop_mode: true
 desktop_min_width: 1200
 notice:
     yellow: Info

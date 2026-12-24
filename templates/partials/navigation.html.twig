@@ -1,9 +1,4 @@
-{% set logo = config.theme.custom_logo %}
-{% if logo %}
-  {% set logo = (logo|first).name %}
-{% else %}
-  {% set logo = "default-logo.svg" %}
-{% endif %}
+{% set own_logo = config.theme.custom_logo|first %}
 {% set night = config.theme.look != 'classic' %}
 {% set brand = config.theme.title_in_menu %}
 {# Without a title and a logo of your own the menu shows the name of your site #}
@@ -12,7 +7,7 @@
     <a href="{{ vela_site.mini ? vela_site.mini.url : (base_url == '' ? '/' : base_url) }}" class="sidebar-brand">
       {% if config.theme.use_logo and (not night or config.theme.custom_logo or vela_site.menu != 'top') %}
         <img
-          src="{{url('theme://images')}}/{{logo}}"
+          src="{{ own_logo ? url(own_logo.path) : url('theme://images/default-logo.svg') }}"
           style="object-fit: contain;
             {% if not config.theme.size_dimension %}
               width:{{config.theme.logo_size}}px;

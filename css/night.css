@@ -98,11 +98,10 @@ body.vela-night { font-family: var(--vela-serif); font-size: 1.125rem; line-heig
 .vela-night math { font-size: 1.15em; font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", var(--vela-serif); }
 .vela-night math mi { font-family: var(--vela-serif); font-style: italic; text-transform: none; }
 .vela-night math[display="block"] { margin: 1.2rem 0; padding: .4rem 0; overflow-x: auto; overflow-y: hidden; }
-.vela-night details { margin: 1.5rem 0; padding: .9rem 1.2rem; border: 1px solid var(--vela-line); border-radius: 4px; }
 .vela-night .content details { margin: 1.5rem 0; padding: 1rem 0; border-block: 1px solid var(--vela-line); }
 .vela-night .content summary { font-family: var(--vela-sans); font-size: 1.1rem; font-weight: 500; color: var(--vela-link); cursor: pointer; }
 .vela-night .content details[open] > summary { margin-bottom: 1rem; }
-.vela-night details > :last-child { margin-bottom: 0; }
+.vela-night .content details > :last-child { margin-bottom: 0; }
 
 .vela-night .toc-page { font-family: var(--vela-sans); font-size: 1.15rem; }
 .vela-night .toc-page ol { font-weight: 400; padding-left: 1.6rem; }
@@ -166,10 +165,19 @@ body.vela-night { font-family: var(--vela-serif); font-size: 1.125rem; line-heig
 .vela-night .notices.yellow { --notice: light-dark(#a06a00, #ffd27a); }
 .vela-night .notices.red { --notice: light-dark(#bb2b2b, #ff9a94); }
 .vela-night .notices.green { --notice: light-dark(#23763c, #8fdca4); }
-.vela-night .notices p { border: 0; padding: .9rem 1.2rem; }
+.vela-night .notices p { border: 0; padding: .9rem 1.2rem; background: none; color: var(--vela-ink); }
 .vela-night .notices p::before { content: none; }
 .vela-night .notices p::after { position: static; display: none; }
 .vela-night .notices p:first-child::before { content: var(--notice-word, ""); position: static; display: block; width: auto !important; height: auto !important; margin-bottom: .15rem; font-family: var(--vela-sans); font-size: 1.05rem; font-weight: 600; color: var(--notice); }
+
+/* The hint boxes of Grav 2 (github-markdown-alerts) look the same */
+.vela-night .md-alert { --notice: light-dark(#2563c9, #9dbdff); margin: 1.75rem 0; padding: .9rem 1.2rem; border-left: 4px solid var(--notice); border-radius: 4px; background: color-mix(in srgb, var(--notice) 11%, var(--vela-paper)); }
+.vela-night .md-alert--tip { --notice: light-dark(#23763c, #8fdca4); }
+.vela-night .md-alert--important { --notice: light-dark(#6d3fc4, #c6a8ff); }
+.vela-night .md-alert--warning { --notice: light-dark(#a06a00, #ffd27a); }
+.vela-night .md-alert--caution { --notice: light-dark(#bb2b2b, #ff9a94); }
+.vela-night .md-alert .md-alert-title { margin: 0 0 .15rem; font-family: var(--vela-sans); font-size: 1.05rem; font-weight: 600; color: var(--notice); fill: currentColor; }
+.vela-night .md-alert p:last-child { margin-bottom: 0; }
 
 /* Menu: subpages hang on a line like the stars of a constellation
 ------------------------------------------------------------------- */

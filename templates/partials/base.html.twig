@@ -2,11 +2,12 @@
 {% set night = config.theme.look != 'classic' %}
 {% set scheme = config.theme.scheme in ['light', 'dark'] ? config.theme.scheme : 'light dark' %}
 <!DOCTYPE html>
-<html lang="{{ grav.language.getActive ?: theme_config.default_lang ?: config.site.default_lang ?: 'en' }}"{% if night %} data-palette="{{ vela_site.palette|default('night') }}"{% endif %}>
+<html lang="{{ grav.language.getActive ?: theme_config.default_lang ?: config.site.default_lang ?: 'en' }}"{% if night %} data-palette="{{ vela_site.palette|default('dawn') }}"{% endif %}>
     <head>
     {% block head %}
         <meta charset="utf-8" />
-        <title>{% if header.title and header.title != (vela_site.mini ? vela_site.name : site.title) %}{{ header.title|e('html') }} | {% endif %}{{ (vela_site.mini ? vela_site.name : site.title)|e('html') }}</title>
+        {% set site_name = vela_site.name ?: site.title %}
+        <title>{% if header.title and not (night and page.home and header.title|lower == 'home') and header.title != site_name %}{{ header.title|e('html') }} | {% endif %}{{ site_name|e('html') }}</title>
 
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,7 +34,8 @@
             {% if night %}
                 {% do assets.addJs('theme://js/night.js', {group: 'bottom'}) %}
                 {% do assets.addJs('theme://js/sky.js', {group: 'bottom'}) %}
-                {% if page.template == 'shop' %}{% do assets.addJs('theme://js/shop.js', {group: 'bottom'}) %}{% endif %}
+                {% if vela_site.is_start %}{% do assets.addJs('theme://js/planet.js', {group: 'bottom'}) %}{% endif %}
+                {% if page.template == 'shop' or vela_site.is_start %}{% do assets.addJs('theme://js/shop.js', {group: 'bottom'}) %}{% endif %}
             {% else %}
                 {% do assets.addJs('jquery', 100) %}
                 {% do assets.addJs('theme://js/vendor/metismenu/metismenu.min.js', {group: 'bottom'}) %}
@@ -43,9 +45,10 @@
         {% endblock %}
         {{ assets.js()|raw }}
         {% include 'partials/settings.css.html.twig' %}
+        {% if vela_site.colours %}<style>:root[data-palette="own"]{{ '{' }}{{ vela_site.colours|raw }}{{ '}' }}</style>{% endif %}
     {% endblock head%} 
     </head>
-    <body{% if night %} class="vela-night menu-{{ vela_site.menu|default('side') }}{{ page.template == 'shop' ? ' is-shop' }}"{% endif %}>
+    <body{% if night %} class="vela-night menu-{{ vela_site.menu|default('side') }}{{ page.template == 'shop' ? ' is-shop' }}{{ vela_site.is_start ? ' is-start-page' }}"{% endif %}>
     {% block header %}
         {% block header_navigation %}
         <div class="main-nav{% if night %} slideout-menu{% endif %}" id="menu"{% if night %} popover{% endif %}>

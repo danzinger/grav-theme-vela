@@ -1,0 +1,105 @@
+{# The start page: the text of the page, set as a website (classes/Start.php) #}
+{% extends 'partials/page.html.twig' %}
+{% import _self as make %}
+
+{% macro picture(photo, width, height, class) %}
+    {% if photo.medium %}{{ photo.medium.cropZoom(width, height).quality(80).html('', photo.alt, class)|raw }}
+    {% else %}<img class="{{ class }}" src="{{ photo.src|e('html_attr') }}" alt="{{ photo.alt|e('html_attr') }}">{% endif %}
+{% endmacro %}
+
+{% macro parts(section) %}
+    {% import _self as make %}
+    {% if section.kind == 'cards' %}
+        {% set many = section.items|length %}
+        <ul class="goods cards{{ many < 4 ? ' is-few' : (many in [5, 6, 9] ? ' in-threes') }}">
+            {% for item in section.items %}
+            <li>
+                <span class="sky goods-photo"{% if not item.photo %} data-sky="{{ item.name|e('html_attr') }}" data-mini{% endif %}>
+                    {% if item.photo %}{{ make.picture(item.photo, 900, 720, 'sky-photo') }}{% else %}<canvas aria-hidden="true"></canvas>{% endif %}
+                </span>
+                <h3>{{ item.title|raw }}</h3>
+                {% if item.text %}<div class="goods-text">{{ item.text|raw }}</div>{% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    {% elseif section.kind == 'steps' %}
+        <div class="way-box"><ol class="stops">
+            {% for item in section.items %}
+            <li class="stop{{ item.photo or item.code ? '' : ' no-photo' }}">
+                <span class="star" aria-hidden="true"></span>
+                <div class="stop-text">
+                    {% if item.title %}<p class="when">{{ loop.index }}</p><h3>{{ item.title|raw }}</h3>
+                    {% else %}<h3 class="step-number">{{ loop.index }}</h3>{% endif %}
+                    {{ item.text|raw }}
+                </div>
+                {% if item.photo %}<div class="stop-photo">{{ make.picture(item.photo, 1000, 760, '') }}</div>
+                {% elseif item.code %}<div class="stop-photo">{{ item.code|raw }}</div>{% endif %}
+            </li>
+            {% endfor %}
+        </ol></div>
+        <div class="whole-way" aria-hidden="true"></div>
+    {% endif %}
+{% endmacro %}
+
+{% block sky_header %}
+    {% set start = vela_start(page) %}
+    {% set photo = page.header.header_image ? page.media[page.header.header_image] : null %}
+    {% set title = start.title ?: (page.title|lower == 'home' ? (vela_site.name ?: site.title) : page.title)|e('html') %}
+    {% set text = page.header.header_text ? page.header.header_text|e('html') : start.text ?: (start.title ? '' : (site.description ?: site.metadata.description)|e('html')) %}
+    {% set plain = title|striptags|length %}
+    <header class="sky sky-head shop-head is-home is-start has-planet" data-sky="{{ title|striptags|e('html_attr') }}" data-planet>
+        <span class="planet{{ photo or start.photo ? '' : ' is-drawn' }}">
+            {% if photo %}{{ photo.cropZoom(1100, 1100).quality(80).html('', page.header.header_alt|default(''), 'planet-photo')|raw }}
+            {% elseif start.photo %}{{ make.picture(start.photo, 1100, 1100, 'planet-photo') }}
+            {% else %}<canvas data-planet-of="{{ title|striptags|e('html_attr') }}" aria-hidden="true"></canvas>{% endif %}
+        </span>
+        <canvas aria-hidden="true"></canvas>
+        <h1 class="page-title{{ plain > 40 ? ' is-long is-very-long' : (plain > 16 ? ' is-long') }}">{{ title|raw }}</h1>
+        {% if text %}<p class="sky-text">{{ text|raw }}</p>{% endif %}
+        {% set first = start.sections|first %}
+        {% if first and first.name|length < 32 %}<div class="shop-actions"><a class="button" href="#{{ first.id }}">{{ first.name|e('html') }}</a></div>{% endif %}
+        {% if photo and page.header.header_credit %}<p class="sky-credit">{{ page.header.header_credit }}</p>{% endif %}
+    </header>
+{% endblock %}
+
+{% block main %}
+    {% set start = vela_start(page) %}
+    <div class="shop start">
+        {% if start.intro %}
+        <div class="content shop-intro">{{ start.intro.before|raw }}</div>
+        {% if start.intro.items %}<section class="{{ start.intro.kind == 'steps' ? 'journey' : 'shop-part' }}"{% if start.intro.kind == 'steps' %} data-journey="{{ page.title|e('html_attr') }}"{% endif %}>{{ make.parts(start.intro) }}</section>{% endif %}
+        {% if start.intro.after %}<div class="content shop-intro">{{ start.intro.after|raw }}</div>{% endif %}
+        {% endif %}
+
+        {% set side = 0 %}
+        {% for section in start.sections %}
+        {% if section.kind == 'steps' %}
+        <section class="journey" id="{{ section.id|e('html_attr') }}" data-journey="{{ section.name|e('html_attr') }}">
+            <canvas class="journey-sky" aria-hidden="true"></canvas>
+            <div class="journey-head"><h2>{{ section.title|raw }}</h2>{% if section.before %}<div class="part-text">{{ section.before|raw }}</div>{% endif %}</div>
+            {{ make.parts(section) }}
+        </section>
+        {% if section.after %}<div class="content after-part">{{ section.after|raw }}</div>{% endif %}
+        {% elseif section.kind == 'cards' %}
+        <section class="shop-part" id="{{ section.id|e('html_attr') }}">
+            <h2>{{ section.title|raw }}</h2>
+            {% if section.before %}<div class="content part-text">{{ section.before|raw }}</div>{% endif %}
+            {{ make.parts(section) }}
+        </section>
+        {% if section.after %}<div class="content after-part">{{ section.after|raw }}</div>{% endif %}
+        {% else %}
+        {% set side = side + 1 %}
+        <section class="split{{ side is even ? ' is-turned' }}" id="{{ section.id|e('html_attr') }}">
+            <div class="split-text"><h2>{{ section.title|raw }}</h2><div class="content">{{ section.before|raw }}</div></div>
+            <div class="sky split-art"{% if not section.photo %} data-sky="{{ section.name|e('html_attr') }}" data-tile{% endif %}>
+                {% if section.photo %}{{ make.picture(section.photo, 1200, 1000, 'sky-photo') }}{% else %}<canvas aria-hidden="true"></canvas>{% endif %}
+            </div>
+        </section>
+        {% endif %}
+        {% endfor %}
+
+        {% set tiles %}{% include 'partials/tiles.html.twig' %}{% endset %}
+        {% if tiles|trim %}<div class="content start-tiles">{{ tiles|raw }}</div>{% endif %}
+        <footer class="sky shop-end"><p class="end-name">{{ vela_site.name|e('html') }}</p></footer>
+    </div>
+{% endblock %}

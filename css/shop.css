@@ -71,6 +71,7 @@
 .top-bar { position: absolute; inset: 0 0 auto; z-index: 2; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; min-height: 4.4rem; padding: .7rem clamp(1.25rem, 5vw, 5rem); color: var(--vela-on-sky); font-family: var(--vela-sans); }
 .vela-night .top-bar a { color: inherit; text-decoration: none; }
 .top-name { font-size: 1.35rem !important; font-weight: 500; line-height: 1.15; }
+.top-name img { max-height: 3rem; max-width: 12rem; margin-right: .6rem; vertical-align: middle; }
 .top-links { display: flex; align-items: center; gap: .25rem 1.7rem; }
 .top-links a { padding: .5rem 0; font-size: 1.1rem !important; background: linear-gradient(currentColor, currentColor) 0 calc(100% - .4rem) / 0 2px no-repeat; transition: background-size .25s; }
 .top-links a:hover, .top-links a[aria-current] { background-size: 100% 2px; }
@@ -241,3 +242,55 @@
     .vela-night .shop { background: var(--vela-paper); }
 }
 @media print { .quick-bar, .top-links, .journey-sky, .order { display: none !important; } }
+
+/* The start page: a photo or a drawn planet, then a section for every heading of the text
+------------------------------------------------------------------- */
+:root {
+    --planet-1: color-mix(in oklab, var(--vela-sky-mid) 70%, #000); --planet-2: var(--vela-sky-low); --planet-3: color-mix(in oklab, var(--vela-sky-low), var(--vela-accent) 55%);
+    --planet-4: var(--vela-accent); --planet-5: color-mix(in oklab, var(--vela-accent), #fff 55%); --planet-shade: color-mix(in oklab, var(--vela-sky-top) 75%, #000);
+}
+:root:not([data-palette]), :root[data-palette="night"] { --planet-1: #16307a; --planet-2: #3d66c9; --planet-3: #8fb0f2; --planet-4: #cfdcfb; --planet-5: #fff; --planet-shade: light-dark(#5f74ad, #050817); }
+.cards li { position: relative; }
+.cards h3 a::after { content: ""; position: absolute; inset: 0; }
+.cards .goods-text a, .cards li p a { position: relative; z-index: 1; }
+@media (min-width: 901px) { .is-start .sky-text { max-width: min(26rem, 27vw); } }
+.is-start .page-title.is-very-long { max-width: 18ch; font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.9rem); }
+.is-start .page-title.is-long:not(.is-very-long) { max-width: 11.5ch; }
+.is-start .page-title a { color: inherit; }
+.planet.is-drawn { box-shadow: none; }
+.planet.is-drawn::after { content: none; }
+.planet.is-drawn canvas { position: absolute; inset: -62.5%; width: 225%; height: 225%; z-index: 0; }
+.vela-night .start .content { padding-inline: 0; }
+.vela-night .start > .content { padding-inline: var(--side); }
+.vela-night .start > .shop-intro { padding-block: clamp(2.5rem, 6vw, 5.5rem) 0; }
+.vela-night .start .shop-intro :is(.md-alert, .notices), .vela-night .after-part { font-size: 1.125rem; }
+.vela-night .after-part { padding-block: 2.5rem 0; }
+.vela-night .shop-part > .content { margin-inline: 0; padding-block: 0; }
+.start .stop > * { min-width: 0; }
+
+.split { display: grid; gap: 2rem clamp(2.5rem, 7vw, 7rem); padding: clamp(3.25rem, 7vw, 6.5rem) var(--side) 0; }
+.vela-night .split .content { padding-block: 1.4rem 0; }
+.vela-night .split .content > :last-child { margin-bottom: 0; }
+.split-art { min-height: 15rem; border-radius: 6px; }
+@media (min-width: 901px) {
+    .split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
+    .split-art { min-height: 26rem; height: 100%; max-height: 40rem; }
+    .split.is-turned { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    .split.is-turned .split-art { order: -1; }
+}
+.vela-night .cards .goods-photo { aspect-ratio: 16 / 10; }
+.vela-night .cards h3 { grid-column: 1 / -1; }
+.vela-night .cards h3 a { color: inherit; }
+.vela-night .cards .goods-text p { margin: 0 0 .6em; }
+.vela-night .cards .goods-text::first-letter, .vela-night .cards .goods-text > p:first-child::first-letter { text-transform: uppercase; }
+.vela-night .start :is(.goods-text, .split) a { color: var(--vela-link); }
+.vela-night .start .content > .tiles { max-width: none; }
+.vela-night .start .step-number { margin: 0 0 .3rem; font-size: clamp(3.5rem, 2.5rem + 3.5vw, 6rem); line-height: .9; }
+.vela-night .start .stop-text p + p { margin-top: .7em; }
+.vela-night .start .journey a { color: inherit; }
+.vela-night .start .journey :not(pre) > code { background: rgb(255 255 255 / .16); }
+.vela-night .start .stop-photo pre { margin: 0; text-align: left; }
+.vela-night .start-tiles { padding-top: clamp(3.25rem, 7vw, 6.5rem); }
+.vela-night .start-tiles .tiles { margin-top: 0; }
+.vela-night .start .shop-end { padding-top: clamp(2rem, 4vw, 3.5rem); }
+.vela-night .start .end-name { margin-top: 0 !important; }

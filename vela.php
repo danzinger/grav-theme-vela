@@ -1,9 +1,19 @@
 <?php
 namespace Grav\Theme;
 
+use Grav\Common\Data\Data;
 use Grav\Common\Page\Interfaces\PageInterface;
 use Grav\Common\Page\Pages;
 use Grav\Common\Theme;
+use Grav\Theme\Vela\Colours;
+use Grav\Theme\Vela\Setup;
+use Grav\Theme\Vela\Start;
+use RocketTheme\Toolbox\Event\Event;
+use Twig\TwigFunction;
+
+require_once __DIR__ . '/classes/Colours.php';
+require_once __DIR__ . '/classes/Setup.php';
+require_once __DIR__ . '/classes/Start.php';
 
 class Vela extends Theme
 {
@@ -19,8 +29,64 @@ class Vela extends Theme
     public static function getSubscribedEvents()
     {
         return [
+            'onAdminSave' => ['onAdminSave', 0],
+            'onTwigInitialized' => ['onTwigInitialized', 0],
             'onTwigSiteVariables' => ['onTwigSiteVariables', 0]
         ];
+    }
+
+    /** Somebody saves the settings of this theme in the admin */
+    public function onAdminSave(Event $event)
+    {
+        $object = $event['object'];
+        $file = $object instanceof Data ? $object->file() : null;
+        if ($file && substr(str_replace('\\', '/', $file->filename()), -17) === '/themes/vela.yaml') {
+            Setup::save($object, 'vela');
+        }
+    }
+
+    public function onTwigInitialized()
+    {
+        $this->grav['twig']->twig()->addFunction(new TwigFunction('vela_start', [$this, 'start']));
+    }
+
+    /** The text of the start page as title, photo and sections. Pictures of the page come with their file */
+    public function start(PageInterface $page): array
+    {
+        static $start = [];
+        if (!isset($start[$page->path()])) {
+            $own = (array)$page->header();
+            $read = Start::read((string)$page->content(), !empty($own['header_image']), !empty($own['header_text']));
+            // A photo that was uploaded to the page and is not in the text is the big photo. Nobody has to choose it
+            if (!$read['photo'] && empty($own['header_image'])) {
+                foreach ($page->media()->images() as $name => $file) {
+                    if (strpos($page->rawMarkdown(), $name) === false && strpos($page->rawMarkdown(), rawurlencode($name)) === false) {
+                        $read['photo'] = ['html' => '', 'src' => $name, 'alt' => (string)($own['header_alt'] ?? '')];
+                        break;
+                    }
+                }
+            }
+            $start[$page->path()] = $this->withFiles($read, $page->media());
+        }
+
+        return $start[$page->path()];
+    }
+
+    private function withFiles(array $part, $media): array
+    {
+        foreach ($part as $key => $value) {
+            if (!is_array($value)) {
+                continue;
+            }
+            if ($key === 'photo') {
+                $file = $media[rawurldecode(basename((string)parse_url($value['src'], PHP_URL_PATH)))] ?? null;
+                $part[$key]['medium'] = $file && $file->get('type') === 'image' ? $file : null;
+            } else {
+                $part[$key] = $this->withFiles($value, $media);
+            }
+        }
+
+        return $part;
     }
 
     /**
@@ -55,9 +121,11 @@ class Vela extends Theme
         $first = $mini ? (array)$mini->header() : [];
         $shop = $home && $home->template() === 'shop';
 
+        $designed = (bool)$this->config->get('theme.start_page', true);
         $menu = $own['menu_position'] ?? $first['menu_position'] ?? $this->config->get('theme.menu_position', 'auto');
         if (!in_array($menu, ['top', 'side'], true)) {
-            $menu = $shop ? 'top' : 'side';
+            // A shop or a handful of pages fits in one line, a guide with chapters needs the side
+            $menu = $shop || ($designed && $this->isSmall($root)) ? 'top' : 'side';
         }
 
         $links = [];
@@ -87,13 +155,22 @@ class Vela extends Theme
             }
         }
 
+        $colour = Colours::read($this->config->get('theme.own_color'));
+        $palette = strtolower((string)(($own['palette'] ?? null) ?: ($first['palette'] ?? null) ?: $this->config->get('theme.palette')));
+        $palette = preg_replace('/[^a-z0-9-]/', '', $palette);
+        if ($palette === '' || ($palette === 'own' && $colour === '')) {
+            $palette = 'dawn';
+        }
+
         $site = [
             'mini' => $mini,
             'root' => $root,
             'home' => $home,
             'is_home' => $home && $home->path() === $page->path(),
-            'name' => $mini ? $mini->title() : $this->config->get('site.title'),
-            'palette' => preg_replace('/[^a-z0-9-]/', '', strtolower((string)($own['palette'] ?? $first['palette'] ?? $this->config->get('theme.palette', 'night')))) ?: 'night',
+            'is_start' => $designed && !$mini && $page->template() === 'default' && $home && $home->path() === $page->path(),
+            'name' => $mini ? $mini->title() : $this->name(),
+            'palette' => $palette,
+            'colours' => $palette === 'own' ? Colours::css($colour) : '',
             'menu' => $menu,
             'links' => $links,
             'contact' => $shop ? (array)($home->header()->contact ?? []) : []
@@ -110,6 +187,27 @@ class Vela extends Theme
         }
 
         $this->grav['twig']->twig_vars['vela_site'] = $site;
+    }
+
+    /** The name of the site. "Grav" is only the name of a site that nobody has given one yet */
+    private function name(): string
+    {
+        $name = trim((string)$this->config->get('site.title'));
+        $own = trim(strip_tags((string)$this->config->get('theme.title_in_menu')));
+
+        return $own !== '' && ($name === '' || $name === 'Grav') ? $own : $name;
+    }
+
+    private function isSmall($root): bool
+    {
+        $pages = $root->children()->visible();
+        foreach ($pages as $page) {
+            if ($page->children()->visible()->count()) {
+                return false;
+            }
+        }
+
+        return $pages->count() < 7;
     }
 
     /**

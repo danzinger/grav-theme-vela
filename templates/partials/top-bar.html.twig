@@ -1,6 +1,8 @@
 {# Name and links in one line above the header. On small screens the menu button takes over #}
+{% set logo = config.theme.use_logo and not vela_site.mini ? config.theme.custom_logo|first : null %}
+{% set brand = config.theme.title_in_menu %}
 <div class="top-bar">
-    <a class="top-name" href="{{ vela_site.home.url ?: '/' }}" data-site-name>{{ vela_site.name|e('html') }}</a>
+    <a class="top-name" href="{{ vela_site.home.url ?: '/' }}" data-site-name>{% if logo %}<img src="{{ url(logo.path) }}" alt="{{ brand|striptags ? '' : vela_site.name|e('html_attr') }}">{% endif %}{% if brand or not logo %}{{ (vela_site.mini ? vela_site.name : (brand|striptags ?: vela_site.name))|e('html') }}{% endif %}</a>
     <nav class="top-links" aria-label="{{ 'THEME_VELA.PAGES'|t }}">
         {% for link in vela_site.links %}<a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title|e('html') }}</a>{% endfor %}
         {% include 'partials/scheme-switch.html.twig' %}

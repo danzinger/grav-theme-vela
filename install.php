@@ -4,7 +4,8 @@
  *
  * Vela 2 comes with a new look. A site that already uses Vela 1 keeps the look it has: this writes "look: classic"
  * into its settings (user/config/themes/vela.yaml), together with the former default title of the menu. A new site
- * gets the new look. Both can be changed in the theme settings at any time.
+ * gets the new look. A site on Vela 2.0 or 2.1 keeps its colours and its start page. All of it can be changed in the
+ * theme settings at any time. A logo that was saved inside the theme moves to user/images/logo, where no update deletes it.
  */
 
 use Grav\Common\Grav;
@@ -19,20 +20,33 @@ use Grav\Common\Yaml;
         }
 
         $version = Yaml::parse(file_get_contents($installed . '/blueprints.yaml'))['version'] ?? '2.0.0';
-        if (version_compare((string)$version, '2.0.0', '>=')) {
+        if (version_compare((string)$version, '2.2.0', '>=')) {
             return;
         }
 
         $file = $locator->findResource('user://config', true) . '/themes/vela.yaml';
         $settings = is_file($file) ? (array)Yaml::parse(file_get_contents($file)) : [];
-        if (isset($settings['look'])) {
-            return;
+        $before = is_file($installed . '/vela.yaml') ? (array)Yaml::parse(file_get_contents($installed . '/vela.yaml')) : [];
+        if (version_compare((string)$version, '2.0.0', '<')) {
+            $settings += ['look' => 'classic', 'title_in_menu' => $before['title_in_menu'] ?? ''];
         }
+        $settings += ['palette' => 'night', 'start_page' => false];
 
-        $settings['look'] = 'classic';
-        if (!array_key_exists('title_in_menu', $settings)) {
-            $before = is_file($installed . '/vela.yaml') ? (array)Yaml::parse(file_get_contents($installed . '/vela.yaml')) : [];
-            $settings['title_in_menu'] = $before['title_in_menu'] ?? '';
+        $logos = [];
+        foreach ((array)($settings['custom_logo'] ?? []) as $key => $logo) {
+            $name = basename((string)($logo['name'] ?? ''));
+            if ($name !== '' && is_file("$installed/images/$name")) {
+                $folder = $locator->findResource('user://', true) . '/images/logo';
+                if (!is_dir($folder)) {
+                    mkdir($folder, 0775, true);
+                }
+                copy("$installed/images/$name", "$folder/$name");
+                $key = $logo['path'] = "user/images/logo/$name";
+            }
+            $logos[$key] = $logo;
+        }
+        if ($logos) {
+            $settings['custom_logo'] = $logos;
         }
 
         if (!is_dir(dirname($file))) {

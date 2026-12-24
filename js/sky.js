@@ -129,7 +129,7 @@
 
     function Sky(element) {
         this.element = element;
-        this.canvas = element.querySelector('canvas');
+        this.canvas = element.querySelector(':scope > canvas');
         this.context = this.canvas.getContext('2d');
         this.back = document.createElement('canvas');
         this.mini = element.hasAttribute('data-mini');
@@ -165,7 +165,7 @@
         fit(this.figure, this.mini
             ? { x: w * 0.14, y: h * 0.18, w: w * 0.72, h: h * 0.64 }
             : this.element.hasAttribute('data-planet')
-                ? wide ? { x: w * 0.06, y: h * 0.15, w: w * 0.44, h: h * 0.3 } : { x: w * 0.08, y: h * 0.12, w: w * 0.84, h: h * 0.17 }
+                ? wide ? { x: w * 0.06, y: h * 0.15, w: w * 0.44, h: h * 0.3 } : { x: w * 0.08, y: h * 0.12, w: w * (this.element.querySelector('.is-drawn') ? 0.46 : 0.84), h: h * 0.17 }
                 : wide ? { x: w * 0.54, y: h * 0.13, w: w * 0.39, h: h * 0.6 } : { x: w * 0.12, y: h * 0.12, w: w * 0.76, h: h * 0.4 });
     };
 

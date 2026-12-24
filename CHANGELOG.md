@@ -1,3 +1,20 @@
+# v2.2.0
+##  12/24/2026
+
+1. [](#new)
+    * The start page is designed from your text. The first heading is the big title, every other heading becomes a section, lists turn into cards and steps. A planet stands where your photo will be.
+    * Drop a photo on the start page and it is the big photo.
+    * Your own colour: pick one, and sky, planet, buttons and links follow.
+    * "Add a finished page" in the theme settings: hair salon, juice bar, noodle shop, watch shop, pottery, travel, dance school, maths worksheets or a guide, with photos, as the start page if you like.
+1. [](#improved)
+    * Photo, sentence and colours of a page are on the first tab, next to the text.
+    * Theme settings start with name, logo and colours.
+    * Hint boxes of Grav 2 in the colours of the theme.
+    * New sites start in Dawn. Sites on 2.0 and 2.1 keep their colours and their start page, "Start page in sections" switches it on.
+1. [](#bugfix)
+    * An update no longer deletes your logo.
+    * No more empty boxes in the menu at the side.
+
 # v2.1.1
 ##  12/24/2026
 

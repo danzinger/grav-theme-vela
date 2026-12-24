@@ -1,8 +1,8 @@
 name: Vela
 slug: vela
 type: theme
-version: 2.1.1
-description: A night sky drawn from your title. Turn pages into a course, field guide or shop with chapter navigation, eight colour palettes and a light or dark appearance.
+version: 2.2.0
+description: Write a page, get a website. Every title draws its own stars.
 icon: rebel
 author:
   name: Matthias Danzinger
@@ -19,156 +19,176 @@ compatibility:
 form:
   validation: loose
   fields:
-    sec0:
+    site:
       type: section
-      title: Look
+      title: Your site
       underline: true
       fields:
-        look:
-          type: select
-          label: Look
-          help: Night sky draws a constellation for every page from its title. Classic is the look of Vela 1.
-          default: night
-          options:
-            night: Night sky
-            classic: Classic (Vela 1)
+        title_in_menu:
+          type: text
+          label: Name
+          help: Shown at the top of every page. Empty means the name from the site settings.
+        custom_logo:
+          type: file
+          label: Logo
+          destination: 'user://images/logo'
+          multiple: false
+          limit: 1
+          accept:
+            - image/*
         palette:
           type: select
           label: Colours
-          help: Only for the look "Night sky". One page can have colours of its own.
-          default: night
+          default: dawn
           options:
-            night: Midnight
             dawn: Dawn
+            night: Midnight
             ember: Ember
             sun: Sun
             rose: Rose
             jade: Jade
             gold: Gold
             violet: Violet
-        menu_position:
-          type: select
-          label: Menu
-          help: Automatic means at the top if your first page is a "Shop window", otherwise at the side.
-          default: auto
-          options:
-            auto: Automatic
-            top: At the top
-            side: At the side
+            own: Your own colour
+        own_color:
+          type: colorpicker
+          label: Your own colour
+          default: '#b63f5f'
+          help: Pick one colour and the whole site follows.
         scheme:
           type: select
           label: Light or dark
-          help: Only for the look "Night sky". Visitors can switch between light and dark at the bottom of the menu.
           default: auto
           options:
             auto: Like the visitor's device
             light: Light
             dark: Dark
-    sec1:
-      type: section
-      title: Basic Settings
-      underline: true
-      fields:
-        title_in_menu:
-          type: text
-          label: Title in menu
-          help:  Leave it empty to show the name of your site. If you do not worry about styling, just enter a short title. But you can also provide a HTML string with inline styles here to easily style the title in the menu.
-        use_logo:
-          label: Use logo
-          help: Specify if you like to have a logo at the top of the menu
+        menu_position:
+          type: select
+          label: Menu
+          help: Automatic puts a few pages at the top and a guide with chapters at the side.
+          default: auto
+          options:
+            auto: Automatic
+            top: At the top
+            side: At the side
+        start_page:
           type: toggle
+          label: Start page in sections
+          help: Every heading in the text of the start page becomes a section with its own picture.
+          highlight: 1
           default: 1
           options:
-            1: PLUGIN_ADMIN.ENABLED
-            0: PLUGIN_ADMIN.DISABLED     
+            1: PLUGIN_ADMIN.YES
+            0: PLUGIN_ADMIN.NO
           validate:
             type: bool
-        custom_logo:
-          type: file
-          label: Upload your logo
-          help: It will be displayed in the sidebar
-          description: Will be used instead of default logo `theme://images/logo.svg`
-          destination: 'theme://images'
-          accept:
-            - image/*           
-        columns:
-          type: columns
-          fields:
-            column1:
-              type: column
-              fields:
-                spacer:
-                  type: spacer
-                  text: ''
-            column2:
-              type: column
-              fields:
-                logo_size:
-                  type: number
-                  label: Logo size in pixels
-                  help:  Set the Logo size in pixels
-            column3:
-              type: column
-              fields:
-                size_dimension:
-                  label: Dimension to resize
-                  type: toggle
-                  default: 0
-                  options:
-                    0: "width"
-                    1: "height"
-        hamburger_animation:
-          type: text
-          label: Hamburger animation
-          description: See <a href="https://jonsuh.com/hamburgers/">jonsuh.com/hamburgers</a> for reference
-    sec2:
+    finished:
       type: section
-      title: Markdown Notices Settings
-      text:  "<strong>Note: </strong> These settings are only applicable, if markdown notices plugin is used and if built-in css of markdown notices plugin is disabled. You can disable the usage of the built-in-css in the settings of the markdown notices plugin. The Vela theme will then automatically use its own styles for the notices. These include a small text. You can specify here, which text appears above the respective notice."
+      title: Add a finished page
+      underline: true
+      fields:
+        add_page:
+          type: select
+          label: Page
+          help: Save, and the page is under Pages, with its photos. Your other pages stay as they are.
+          default: ''
+          options:
+            '': '–'
+            salon: Hair salon
+            juice: Juice bar
+            noodles: Noodle shop
+            watches: Watch shop
+            pottery: Pottery
+            journey: Travel
+            dance: Dance school
+            maths: Maths worksheets
+            guide: Guide with chapters
+        add_page_start:
+          type: toggle
+          label: Use it as the start page
+          highlight: 1
+          default: 0
+          options:
+            1: PLUGIN_ADMIN.YES
+            0: PLUGIN_ADMIN.NO
+          validate:
+            type: bool
+    notices:
+      type: section
+      title: Words above the hint boxes
       underline: true
       fields:
         notice.yellow:
-            type: text
-            label: Yellow markown notice text
+          type: text
+          label: Yellow
         notice.red:
-            type: text
-            label: Red markown notice text
+          type: text
+          label: Red
         notice.blue:
-            type: text
-            label: Blue markown notice text
+          type: text
+          label: Blue
         notice.green:
-            type: text
-            label: Green markown notice text
-    sec3:
+          type: text
+          label: Green
+    classic:
       type: section
-      title: Responsive settings
-      text:  Read the <a href="https://github.com/danzinger/grav-theme-vela">documentation</a> for infomation on these settings.
+      title: Menu at the side and Vela 1
       underline: true
       fields:
+        look:
+          type: select
+          label: Look
+          default: night
+          options:
+            night: Night sky
+            classic: Classic (Vela 1)
         desktop_mode:
-            type: toggle
-            label: Desktop Mode.
-            help:  Off-canvas-menu is always open if screen is wider than value given below.
-            highlight: 1
-            default: 0
-            options:
-                1: PLUGIN_ADMIN.ENABLED
-                0: PLUGIN_ADMIN.DISABLED
-            validate:
-                type: bool
+          type: toggle
+          label: Keep the menu open on wide screens
+          highlight: 1
+          default: 1
+          options:
+            1: PLUGIN_ADMIN.YES
+            0: PLUGIN_ADMIN.NO
+          validate:
+            type: bool
         desktop_min_width:
-            type: number
-            label: Desktop min width (pixels)
-            help:  Applies only in desktop mode. If the screen width is wider than the given amount of pixels, the off-canvas menu is always open.
-            default: 1200
+          type: number
+          label: Wide means, in pixels
+          default: 1200
         parents_routable:
-            type: toggle
-            label: Parent pages routable in menu
-            help: If you have (routable) pages with subpages (parents) and you want these parents to be routable from the menu, use this option. The name then opens the parent page and the arrow next to it shows the subpages.
-            highlight: 1
-            default: 0
-            options:
-                1: PLUGIN_ADMIN.ENABLED
-                0: PLUGIN_ADMIN.DISABLED
-            validate:
-                type: bool
+          type: toggle
+          label: A page with pages below opens from the menu
+          highlight: 1
+          default: 0
+          options:
+            1: PLUGIN_ADMIN.YES
+            0: PLUGIN_ADMIN.NO
+          validate:
+            type: bool
+        use_logo:
+          type: toggle
+          label: Show the logo
+          highlight: 1
+          default: 1
+          options:
+            1: PLUGIN_ADMIN.YES
+            0: PLUGIN_ADMIN.NO
+          validate:
+            type: bool
+        logo_size:
+          type: number
+          label: Logo size in pixels
+          default: 55
+        size_dimension:
+          type: select
+          label: The size is
+          default: 0
+          options:
+            0: the width
+            1: the height
+        hamburger_animation:
+          type: text
+          label: Animation of the menu button (Classic)
+          default: hamburger--spin
