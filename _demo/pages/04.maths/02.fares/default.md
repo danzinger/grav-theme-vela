@@ -1,6 +1,5 @@
 ---
 title: A ticket or a pass?
-menu: 2 · Two fares
 header_text: When does a rail pass pay for itself?
 ---
 

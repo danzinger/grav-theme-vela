@@ -1,6 +1,5 @@
 ---
 title: The last ferry
-menu: 3 · The last ferry
 header_text: Can you still make the island crossing?
 ---
 

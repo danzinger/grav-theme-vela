@@ -1,3 +1,9 @@
+# v2.1.1
+##  12/24/2026
+
+1. [](#improved)
+    * Rename a worksheet once. Its menu, tile and chapter links now follow the title.
+
 # v2.1.0
 ##  12/24/2026
 

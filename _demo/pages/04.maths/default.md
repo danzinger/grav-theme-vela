@@ -1,6 +1,5 @@
 ---
 title: Night trains
-menu: Maths
 mini_site: true
 menu_position: side
 palette: night

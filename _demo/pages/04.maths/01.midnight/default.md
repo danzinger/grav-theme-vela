@@ -1,6 +1,5 @@
 ---
 title: Across midnight
-menu: 1 · Across midnight
 header_text: How long did you sleep?
 ---
 
