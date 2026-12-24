@@ -9,7 +9,7 @@ In the folder of your Grav site:
 bin/gpm install vela
 ```
 
-Grav then asks whether you want the demo content. Say yes and you get the seven shops and the sky guide as a starting point. Your own pages are kept as a backup in the folder `user`. Say no and your own pages get their skies right away.
+Grav then asks whether you want the demo content. Say yes and you get the worksheets, sky guide and shops as a starting point. Your own pages are kept as a backup in the folder `user`. Say no and your own pages get their skies right away.
 
 Then choose the theme, in the admin panel under Themes or in `user/config/system.yaml`:
 

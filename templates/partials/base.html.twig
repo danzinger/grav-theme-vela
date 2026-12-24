@@ -30,14 +30,15 @@
         {% endblock %} 
         {{ assets.css()|raw }} 
         {% block javascripts %} 
-            {% do assets.addJs('jquery', 100) %}
-            {% do assets.addJs('theme://js/vendor/metismenu/metismenu.min.js', {group: 'bottom'}) %}
-            {% do assets.addJs('theme://js/vendor/slideoutjs/slideout.min.js', {group: 'bottom'}) %}
-            {% do assets.addJs('theme://js/main.js', {group: 'bottom'}) %}
             {% if night %}
                 {% do assets.addJs('theme://js/night.js', {group: 'bottom'}) %}
                 {% do assets.addJs('theme://js/sky.js', {group: 'bottom'}) %}
                 {% if page.template == 'shop' %}{% do assets.addJs('theme://js/shop.js', {group: 'bottom'}) %}{% endif %}
+            {% else %}
+                {% do assets.addJs('jquery', 100) %}
+                {% do assets.addJs('theme://js/vendor/metismenu/metismenu.min.js', {group: 'bottom'}) %}
+                {% do assets.addJs('theme://js/vendor/slideoutjs/slideout.min.js', {group: 'bottom'}) %}
+                {% do assets.addJs('theme://js/main.js', {group: 'bottom'}) %}
             {% endif %}
         {% endblock %}
         {{ assets.js()|raw }}
@@ -47,7 +48,8 @@
     <body{% if night %} class="vela-night menu-{{ vela_site.menu|default('side') }}{{ page.template == 'shop' ? ' is-shop' }}"{% endif %}>
     {% block header %}
         {% block header_navigation %}
-        <div class="main-nav" id="menu"> 
+        <div class="main-nav{% if night %} slideout-menu{% endif %}" id="menu"{% if night %} popover{% endif %}>
+            {% if night %}<button type="button" class="close-menu" popovertarget="menu" popovertargetaction="hide" aria-label="{{ 'THEME_VELA.CLOSE'|t }}">×</button>{% endif %}
             {% include 'partials/navigation.html.twig' %}
         </div> 
         {% endblock %}

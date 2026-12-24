@@ -30,9 +30,11 @@
             display: {{ night ? 'flex' : 'block' }};
             }
 
-            .toggle-button {
-            visibility: hidden;
-            }
+            {% if night %}
+            .vela-night .toggle-button, .vela-night .close-menu { display: none; }
+            {% else %}
+            .toggle-button { visibility: hidden; }
+            {% endif %}
             {{ night ? '.classic ' }}.page-title{ 
                 margin-top: 35px;
             }

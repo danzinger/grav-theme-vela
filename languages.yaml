@@ -1,5 +1,7 @@
 en:
   THEME_VELA:
+    MENU: Menu
+    CLOSE: Close menu
     PAGES: Pages
     START: Start
     PREVIOUS: Previous
@@ -36,6 +38,8 @@ en:
     DAY_7: Sunday
 de:
   THEME_VELA:
+    MENU: Menü
+    CLOSE: Menü schließen
     PAGES: Seiten
     START: Start
     PREVIOUS: Zurück

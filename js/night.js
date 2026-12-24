@@ -20,20 +20,17 @@
         });
     });
 
-    // A link in the menu to a part of this page: close the menu, then go there
-    Array.prototype.forEach.call(document.querySelectorAll('#menu a[href^="#"]'), function (link) {
-        var goal = link.hash && document.getElementById(link.hash.slice(1));
-        if (!goal || !window.slideout) return;
-        link.addEventListener('click', function (event) {
-            if (!window.slideout.isOpen()) return;
-            event.preventDefault();
-            window.slideout.once('close', function () {
-                history.pushState(null, '', link.hash);
-                goal.scrollIntoView();
-            });
-            window.slideout.close();
+    const menu = document.getElementById('menu');
+    const toggle = document.querySelector('.toggle-button');
+    if (menu && toggle && menu.showPopover) {
+        menu.addEventListener('click', event => {
+            if (event.target.closest('a') && menu.matches(':popover-open')) menu.hidePopover();
         });
-    });
+        // Return an open menu to its desktop position on resize.
+        window.addEventListener('resize', () => {
+            if (!toggle.offsetWidth && menu.matches(':popover-open')) menu.hidePopover();
+        });
+    }
 
     var content = document.querySelector('.content');
     if (!content) return;
@@ -50,12 +47,13 @@
     var list = document.querySelector('.on-this-page');
     var heads = Array.prototype.filter.call(content.querySelectorAll(':scope > h2'), function (h) { return h.textContent.trim(); });
     if (!list || heads.length < 3) { if (list) list.remove(); return; }
-    var used = {}, links = new Map(), ol = list.querySelector('ol');
+    var links = new Map(), ol = list.querySelector('ol');
     heads.forEach(function (h) {
         if (!h.id) {
             var id = h.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
-            used[id] = (used[id] || 0) + 1;
-            h.id = used[id] > 1 || document.getElementById(id) ? id + '-' + (used[id] + 1) : id;
+            var unique = id, n = 1;
+            while (document.getElementById(unique)) unique = id + '-' + ++n;
+            h.id = unique;
         }
         var item = document.createElement('li'), link = document.createElement('a');
         link.href = '#' + h.id;

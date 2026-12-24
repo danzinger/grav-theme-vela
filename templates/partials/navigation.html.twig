@@ -70,9 +70,10 @@
 <ul class="metismenu"  id="metismenu" data-trigger-element=".has-arrow">
     {% if night and vela_site.menu == 'top' %}
         {% for link in vela_site.links %}<li><a href="{{ link.url }}" class="{{ link.active ? 'active-page' }} webkitNoSelect">{{ link.title|e('html') }}</a></li>{% endfor %}
+    {% elseif night %}
+        {% include 'partials/chapters.html.twig' %}
     {% else %}
-    {% if vela_site.mini %}<li><a href="{{ vela_site.mini.url }}" class="{{ vela_site.is_home ? 'active-page' }} webkitNoSelect">{{ vela_site.mini.menu == vela_site.mini.title ? 'THEME_VELA.START'|t : vela_site.mini.menu }}</a></li>{% endif %}
-    {{ _self.nav_loop(vela_site.mini ?: pages, parents_routable) }}
+        {{ _self.nav_loop(pages, parents_routable) }}
     {% endif %}
 </ul>
 </nav>

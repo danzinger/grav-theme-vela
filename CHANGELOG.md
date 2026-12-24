@@ -1,3 +1,13 @@
+# v2.1.0
+##  12/24/2026
+
+1. [](#new)
+    * Night trains, three printable maths worksheets with fold-out answers.
+1. [](#improved)
+    * Night sky uses native menus and expandable chapters, with no Slideout, MetisMenu or jQuery dependency. Classic keeps its original menu.
+    * A shorter cover brings the first paragraph into view. A single child page gets a tile too.
+    * Repeated headings get unique links in the contents list.
+
 # v2.0.0
 ##  12/23/2026
 

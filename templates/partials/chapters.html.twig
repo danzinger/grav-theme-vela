@@ -1,0 +1,24 @@
+{% macro branch(page, parents_routable) %}
+    {% for p in page.children.visible %}
+        {% set children = p.header.mini_site ? [] : p.children.visible %}
+        {% set link = p.routable and (parents_routable or not children|length) %}
+        {% if link or children|length %}
+        <li{% if link and children|length %} class="split"{% endif %}>
+            {% if link %}
+            <a href="{{ p.url }}"{% if p.active %} class="active-page" aria-current="page"{% endif %}>{{ p.menu }}</a>
+            {% endif %}
+            {% if children|length %}
+            <details{% if p.active or p.activeChild %} open{% endif %}>
+                <summary>{% if link %}<span class="hidden-text">{{ p.menu }}</span>{% else %}{{ p.menu }}{% endif %}</summary>
+                <ul>{{ _self.branch(p, parents_routable) }}</ul>
+            </details>
+            {% endif %}
+        </li>
+        {% endif %}
+    {% endfor %}
+{% endmacro %}
+{% import _self as chapters %}
+{% if vela_site.mini %}
+<li><a href="{{ vela_site.mini.url }}"{% if vela_site.is_home %} class="active-page" aria-current="page"{% endif %}>{{ vela_site.mini.menu == vela_site.mini.title ? 'THEME_VELA.START'|t : vela_site.mini.menu }}</a></li>
+{% endif %}
+{{ chapters.branch(vela_site.root, config.theme.parents_routable) }}
