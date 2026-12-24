@@ -1,4 +1,4 @@
 {# The addresses behind the buttons, from the contact fields of the start page #}
 {% macro whatsapp(number, text) %}https://wa.me/{{ number|regex_replace('/[^0-9]/', '') }}{% if text %}?text={{ text|url_encode }}{% endif %}{% endmacro %}
 {% macro phone(number) %}tel:{{ number|regex_replace('/[^0-9+]/', '') }}{% endmacro %}
-{% macro map(contact) %}{% if contact.map starts with 'http' %}{{ contact.map|e('html_attr') }}{% else %}https://www.google.com/maps/search/?api=1&amp;query={{ (contact.map ?: contact.address)|replace({"\n": ', '})|url_encode }}{% endif %}{% endmacro %}
+{% macro map(contact) %}{% if contact.map starts with 'http' %}{{ contact.map }}{% else %}https://www.google.com/maps/search/?api=1&query={{ (contact.map ?: contact.address)|replace({"\n": ', '})|url_encode }}{% endif %}{% endmacro %}

@@ -353,7 +353,7 @@
     };
 
     Sky.prototype.run = function () {
-        var self = this, last = 0;
+        var self = this;
         if (this.running || still.matches || this.mini) return;
         this.running = true;
         this.visible = true;
@@ -361,12 +361,12 @@
         window.requestAnimationFrame(function frame(now) {
             if (!self.visible || document.hidden) { self.running = false; return; }
             var time = now - self.begin;
-            // The lines and a meteor need every frame, sparkling stars do not
-            if (time < 2600 || self.meteor || self.morph || now - last > 80) {
-                self.draw(time);
-                last = now;
+            self.draw(time);
+            if (time < 2600 || self.meteor || self.morph) {
+                window.requestAnimationFrame(frame);
+            } else {
+                self.running = false;
             }
-            window.requestAnimationFrame(frame);
         });
     };
 

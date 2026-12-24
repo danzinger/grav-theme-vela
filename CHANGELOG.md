@@ -1,3 +1,12 @@
+# v2.2.1
+##  12/24/2026
+
+1. [](#improved)
+    * Stop the sky animation loop once the arrival reveal and any shooting star finish (zero idle CPU).
+1. [](#bugfix)
+    * Preserve the Classic layout automatically when upgrading an existing v1 config file that has no `look` key.
+    * Fix double-escaped `map`, `email`, and `instagram` URLs in shop contact links.
+
 # v2.2.0
 ##  12/24/2026
 

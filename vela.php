@@ -5,6 +5,7 @@ use Grav\Common\Data\Data;
 use Grav\Common\Page\Interfaces\PageInterface;
 use Grav\Common\Page\Pages;
 use Grav\Common\Theme;
+use Grav\Common\Yaml;
 use Grav\Theme\Vela\Colours;
 use Grav\Theme\Vela\Setup;
 use Grav\Theme\Vela\Start;
@@ -29,10 +30,24 @@ class Vela extends Theme
     public static function getSubscribedEvents()
     {
         return [
+            'onThemeInitialized' => ['onThemeInitialized', 100],
             'onAdminSave' => ['onAdminSave', 0],
             'onTwigInitialized' => ['onTwigInitialized', 0],
             'onTwigSiteVariables' => ['onTwigSiteVariables', 0]
         ];
+    }
+
+    /** In-place upgrades from v1 have a saved config without a `look` key: keep them on Classic. */
+    public function onThemeInitialized()
+    {
+        $file = $this->grav['locator']->findResource('config://themes/vela.yaml', true, false);
+        if ($file && is_file($file)) {
+            $raw = Yaml::parse((string)file_get_contents($file));
+            if (is_array($raw) && !array_key_exists('look', $raw)) {
+                $this->config->set('themes.vela.look', 'classic');
+                $this->config->set('theme.look', 'classic');
+            }
+        }
     }
 
     /** Somebody saves the settings of this theme in the admin */
