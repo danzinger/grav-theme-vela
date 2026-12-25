@@ -7,7 +7,7 @@ tiles: false
 
 # Vela
 
-Take the night train from Vienna. How much sleep can you get before the sea?
+Seven places, a star map, and a sky that redraws itself for every title.
 
 ## Seven places
 
@@ -26,9 +26,3 @@ Take the night train from Vienna. How much sleep can you get before the sea?
 Eleven thousand years ago a star in the sails blew itself apart. The gas is still flying.
 
 [Open the sky guide](/guide)
-
-## Night trains
-
-It leaves at 21:42 and arrives at 07:18. Three maths worksheets for the way to the sea.
-
-[Open the worksheets](/maths)

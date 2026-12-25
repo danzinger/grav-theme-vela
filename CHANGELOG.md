@@ -1,3 +1,9 @@
+# v2.3.2
+##  12/26/2026
+
+1. [](#improved)
+    * Removed the Night trains maths worksheets from the bundled demo pages and the "Add a finished page" selector; existing user pages are left untouched on upgrade.
+
 # v2.3.1
 ##  12/25/2026
 

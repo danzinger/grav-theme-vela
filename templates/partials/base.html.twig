@@ -31,9 +31,9 @@
         {% endblock %} 
         {{ assets.css()|raw }}
         {% if night %}
-        <link href="{{ url('theme://css/night.css') }}?v={{ vela_site.version|default('2.3.1') }}" type="text/css" rel="stylesheet">
-        <link href="{{ url('theme://css/shop.css') }}?v={{ vela_site.version|default('2.3.1') }}" type="text/css" rel="stylesheet">
-        {% if url('theme://css-compiled/custom.css') %}<link href="{{ url('theme://css-compiled/custom.css') }}?v={{ vela_site.version|default('2.3.1') }}" type="text/css" rel="stylesheet">{% endif %}
+        <link href="{{ url('theme://css/night.css') }}?v={{ vela_site.version|default('2.3.2') }}" type="text/css" rel="stylesheet">
+        <link href="{{ url('theme://css/shop.css') }}?v={{ vela_site.version|default('2.3.2') }}" type="text/css" rel="stylesheet">
+        {% if url('theme://css-compiled/custom.css') %}<link href="{{ url('theme://css-compiled/custom.css') }}?v={{ vela_site.version|default('2.3.2') }}" type="text/css" rel="stylesheet">{% endif %}
         {% endif %} 
         {% block javascripts %} 
             {% if night %}

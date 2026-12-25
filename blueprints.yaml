@@ -1,7 +1,7 @@
 name: Vela
 slug: vela
 type: theme
-version: 2.3.1
+version: 2.3.2
 description: Write a page, get a website. Every title draws its own stars.
 icon: rebel
 author:
@@ -113,7 +113,6 @@ form:
             pottery: Pottery
             journey: Travel
             dance: Dance school
-            maths: Maths worksheets
             guide: Guide with chapters
         add_page_start:
           type: toggle
