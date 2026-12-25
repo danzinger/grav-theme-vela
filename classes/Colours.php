@@ -69,6 +69,15 @@ final class Colours
         return $css;
     }
 
+    /** Light and dark #rrggbb sky top colors for mobile browser chrome */
+    public static function chromeColors(string $colour): array
+    {
+        [, $chroma, $hue] = self::toOklch($colour);
+        $c = static function (float $most) use ($chroma): float { return min($most, $chroma * $most / 0.13); };
+        $top = self::toHex(0.19, $c(0.07), $hue - 45);
+        return ['light' => $top, 'dark' => $top];
+    }
+
     /** @return float[] lightness 0 to 1, chroma, hue in degrees */
     public static function toOklch(string $colour): array
     {

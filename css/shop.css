@@ -62,13 +62,13 @@
 
 .sky, .journey { background: linear-gradient(var(--vela-sky-top), var(--vela-sky-mid) 55%, var(--vela-sky-low)); }
 .sky-head .page-title, .sky-text { color: var(--vela-on-sky); }
-.vela-night .hamburger-inner, .vela-night .hamburger-inner::before, .vela-night .hamburger-inner::after { background-color: var(--vela-on-sky) !important; }
+.vela-night .hamburger-inner, .vela-night .hamburger-inner::before, .vela-night .hamburger-inner::after { background-color: var(--vela-on-sky); }
 .hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Top menu
 ------------------------------------------------------------------- */
 .menu-top .slideout-panel { overflow-x: clip; }
-.top-bar { position: absolute; inset: 0 0 auto; z-index: 2; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; min-height: 4.4rem; padding: .7rem clamp(1.25rem, 5vw, 5rem); color: var(--vela-on-sky); font-family: var(--vela-sans); }
+.top-bar { position: absolute; inset: 0 0 auto; z-index: 2; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; min-height: 4.4rem; padding: max(.7rem, env(safe-area-inset-top)) max(clamp(1.25rem, 5vw, 5rem), env(safe-area-inset-right)) .7rem max(clamp(1.25rem, 5vw, 5rem), env(safe-area-inset-left)); color: var(--vela-on-sky); font-family: var(--vela-sans); }
 .vela-night .top-bar a { color: inherit; text-decoration: none; }
 .top-name { font-size: 1.35rem !important; font-weight: 500; line-height: 1.15; }
 .top-name img { max-height: 3rem; max-width: 12rem; margin-right: .6rem; vertical-align: middle; }
@@ -168,7 +168,7 @@
 ------------------------------------------------------------------- */
 .journey { position: relative; isolation: isolate; margin-top: clamp(3.5rem, 8vw, 7rem); padding: clamp(4rem, 9vw, 8rem) var(--side) clamp(3rem, 6vw, 5rem); color: var(--vela-on-sky); --way: rgb(var(--sky-line, 176,200,255)); }
 :root:not([data-palette]) .journey, :root[data-palette="night"] .journey, :root[data-palette="sun"] .journey { --way: light-dark(rgb(var(--sky-chart, 20,34,74)), rgb(var(--sky-line, 176,200,255))); }
-.journey-sky { position: sticky; top: 0; z-index: -1; display: block; width: calc(100% + 2 * var(--side)); height: 100vh; margin: calc(-1 * clamp(4rem, 9vw, 8rem)) calc(-1 * var(--side)) calc(clamp(4rem, 9vw, 8rem) - 100vh); pointer-events: none; }
+.journey-sky { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; }
 .vela-night .journey .part-text { font-size: 1.25rem; }
 .journey-head { max-width: 46rem; }
 .way-box { position: relative; max-width: 82rem; margin: clamp(2rem, 5vw, 4rem) auto 0; }
@@ -189,8 +189,8 @@
 .vela-night .stop p { text-wrap: pretty; }
 .stop-photo img { width: 100%; height: auto; border-radius: 4px; }
 .has-journey .stop-text, .has-journey .stop-photo { transition: opacity .7s, translate .9s cubic-bezier(.16, .8, .3, 1); }
-.has-journey .stop:not(.is-lit) .stop-text { opacity: .62; }
-.has-journey .stop:not(.is-lit) .stop-photo { opacity: .4; }
+.has-journey .stop:not(.is-lit) .stop-text { opacity: .82; }
+.has-journey .stop:not(.is-lit) .stop-photo { opacity: .78; }
 @media (min-width: 761px) {
     .stop { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18rem; align-items: center; min-height: 25rem; padding: 1.5rem 0 3.5rem; }
     .stop.no-photo { min-height: 13rem; }
@@ -289,7 +289,7 @@
 .vela-night .start .stop-text p + p { margin-top: .7em; }
 .vela-night .start .journey a { color: inherit; }
 .vela-night .start .journey :not(pre) > code { background: rgb(255 255 255 / .16); }
-.vela-night .start .stop-photo pre { margin: 0; text-align: left; }
+.vela-night .start .stop-photo pre { margin: 0; max-width: 100%; overflow-x: auto; box-sizing: border-box; text-align: left; }
 .vela-night .start-tiles { padding-top: clamp(3.25rem, 7vw, 6.5rem); }
 .vela-night .start-tiles .tiles { margin-top: 0; }
 .vela-night .start .shop-end { padding-top: clamp(2rem, 4vw, 3.5rem); }

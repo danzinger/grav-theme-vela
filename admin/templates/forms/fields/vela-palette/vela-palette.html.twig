@@ -1,0 +1,48 @@
+{% extends "forms/field.html.twig" %}
+
+{% block input %}
+    {% set id = 'vela-palette-' ~ field.name|hyphenize %}
+    <div class="vela-palette-wrap">
+        <select id="{{ id }}" name="{{ (scope ~ field.name)|fieldName }}" class="vela-palette-select">
+            {% for key, label in field.options %}
+                <option value="{{ key|e('html_attr') }}" {{ value == key ? 'selected' }}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <div class="vela-palette-cards" data-for="{{ id }}" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px;margin-top:8px">
+            {% for key, swatch in field.swatches %}
+                <button type="button" data-val="{{ key|e('html_attr') }}" style="display:block;width:100%;padding:0;text-align:left;cursor:pointer;border-radius:6px;overflow:hidden;border:2px solid {{ value == key ? '#2271b1' : '#d0d5dd' }};background:{{ swatch.bg|e('html_attr') }};color:{{ swatch.ink|e('html_attr') }}">
+                    <span style="display:flex;align-items:center;justify-content:space-between;padding:10px 10px 6px">
+                        <span style="font:600 20px/1 system-ui,sans-serif">Aa</span>
+                        <span style="display:flex;flex-direction:column;gap:4px">
+                            <i style="display:block;width:11px;height:11px;border-radius:50%;background:{{ swatch.a1|e('html_attr') }};box-shadow:0 0 0 1px rgba(255,255,255,.25)"></i>
+                            <i style="display:block;width:11px;height:11px;border-radius:50%;background:{{ swatch.a2|e('html_attr') }};box-shadow:0 0 0 1px rgba(255,255,255,.25)"></i>
+                        </span>
+                    </span>
+                    <span style="display:block;padding:2px 10px 8px;font:600 12px/1.2 system-ui,sans-serif">{{ swatch.name }}</span>
+                </button>
+            {% endfor %}
+        </div>
+    </div>
+    <script>
+        (function () {
+            var wrap = document.querySelector('.vela-palette-cards[data-for="{{ id }}"]');
+            var sel = document.getElementById('{{ id }}');
+            if (!wrap || !sel) return;
+            sel.style.display = 'none';
+            function sync() {
+                wrap.querySelectorAll('button').forEach(function (btn) {
+                    btn.style.borderColor = btn.dataset.val === sel.value ? '#2271b1' : '#d0d5dd';
+                    btn.setAttribute('aria-pressed', btn.dataset.val === sel.value ? 'true' : 'false');
+                });
+            }
+            wrap.addEventListener('click', function (e) {
+                var btn = e.target.closest('button[data-val]');
+                if (!btn) return;
+                sel.value = btn.dataset.val;
+                sel.dispatchEvent(new Event('change', { bubbles: true }));
+                sync();
+            });
+            sync();
+        })();
+    </script>
+{% endblock %}

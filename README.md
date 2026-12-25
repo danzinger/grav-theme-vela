@@ -1,16 +1,38 @@
-# Vela
+# Vela Theme
 
-Write a page, get a website. Every title draws its own stars.
+**Vela** is a modern [Grav](https://getgrav.org/) theme for studios, shops, guides, and stories. Every page title draws its own constellation header, or switch to a calm starfield or clean typographic canvas. Existing Vela 1 sites stay on Classic automatically when upgraded.
 
-[![Vela](.github/start.jpg)](https://demo.matthiasdanzinger.at/vela)
+Demo: [demo.matthiasdanzinger.at/vela](https://demo.matthiasdanzinger.at/vela)
 
-<a href="https://demo.matthiasdanzinger.at/vela/journey"><img src=".github/journey.jpg" width="24%" alt="Slow South, travel"></a>
-<a href="https://demo.matthiasdanzinger.at/vela/juice"><img src=".github/juice.jpg" width="24%" alt="Rosh, juice bar"></a>
-<a href="https://demo.matthiasdanzinger.at/vela/pottery"><img src=".github/pottery.jpg" width="24%" alt="Two Hands Pottery"></a>
-<a href="https://demo.matthiasdanzinger.at/vela/guide"><img src=".github/guide.jpg" width="24%" alt="The Southern Sky, a guide"></a>
+## Features
 
-```
+- Generative constellation headers with three scene modes: **Sky and planet**, **Calm starfield**, and **Clean canvas**.
+- Eight built-in palettes plus **Your own colour** (OKLCH-derived readable tones), with automatic light/dark mode and matching mobile browser chrome.
+- Standalone Night sky CSS (zero legacy jQuery, Slideout, or MetisMenu dependency).
+- One-page **Shop window** template with products, prices, constellation timeline, gallery, opening hours, and mobile contact bar.
+- Start pages generated from headings and lists, plus one-click starter pages inside Admin.
+- Compatible with Grav 1.7 and Grav 2.0.
+
+## Installation
+
+### GPM Installation (Preferred)
+
+```bash
 bin/gpm install vela
 ```
 
-[Demo](https://demo.matthiasdanzinger.at/vela) · [MIT](LICENSE)
+### Manual Installation
+
+Download the latest release ZIP, extract it to `user/themes/vela`, and set `theme: vela` in `user/config/system.yaml`.
+
+## Updating
+
+```bash
+bin/gpm update vela
+```
+
+Put custom CSS overrides in `user/themes/vela/css-compiled/custom.css` so updates never overwrite them.
+
+## Configuration
+
+Open **Themes → Vela** in Grav Admin to choose your palette (visual swatch cards), header scene, light/dark preference, menu position, or add a ready-made starter page.

@@ -31,10 +31,39 @@ class Vela extends Theme
     {
         return [
             'onThemeInitialized' => ['onThemeInitialized', 100],
+            'onAdminTwigTemplatePaths' => ['onAdminTwigTemplatePaths', 0],
             'onAdminSave' => ['onAdminSave', 0],
             'onTwigInitialized' => ['onTwigInitialized', 0],
             'onTwigSiteVariables' => ['onTwigSiteVariables', 0]
         ];
+    }
+
+    /** Palette swatches for Grav 1.7 and 2.0 Admin picker */
+    public static function paletteSwatches(): array
+    {
+        return [
+            'dawn' => ['name' => 'Dawn', 'bg' => '#15123c', 'ink' => '#ffffff', 'a1' => '#b63f5f', 'a2' => '#ffc27a', 'light' => '#15123c', 'dark' => '#15123c'],
+            'night' => ['name' => 'Midnight', 'bg' => '#060a20', 'ink' => '#dce3f5', 'a1' => '#1d4fc0', 'a2' => '#ffb784', 'light' => '#e3eaf5', 'dark' => '#060a20'],
+            'ember' => ['name' => 'Ember', 'bg' => '#21070d', 'ink' => '#f8e5dc', 'a1' => '#be3b10', 'a2' => '#ffc94d', 'light' => '#21070d', 'dark' => '#21070d'],
+            'sun' => ['name' => 'Sun', 'bg' => '#ffbf33', 'ink' => '#3d1b00', 'a1' => '#ff9d1f', 'a2' => '#a53c00', 'light' => '#ff9d1f', 'dark' => '#1f0c02'],
+            'rose' => ['name' => 'Rose', 'bg' => '#35082b', 'ink' => '#fae2ec', 'a1' => '#cd3667', 'a2' => '#ffd3dc', 'light' => '#35082b', 'dark' => '#35082b'],
+            'jade' => ['name' => 'Jade', 'bg' => '#031b18', 'ink' => '#dcf2e7', 'a1' => '#147a59', 'a2' => '#f6d782', 'light' => '#031b18', 'dark' => '#031b18'],
+            'gold' => ['name' => 'Gold', 'bg' => '#07090f', 'ink' => '#ece8dd', 'a1' => '#232533', 'a2' => '#e2bf68', 'light' => '#07090f', 'dark' => '#07090f'],
+            'violet' => ['name' => 'Violet', 'bg' => '#100737', 'ink' => '#e9e2fc', 'a1' => '#7a35dc', 'a2' => '#8df2e6', 'light' => '#100737', 'dark' => '#100737'],
+            'own' => ['name' => 'Your own colour', 'bg' => '#1a2438', 'ink' => '#ffffff', 'a1' => '#b63f5f', 'a2' => '#ffc27a', 'light' => '#1a2438', 'dark' => '#1a2438']
+        ];
+    }
+
+    public static function paletteSwatchesJson(): string
+    {
+        return (string)json_encode(self::paletteSwatches(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    }
+
+    public function onAdminTwigTemplatePaths($event)
+    {
+        $paths = $event['paths'];
+        $paths[] = __DIR__ . '/admin/templates';
+        $event['paths'] = $paths;
     }
 
     /** In-place upgrades from v1 have a saved config without a `look` key: keep them on Classic. */
@@ -177,6 +206,15 @@ class Vela extends Theme
             $palette = 'dawn';
         }
 
+        $swatches = self::paletteSwatches();
+        $chrome = $palette === 'own'
+            ? Colours::chromeColors($colour)
+            : ['light' => $swatches[$palette]['light'] ?? '#15123c', 'dark' => $swatches[$palette]['dark'] ?? '#060a20'];
+        $scene = (string)$this->config->get('theme.scene', 'sky');
+        if (!in_array($scene, ['sky', 'stars', 'clean'], true)) {
+            $scene = 'sky';
+        }
+
         $site = [
             'mini' => $mini,
             'root' => $root,
@@ -185,6 +223,8 @@ class Vela extends Theme
             'is_start' => $designed && !$mini && $page->template() === 'default' && $home && $home->path() === $page->path(),
             'name' => $mini ? $mini->title() : $this->name(),
             'palette' => $palette,
+            'scene' => $scene,
+            'chrome' => $chrome,
             'colours' => $palette === 'own' ? Colours::css($colour) : '',
             'menu' => $menu,
             'links' => $links,

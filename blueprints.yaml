@@ -1,7 +1,7 @@
 name: Vela
 slug: vela
 type: theme
-version: 2.2.1
+version: 2.3.0
 description: Write a page, get a website. Every title draws its own stars.
 icon: rebel
 author:
@@ -37,9 +37,11 @@ form:
           accept:
             - image/*
         palette:
-          type: select
+          type: vela-palette
           label: Colours
           default: dawn
+          data-swatches@: '\Grav\Theme\Vela::paletteSwatches'
+          data-content@: '\Grav\Theme\Vela::paletteSwatchesJson'
           options:
             dawn: Dawn
             night: Midnight
@@ -50,6 +52,15 @@ form:
             gold: Gold
             violet: Violet
             own: Your own colour
+        scene:
+          type: select
+          label: Header scene
+          default: sky
+          help: Switch between the full sky and planet, a calm starfield, or a clean typographic canvas.
+          options:
+            sky: Sky and planet
+            stars: Calm starfield
+            clean: Clean canvas
         own_color:
           type: colorpicker
           label: Your own colour

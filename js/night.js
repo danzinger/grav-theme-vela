@@ -2,9 +2,17 @@
 (function () {
     'use strict';
 
-    // Light or dark. Without a choice the page follows the setting of the device
+    // Light or dark + mobile browser chrome tint
     var meta = document.querySelector('meta[name="color-scheme"]');
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
     var device = window.matchMedia('(prefers-color-scheme: dark)');
+    function syncChrome() {
+        if (!meta || !themeMeta || !window.velaChrome) return;
+        var isDark = meta.content === 'dark' || (meta.content !== 'light' && device.matches);
+        themeMeta.content = isDark ? window.velaChrome.dark : window.velaChrome.light;
+    }
+    syncChrome();
+    device.addEventListener('change', syncChrome);
     Array.prototype.forEach.call(document.querySelectorAll('.scheme-switch'), function (button) {
         var start = button.getAttribute('data-default');
         button.addEventListener('click', function () {
@@ -16,6 +24,7 @@
                 if (next === usual) localStorage.removeItem('vela-scheme');
                 else localStorage.setItem('vela-scheme', next);
             } catch (e) { /* storage is blocked: the choice lasts for this page */ }
+            syncChrome();
             document.dispatchEvent(new Event('vela:scheme'));
         });
     });

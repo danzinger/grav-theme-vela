@@ -84,9 +84,11 @@
         if (!box.width) return;
         this.width = box.width;
         this.height = box.height;
+        var gapWidth = wide ? Math.max(88, box.width - (this.stops[0] ? this.stops[0].querySelector('.stop-text').getBoundingClientRect().width * 2 : 0)) : 0;
+        var halfSpread = wide ? Math.max(16, Math.min(44, gapWidth / 2 - 26)) : 0;
         this.points = this.stops.map(function (stop, i) {
-            var x = wide ? box.width / 2 + (i % 2 ? -1 : 1) * (26 + next() * (box.width > 1000 ? 78 : 40)) : 14 + (i % 2 ? 1 : 0) * 18 + next() * 10;
-            var y = wide ? stop.offsetHeight * (0.18 + next() * 0.34) : 20;
+            var x = wide ? box.width / 2 + (i % 2 ? -1 : 1) * (12 + next() * (halfSpread - 12)) : 14 + (i % 2 ? 1 : 0) * 14 + next() * 6;
+            var y = wide ? stop.offsetHeight * (0.22 + next() * 0.28) : 20;
             stop.style.setProperty('--star-x', x + 'px');
             stop.style.setProperty('--star-y', y + 'px');
             return { x: x, y: stop.offsetTop + y };
@@ -102,10 +104,12 @@
             p.line = make('line', { 'class': 'way', x1: p.x1, y1: p.y1, x2: p.x1, y2: p.y1 }, this.svg);
             this.lines.push(p);
         }
-        // Small stars beside the way
+        // Small stars strictly inside the center gap
         this.points.forEach(function (p, i) {
             if (!wide || next() < 0.35 || i === self.points.length - 1) return;
-            var q = self.points[i + 1], t = 0.35 + next() * 0.3, x = p.x + (q.x - p.x) * t + (next() < 0.5 ? -1 : 1) * (36 + next() * 40), y = p.y + (q.y - p.y) * t;
+            var q = self.points[i + 1], t = 0.35 + next() * 0.3;
+            var x = box.width / 2 + (next() < 0.5 ? -1 : 1) * (8 + next() * Math.max(8, halfSpread - 10));
+            var y = p.y + (q.y - p.y) * t;
             make('circle', { 'class': 'small-star', cx: x, cy: y, r: 1.6 + next() * 1.4 }, self.svg);
         });
         this.comet = make('g', { 'class': 'comet' }, this.svg);
@@ -115,9 +119,10 @@
         this.update(true);
     };
 
-    // The night behind it stays in the window while the page scrolls
+    // The night behind the journey matches the container height cleanly
     Journey.prototype.paintSky = function () {
-        var w = this.element.clientWidth, h = window.innerHeight, ratio = Math.min(window.devicePixelRatio || 1, 2);
+        if (!this.canvas || document.documentElement.dataset.scene === 'clean') return;
+        var w = Math.max(1, this.element.clientWidth), h = Math.max(1, Math.min(this.element.clientHeight, 4096)), ratio = Math.min(window.devicePixelRatio || 1, 2);
         var style = getComputedStyle(this.element), next = window.velaRandom(this.title + '*');
         var night = style.getPropertyValue('--sky-night').trim() === '1' || style.getPropertyValue('--sky-always').trim() === '1';
         var star = night ? '255,255,255' : style.getPropertyValue('--sky-chart').trim() || '20,34,74';
@@ -173,9 +178,9 @@
     // At the end the whole way hangs in the sky as one constellation
     Journey.prototype.drawWhole = function () {
         var next = window.velaRandom(this.title + '~'), n = this.stops.length, self = this;
-        if (n < 4) { this.whole.remove(); this.whole = null; return; }
-        var svg = make('svg', { viewBox: '0 0 1000 300' }, this.whole), points = this.stops.map(function (_, i) {
-            return { x: 60 + 880 * i / (n - 1) + (i && i < n - 1 ? (next() - 0.5) * 300 / n : 0), y: 60 + (i % 2 ? 0 : 95) + next() * 85 };
+        if (n < 4) { if (this.whole) this.whole.remove(); this.whole = null; return; }
+        var svg = make('svg', { viewBox: '0 0 1000 360' }, this.whole), points = this.stops.map(function (_, i) {
+            return { x: 80 + 840 * i / (n - 1) + (i && i < n - 1 ? (next() - 0.5) * 180 / n : 0), y: 120 + (i % 2 ? -25 : 95) + next() * 40 };
         });
         points.forEach(function (p, i) {
             var b = points[i + 1];
@@ -186,14 +191,16 @@
         points.forEach(function (p, i) {
             make('circle', { 'class': 'comet-glow', cx: p.x, cy: p.y, r: 16 }, svg);
             make('circle', { 'class': 'whole-star', cx: p.x, cy: p.y, r: 4 + next() * 3 }, svg);
-            // The name in lines of a dozen letters, away from the lines of the constellation
+            var label = self.stops[i].querySelector('h3').textContent.trim();
+            if (!label || /^\d+$/.test(label)) return;
+            // Short wrapped lines spaced cleanly away from the constellation
             var rows = [''], up = p.y < (points[i - 1] || points[i + 1]).y;
-            self.stops[i].querySelector('h3').textContent.trim().split(/\s+/).forEach(function (word) {
-                if ((rows[rows.length - 1] + ' ' + word).length > 13 && rows[rows.length - 1]) rows.push(word);
+            label.split(/\s+/).forEach(function (word) {
+                if ((rows[rows.length - 1] + ' ' + word).length > 12 && rows[rows.length - 1]) rows.push(word);
                 else rows[rows.length - 1] = (rows[rows.length - 1] + ' ' + word).trim();
             });
             rows.forEach(function (row, k) {
-                make('text', { x: p.x, y: up ? p.y - 22 - (rows.length - 1 - k) * 19 : p.y + 34 + k * 19 }, svg).textContent = row;
+                make('text', { x: p.x, y: up ? p.y - 26 - (rows.length - 1 - k) * 24 : p.y + 38 + k * 24 }, svg).textContent = row;
             });
         });
     };

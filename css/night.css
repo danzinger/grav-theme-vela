@@ -11,6 +11,7 @@
 
 :root {
     color-scheme: light dark;
+    accent-color: var(--vela-link);
     --vela-sans: Jost, "Century Gothic", Futura, "Trebuchet MS", sans-serif;
     --vela-serif: Literata, Georgia, "Times New Roman", serif;
     --vela-paper: light-dark(#f2f5fa, #0b1230);
@@ -37,11 +38,37 @@
     ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
 }
 
-/* Page
+/* Standalone base rules for Night sky (decoupled from Classic main.min.css)
 ------------------------------------------------------------------- */
-html, body.vela-night { background-color: var(--vela-menu); }
-body.vela-night { font-family: var(--vela-serif); font-size: 1.125rem; line-height: 1.68; word-break: normal; overflow-wrap: break-word; }
-.vela-night .slideout-panel { background-color: var(--vela-paper); color: var(--vela-ink); }
+*, *::before, *::after { box-sizing: border-box; }
+html, body.vela-night { margin: 0; padding: 0; background-color: var(--vela-menu); overflow-x: clip; }
+body.vela-night { width: 100%; min-height: 100vh; font-family: var(--vela-serif); font-size: 1.125rem; line-height: 1.68; word-break: normal; overflow-wrap: break-word; -webkit-text-size-adjust: 100%; }
+.vela-night .slideout-panel { position: relative; min-height: 100vh; width: auto; background-color: var(--vela-paper); color: var(--vela-ink); overflow-x: clip; }
+.vela-night img, .vela-night video, .vela-night svg { max-width: 100%; }
+.vela-night .main-nav ul { list-style: none; margin: 0; padding: 0; }
+.vela-night .main-nav a { color: inherit; text-decoration: none; display: block; }
+.vela-night .main-nav details { margin: 0; padding: 0; border: 0; }
+.vela-night .main-nav summary { list-style: none; }
+.vela-night .main-nav summary::-webkit-details-marker { display: none; }
+.vela-night .toggle-button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.vela-night .hamburger-box { position: relative; display: inline-block; width: 26px; height: 18px; }
+.vela-night .hamburger-inner, .vela-night .hamburger-inner::before, .vela-night .hamburger-inner::after { position: absolute; left: 0; width: 26px; height: 2px; border-radius: 2px; background-color: var(--vela-ink); content: ""; }
+.vela-night .hamburger-inner { top: 50%; transform: translateY(-50%); }
+.vela-night .hamburger-inner::before { top: -8px; }
+.vela-night .hamburger-inner::after { top: 8px; }
+.vela-night .slideout-menu { position: fixed; z-index: 10; }
+.vela-night .slideout-menu:not(:popover-open) { display: none; }
+[data-scene="stars"] .planet.is-drawn { display: none; }
+[data-scene="clean"] .sky { background: var(--vela-raised); }
+[data-scene="clean"] .sky canvas, [data-scene="clean"] .planet, [data-scene="clean"] .journey-sky { display: none; }
+[data-scene="clean"] .sky-head, [data-scene="clean"] .top-bar { color: var(--vela-ink); }
+[data-scene="clean"] .sky-head { padding-top: 6rem; }
+[data-scene="clean"] .sky-head .page-title, [data-scene="clean"] .sky-text { color: var(--vela-ink); }
+[data-scene="clean"] .sky-head.is-home { min-height: clamp(20rem, 44svh, 30rem); }
+[data-scene="clean"] .journey { background: var(--vela-raised); color: var(--vela-ink); --way: var(--vela-link); }
+[data-scene="clean"] .journey .stop-text, [data-scene="clean"] .journey .when, [data-scene="clean"] .journey + .shop-end { color: var(--vela-ink); background: var(--vela-paper); }
+[data-scene="clean"] .journey .star { background: var(--vela-link); }
+[data-scene="clean"] .hamburger-inner, [data-scene="clean"] .hamburger-inner::before, [data-scene="clean"] .hamburger-inner::after { background-color: var(--vela-ink); }
 .vela-night p, .vela-night li, .vela-night ul, .vela-night ol, .vela-night code, .vela-night a { font-size: inherit; }
 .vela-night p, .vela-night li, .vela-night ul { font-weight: 400; }
 .vela-night strong { font-weight: 700; }
@@ -181,7 +208,7 @@ body.vela-night { font-family: var(--vela-serif); font-size: 1.125rem; line-heig
 
 /* Menu: subpages hang on a line like the stars of a constellation
 ------------------------------------------------------------------- */
-.vela-night .main-nav { background-color: var(--vela-menu); color: #c4cdea; font-family: var(--vela-sans); scrollbar-width: thin; scrollbar-color: #35427a transparent;
+.vela-night .main-nav { background-color: var(--vela-menu); color: #c4cdea; font-family: var(--vela-sans); scrollbar-color: #35427a transparent;
     background-image: radial-gradient(1px 1px at 12% 18%, #fff9, transparent), radial-gradient(1.2px 1.2px at 78% 9%, #cddcffaa, transparent), radial-gradient(1px 1px at 64% 33%, #fff6, transparent), radial-gradient(1.4px 1.4px at 31% 47%, #ffd7b8aa, transparent), radial-gradient(1px 1px at 88% 58%, #fff8, transparent), radial-gradient(1px 1px at 20% 71%, #fff6, transparent), radial-gradient(1.3px 1.3px at 55% 83%, #cddcff99, transparent), radial-gradient(1px 1px at 83% 92%, #fff7, transparent); background-size: 320px 520px; }
 .vela-night .slideout-menu {
     inset: 0 auto 0 0;
@@ -241,10 +268,10 @@ html:has(.slideout-menu:popover-open) { overflow: hidden; }
     :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .scheme-switch .to-dark { display: none; }
 }
 
-.vela-night .toggle-button { position: absolute; top: .6rem; left: .5rem; z-index: 3; }
+.vela-night .toggle-button { position: absolute; top: max(.6rem, env(safe-area-inset-top)); left: max(.5rem, env(safe-area-inset-left)); z-index: 3; }
 .vela-night .toggle-button:focus-visible { outline-offset: -4px; }
-.vela-night .hamburger-inner, .vela-night .hamburger-inner::before, .vela-night .hamburger-inner::after { background-color: var(--vela-ink) !important; }
-.vela-night:has(.has-photo) .hamburger-inner, .vela-night:has(.has-photo) .hamburger-inner::before, .vela-night:has(.has-photo) .hamburger-inner::after { background-color: #fff !important; }
+.vela-night .hamburger-inner, .vela-night .hamburger-inner::before, .vela-night .hamburger-inner::after { background-color: var(--vela-ink); }
+.vela-night:has(.has-photo) .hamburger-inner, .vela-night:has(.has-photo) .hamburger-inner::before, .vela-night:has(.has-photo) .hamburger-inner::after { background-color: #fff; }
 
 @media print {
     .vela-night .main-nav, .vela-night .toggle-button, .sky canvas, .neighbours, .on-this-page, .tiles, .top-bar { display: none !important; }

@@ -2,7 +2,7 @@
 {% set night = config.theme.look != 'classic' %}
 {% set scheme = config.theme.scheme in ['light', 'dark'] ? config.theme.scheme : 'light dark' %}
 <!DOCTYPE html>
-<html lang="{{ grav.language.getActive ?: theme_config.default_lang ?: config.site.default_lang ?: 'en' }}"{% if night %} data-palette="{{ vela_site.palette|default('dawn') }}"{% endif %}>
+<html lang="{{ grav.language.getActive ?: theme_config.default_lang ?: config.site.default_lang ?: 'en' }}"{% if night %} data-palette="{{ vela_site.palette|default('dawn') }}" data-scene="{{ vela_site.scene|default('sky') }}"{% endif %}>
     <head>
     {% block head %}
         <meta charset="utf-8" />
@@ -10,21 +10,22 @@
         <title>{% if header.title and not (night and page.home and header.title|lower == 'home') and header.title != site_name %}{{ header.title|e('html') }} | {% endif %}{{ site_name|e('html') }}</title>
 
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <link rel="icon" type="image/png" href="{{url('theme://images/favicon.png')}}" />
         {% include 'partials/metadata.html.twig' %}
 
         <link rel="canonical" href="{{ page.url(true, true) }}" />
         {% if night %}
         <meta name="color-scheme" content="{{ scheme }}">
-        <script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('vela-scheme') || '{{ scheme }}'; } catch (e) {}</script>
+        <meta name="theme-color" content="{{ (scheme == 'dark' ? vela_site.chrome.dark : vela_site.chrome.light)|default('#15123c')|e('html_attr') }}">
+        <script>window.velaChrome = {{ vela_site.chrome|default({light: '#15123c', dark: '#15123c'})|json_encode|raw }}; try { var cs = localStorage.getItem('vela-scheme') || '{{ scheme }}'; document.querySelector('meta[name="color-scheme"]').content = cs; var dk = cs === 'dark' || (cs === 'light dark' && matchMedia('(prefers-color-scheme:dark)').matches); document.querySelector('meta[name="theme-color"]').content = dk ? window.velaChrome.dark : window.velaChrome.light; } catch (e) {}</script>
         <link rel="preload" href="{{ url('theme://fonts/jost-normal-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
         {% else %}
         <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500" rel="stylesheet">
         {% endif %}
 
         {% block stylesheets %}
-            {% do assets.addCss('theme://css-compiled/main.min.css', 99) %}
+            {% if not night %}{% do assets.addCss('theme://css-compiled/main.min.css', 99) %}{% endif %}
             {% if not config.plugins['markdown-notices'].built_in_css %}{% if not night %}{% do assets.addCss('theme://css-compiled/markdown-notices.min.css', 98) %}{% endif %}{% endif %} 
             {% if night %}{% do assets.addCss('theme://css/night.css', {priority: 98, pipeline: false}) %}{% do assets.addCss('theme://css/shop.css', {priority: 98, pipeline: false}) %}{% endif %}
             {% if url('theme://css-compiled/custom.css') %}{% do assets.addCss('theme://css-compiled/custom.css', {priority: 97, pipeline: not night}) %}{% endif %}
@@ -33,8 +34,8 @@
         {% block javascripts %} 
             {% if night %}
                 {% do assets.addJs('theme://js/night.js', {group: 'bottom'}) %}
-                {% do assets.addJs('theme://js/sky.js', {group: 'bottom'}) %}
-                {% if vela_site.is_start %}{% do assets.addJs('theme://js/planet.js', {group: 'bottom'}) %}{% endif %}
+                {% if vela_site.scene != 'clean' %}{% do assets.addJs('theme://js/sky.js', {group: 'bottom'}) %}{% endif %}
+                {% if vela_site.is_start and vela_site.scene == 'sky' %}{% do assets.addJs('theme://js/planet.js', {group: 'bottom'}) %}{% endif %}
                 {% if page.template == 'shop' or vela_site.is_start %}{% do assets.addJs('theme://js/shop.js', {group: 'bottom'}) %}{% endif %}
             {% else %}
                 {% do assets.addJs('jquery', 100) %}

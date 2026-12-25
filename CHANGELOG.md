@@ -1,3 +1,18 @@
+# v2.3.0
+##  12/25/2026
+
+1. [](#new)
+    * Added Header scene control (Sky and planet, Calm starfield, or Clean canvas).
+    * Added visual color-swatch palette cards in both Grav 1.7 and Grav 2 Admin theme settings.
+1. [](#improved)
+    * Decoupled Night sky from Classic `css-compiled/main.min.css` so modern pages load standalone CSS without legacy conflicts.
+    * Added server-rendered and live-synced mobile browser theme colors (including custom colors), safe-area padding, and native accent colors.
+    * Standard Grav theme README and refreshed 1:1 screenshots.
+1. [](#bugfix)
+    * Fixed constellation timeline label collisions by expanding the summary SVG viewBox, increasing line spacing, and skipping numeric-only labels.
+    * Clamped star positions inside the center column gap, replaced the negative viewport margin sky hack so short timelines render cleanly, and raised unlit stop opacity for readability.
+    * Removed unused Gulp, SCSS, source maps, and duplicate unminified CSS while keeping Classic CSS intact for v1 upgrades.
+
 # v2.2.1
 ##  12/24/2026
 
