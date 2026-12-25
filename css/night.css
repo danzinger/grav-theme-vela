@@ -1,5 +1,5 @@
 /*
- * The "Night sky" look of Vela. It is loaded after css-compiled/main.min.css, which alone is the "Classic" look.
+ * The standalone "Night sky" look of Vela. The "Classic" look (Vela 1) lives in css-compiled/main.min.css.
  * Put your own rules in css-compiled/custom.css, a theme update never touches that file.
  */
 @font-face { font-family: Jost; font-weight: 300 700; font-display: swap; src: url(../fonts/jost-normal-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4; }

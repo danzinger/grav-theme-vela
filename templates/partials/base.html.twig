@@ -17,7 +17,7 @@
         <link rel="canonical" href="{{ page.url(true, true) }}" />
         {% if night %}
         <meta name="color-scheme" content="{{ scheme }}">
-        <meta name="theme-color" content="{{ (scheme == 'dark' ? vela_site.chrome.dark : vela_site.chrome.light)|default('#15123c')|e('html_attr') }}">
+        <meta name="theme-color" content="{{ (scheme == 'dark' ? vela_site.chrome.dark : vela_site.chrome.light)|default('#15123c')|e }}">
         <script>window.velaChrome = {{ vela_site.chrome|default({light: '#15123c', dark: '#15123c'})|json_encode|raw }}; try { var cs = localStorage.getItem('vela-scheme') || '{{ scheme }}'; document.querySelector('meta[name="color-scheme"]').content = cs; var dk = cs === 'dark' || (cs === 'light dark' && matchMedia('(prefers-color-scheme:dark)').matches); document.querySelector('meta[name="theme-color"]').content = dk ? window.velaChrome.dark : window.velaChrome.light; } catch (e) {}</script>
         <link rel="preload" href="{{ url('theme://fonts/jost-normal-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
         {% else %}
@@ -27,10 +27,14 @@
         {% block stylesheets %}
             {% if not night %}{% do assets.addCss('theme://css-compiled/main.min.css', 99) %}{% endif %}
             {% if not config.plugins['markdown-notices'].built_in_css %}{% if not night %}{% do assets.addCss('theme://css-compiled/markdown-notices.min.css', 98) %}{% endif %}{% endif %} 
-            {% if night %}{% do assets.addCss('theme://css/night.css', {priority: 98, pipeline: false}) %}{% do assets.addCss('theme://css/shop.css', {priority: 98, pipeline: false}) %}{% endif %}
-            {% if url('theme://css-compiled/custom.css') %}{% do assets.addCss('theme://css-compiled/custom.css', {priority: 97, pipeline: not night}) %}{% endif %}
+            {% if not night and url('theme://css-compiled/custom.css') %}{% do assets.addCss('theme://css-compiled/custom.css', {priority: 97, pipeline: true}) %}{% endif %}
         {% endblock %} 
-        {{ assets.css()|raw }} 
+        {{ assets.css()|raw }}
+        {% if night %}
+        <link href="{{ url('theme://css/night.css') }}?v={{ vela_site.version|default('2.3.1') }}" type="text/css" rel="stylesheet">
+        <link href="{{ url('theme://css/shop.css') }}?v={{ vela_site.version|default('2.3.1') }}" type="text/css" rel="stylesheet">
+        {% if url('theme://css-compiled/custom.css') %}<link href="{{ url('theme://css-compiled/custom.css') }}?v={{ vela_site.version|default('2.3.1') }}" type="text/css" rel="stylesheet">{% endif %}
+        {% endif %} 
         {% block javascripts %} 
             {% if night %}
                 {% do assets.addJs('theme://js/night.js', {group: 'bottom'}) %}

@@ -1,3 +1,10 @@
+# v2.3.1
+##  12/25/2026
+
+1. [](#bugfix)
+    * Added a version query string (`?v=2.3.1`) to unpipelined Night sky stylesheets so browsers with long cache headers load updated styles immediately after upgrading.
+    * Output literal `#rrggbb` in `<meta name="theme-color">` instead of HTML-escaped `&#x23;`.
+
 # v2.3.0
 ##  12/25/2026
 
