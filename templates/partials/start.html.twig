@@ -47,14 +47,14 @@
     {% set title = start.title ?: (page.title|lower == 'home' ? (vela_site.name ?: site.title) : page.title)|e('html') %}
     {% set text = page.header.header_text ? page.header.header_text|e('html') : start.text ?: (start.title ? '' : (site.description ?: site.metadata.description)|e('html')) %}
     {% set plain = title|striptags|length %}
-    <header class="sky sky-head shop-head is-home is-start has-planet" data-sky="{{ title|striptags|e('html_attr') }}" data-planet>
+    <header class="sky sky-head shop-head is-home is-start has-planet" data-sky="{{ title|striptags|e('html_attr') }}" data-site-art="data-sky" data-planet>
         <span class="planet{{ photo or start.photo ? '' : ' is-drawn' }}">
             {% if photo %}{{ photo.cropZoom(1100, 1100).quality(80).html('', page.header.header_alt|default(''), 'planet-photo')|raw }}
             {% elseif start.photo %}{{ make.picture(start.photo, 1100, 1100, 'planet-photo') }}
             {% else %}<canvas data-planet-of="{{ title|striptags|e('html_attr') }}" aria-hidden="true"></canvas>{% endif %}
         </span>
         <canvas aria-hidden="true"></canvas>
-        <h1 class="page-title{{ plain > 40 ? ' is-long is-very-long' : (plain > 16 ? ' is-long') }}">{{ title|raw }}</h1>
+        <h1 class="page-title{{ plain > 40 ? ' is-long is-very-long' : (plain > 16 ? ' is-long') }}" data-site-name>{{ title|raw }}</h1>
         {% if text %}<p class="sky-text">{{ text|raw }}</p>{% endif %}
         {% set first = start.sections|first %}
         {% if first and first.name|length < 32 %}<div class="shop-actions"><a class="button" href="#{{ first.id }}">{{ first.name|e('html') }}</a></div>{% endif %}

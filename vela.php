@@ -216,7 +216,7 @@ class Vela extends Theme
         }
 
         $site = [
-            'version' => '2.3.2',
+            'version' => '2.3.3',
             'mini' => $mini,
             'root' => $root,
             'home' => $home,

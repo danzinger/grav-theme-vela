@@ -1,3 +1,10 @@
+# v2.3.3
+##  12/26/2026
+
+1. [](#improved)
+    * Regenerate the start-page planet live when `data-planet-of` changes, matching `sky.js`'s live constellation updates.
+    * Added `data-site-name` and `data-site-art="data-sky"` hooks on the start-page header for live name previews.
+
 # v2.3.2
 ##  12/26/2026
 

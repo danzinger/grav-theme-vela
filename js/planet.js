@@ -7,10 +7,17 @@
 
     var canvas = document.querySelector('[data-planet-of]');
     if (!canvas || !window.velaRandom) return;
-    var next = window.velaRandom(canvas.getAttribute('data-planet-of') + 'planet');
-    var table = new Float32Array(4096), i;
-    for (i = 0; i < 4096; i++) table[i] = next();
-    var turn = -0.32 - next() * 0.2, waves = 5 + next() * 4, spin = next() * 40, from = 1.32 + next() * 0.1, to = 2.02 + next() * 0.2;
+    var table = new Float32Array(4096), turn, waves, spin, from, to;
+    function seedPlanet(text) {
+        var next = window.velaRandom((text || '') + 'planet');
+        for (var i = 0; i < 4096; i++) table[i] = next();
+        turn = -0.32 - next() * 0.2;
+        waves = 5 + next() * 4;
+        spin = next() * 40;
+        from = 1.32 + next() * 0.1;
+        to = 2.02 + next() * 0.2;
+    }
+    seedPlanet(canvas.getAttribute('data-planet-of'));
 
     // Smooth noise, x runs around the planet
     function noise(x, y) {
@@ -101,6 +108,14 @@
     }
 
     paint();
+    var lastName = canvas.getAttribute('data-planet-of');
+    new MutationObserver(function () {
+        var current = canvas.getAttribute('data-planet-of');
+        if (current === lastName) return;
+        lastName = current;
+        seedPlanet(current);
+        paint();
+    }).observe(canvas, { attributes: true, attributeFilter: ['data-planet-of'] });
     var width = canvas.clientWidth, later;
     new ResizeObserver(function () {
         if (Math.abs(canvas.clientWidth - width) < 40) return;
