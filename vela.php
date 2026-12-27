@@ -66,16 +66,23 @@ class Vela extends Theme
         $event['paths'] = $paths;
     }
 
-    /** In-place upgrades from v1 have a saved config without a `look` key: keep them on Classic. */
+    /**
+     * A site from Vela 1 whose files were replaced by hand has no `look` in its settings: keep it on Classic.
+     * The admin of Grav 1.7 saved all settings of Vela 1. The one of Grav 2 leaves out everything that is still at its
+     * default, so a missing `look` alone says nothing.
+     */
     public function onThemeInitialized()
     {
         $file = $this->grav['locator']->findResource('config://themes/vela.yaml', true, false);
-        if ($file && is_file($file)) {
-            $raw = Yaml::parse((string)file_get_contents($file));
-            if (is_array($raw) && !array_key_exists('look', $raw)) {
-                $this->config->set('themes.vela.look', 'classic');
-                $this->config->set('theme.look', 'classic');
-            }
+        if (!$file || !is_file($file)) {
+            return;
+        }
+        $saved = Yaml::parse((string)file_get_contents($file));
+        $new = ['look', 'palette', 'own_color', 'start_page', 'add_page', 'add_page_start', 'menu_position', 'scheme', 'scene'];
+        if (is_array($saved) && !array_intersect_key($saved, array_flip($new))
+            && isset($saved['desktop_min_width'], $saved['notice']['yellow'], $saved['notice']['red'], $saved['notice']['blue'], $saved['notice']['green'])) {
+            $this->config->set('themes.vela.look', 'classic');
+            $this->config->set('theme.look', 'classic');
         }
     }
 
@@ -216,7 +223,7 @@ class Vela extends Theme
         }
 
         $site = [
-            'version' => '2.3.3',
+            'version' => '2.3.4',
             'mini' => $mini,
             'root' => $root,
             'home' => $home,

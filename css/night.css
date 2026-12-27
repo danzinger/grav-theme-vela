@@ -48,8 +48,8 @@ body.vela-night { width: 100%; min-height: 100vh; font-family: var(--vela-serif)
 .vela-night .main-nav ul { list-style: none; margin: 0; padding: 0; }
 .vela-night .main-nav a { color: inherit; text-decoration: none; display: block; }
 .vela-night .main-nav details { margin: 0; padding: 0; border: 0; }
-.vela-night .main-nav summary { list-style: none; }
-.vela-night .main-nav summary::-webkit-details-marker { display: none; }
+.vela-night .main-nav .sidebar-brand { display: flex; align-items: center; color: #fff; }
+.vela-night .sidebar-nav .metismenu li { display: block; position: relative; }
 .vela-night .toggle-button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
 .vela-night .hamburger-box { position: relative; display: inline-block; width: 26px; height: 18px; }
 .vela-night .hamburger-inner, .vela-night .hamburger-inner::before, .vela-night .hamburger-inner::after { position: absolute; left: 0; width: 26px; height: 2px; border-radius: 2px; background-color: var(--vela-ink); content: ""; }
@@ -57,7 +57,6 @@ body.vela-night { width: 100%; min-height: 100vh; font-family: var(--vela-serif)
 .vela-night .hamburger-inner::before { top: -8px; }
 .vela-night .hamburger-inner::after { top: 8px; }
 .vela-night .slideout-menu { position: fixed; z-index: 10; }
-.vela-night .slideout-menu:not(:popover-open) { display: none; }
 [data-scene="stars"] .planet.is-drawn { display: none; }
 [data-scene="clean"] .sky { background: var(--vela-raised); }
 [data-scene="clean"] .sky canvas, [data-scene="clean"] .planet, [data-scene="clean"] .journey-sky { display: none; }
@@ -97,6 +96,8 @@ body.vela-night { width: 100%; min-height: 100vh; font-family: var(--vela-serif)
 
 .vela-night .content a { color: var(--vela-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .vela-night .content a:hover { color: var(--vela-warm); text-decoration-thickness: 2px; }
+.vela-night .content a.button { color: var(--vela-on-accent); text-decoration: none; }
+.vela-night .content a.button.is-quiet { color: inherit; }
 
 .vela-night .content hr { border: 0; height: 1.5rem; margin: 2.75rem 0; background: radial-gradient(circle at 50% 50%, var(--vela-warm) 0 2.5px, transparent 3px), radial-gradient(circle at calc(50% - 2.2rem) 30%, var(--vela-quiet) 0 1.5px, transparent 2px), radial-gradient(circle at calc(50% + 2.8rem) 70%, var(--vela-quiet) 0 1.5px, transparent 2px); }
 .vela-night blockquote { margin: 2rem 0; padding: .1rem 0 .1rem 1.5rem; border-left: 3px solid var(--vela-warm); font-style: italic; font-size: 1.15em; line-height: 1.55; }
@@ -129,6 +130,19 @@ body.vela-night { width: 100%; min-height: 100vh; font-family: var(--vela-serif)
 .vela-night .content summary { font-family: var(--vela-sans); font-size: 1.1rem; font-weight: 500; color: var(--vela-link); cursor: pointer; }
 .vela-night .content details[open] > summary { margin-bottom: 1rem; }
 .vela-night .content details > :last-child { margin-bottom: 0; }
+
+.vela-night .content .form-field { max-width: 36rem; margin-block: 1.25rem; }
+.vela-night .content .form-label { margin-bottom: .35rem; font-weight: 500; }
+.vela-night .content :is(input, select, textarea) { font: inherit; font-family: var(--vela-sans); max-width: 100%; }
+.vela-night .content :is(input:not([type]), input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="url"], input[type="number"], input[type="date"], input[type="search"], select, textarea) { padding: .55rem .8rem; border: 1px solid var(--vela-quiet); border-radius: 4px; background: var(--vela-paper); color: var(--vela-ink); }
+.vela-night .content .form-field :is(input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="url"], textarea) { width: 100%; }
+.vela-night .content textarea { min-height: 8rem; resize: vertical; }
+.vela-night .content :is(button, input):is([type="submit"], [type="reset"]) { cursor: pointer; }
+.vela-night .content .simplesearch > .search-header { display: none; }
+/* The login plugin draws a white box, in the dark too */
+.vela-night #grav-login { margin-block: 1rem 2rem; padding: 1.25rem clamp(1.25rem, 6vw, 3rem) 2rem; border: 1px solid var(--vela-line); background: var(--vela-raised); }
+.vela-night #grav-login .form-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .6rem; }
+.vela-night #grav-login .rememberme { margin-right: auto; }
 
 .vela-night .toc-page { font-family: var(--vela-sans); font-size: 1.15rem; }
 .vela-night .toc-page ol { font-weight: 400; padding-left: 1.6rem; }

@@ -31,9 +31,9 @@
         {% endblock %} 
         {{ assets.css()|raw }}
         {% if night %}
-        <link href="{{ url('theme://css/night.css') }}?v={{ vela_site.version|default('2.3.3') }}" type="text/css" rel="stylesheet">
-        <link href="{{ url('theme://css/shop.css') }}?v={{ vela_site.version|default('2.3.3') }}" type="text/css" rel="stylesheet">
-        {% if url('theme://css-compiled/custom.css') %}<link href="{{ url('theme://css-compiled/custom.css') }}?v={{ vela_site.version|default('2.3.3') }}" type="text/css" rel="stylesheet">{% endif %}
+        <link href="{{ url('theme://css/night.css') }}?v={{ vela_site.version|default('2.3.4') }}" type="text/css" rel="stylesheet">
+        <link href="{{ url('theme://css/shop.css') }}?v={{ vela_site.version|default('2.3.4') }}" type="text/css" rel="stylesheet">
+        {% if url('theme://css-compiled/custom.css') %}<link href="{{ url('theme://css-compiled/custom.css') }}?v={{ vela_site.version|default('2.3.4') }}" type="text/css" rel="stylesheet">{% endif %}
         {% endif %} 
         {% block javascripts %} 
             {% if night %}
@@ -65,7 +65,16 @@
 
     {% block body %}
         <main id="panel" class="slideout-panel"> 
-            {% block content %}{% endblock %}
+            {% set inside %}{% block content %}{% endblock %}{% endset %}
+            {# Pages from plugins (contact form, login, search) know nothing of the frame in page.html.twig #}
+            {% if night and page.template in ['form', 'formdata', 'login', 'register', 'forgot', 'reset', 'magic', 'profile', 'unauthorized', 'simplesearch_results'] and 'toggle-button' not in inside and 'class="content"' not in inside %}
+            {% include 'partials/menu-button.html.twig' %}
+            {% if vela_site.menu == 'top' %}{% include 'partials/top-bar.html.twig' %}{% endif %}
+            {% include 'partials/sky-header.html.twig' %}
+            <div class="content">{{ inside|raw }}</div>
+            {% else %}
+            {{ inside|raw }}
+            {% endif %}
         </main>
         {% if night and vela_site.contact %}{% include 'partials/shop/quick-bar.html.twig' %}{% endif %}
     {% endblock %}

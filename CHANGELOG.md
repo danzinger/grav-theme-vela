@@ -1,3 +1,12 @@
+# v2.3.4
+##  12/27/2026
+
+1. [](#bugfix)
+    * The menu beside the page was empty on wide screens. Entries with subpages have their arrows again.
+    * A new site showed the Classic look as soon as a colour or any other setting was saved in Grav 2, or with a short settings file. It keeps the Night sky look now. Sites on Classic stay on Classic.
+    * Contact forms, the login and the search results had no title, no margins and no menu button on phones.
+    * Form fields have their size and colours back, the login can be read in the dark.
+
 # v2.3.3
 ##  12/26/2026
 

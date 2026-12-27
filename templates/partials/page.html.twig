@@ -3,9 +3,7 @@
 {% block content %}
     {% set night = config.theme.look != 'classic' %}
     {% if night %}
-    <button type="button" class="toggle-button hamburger" popovertarget="menu" aria-label="{{ 'THEME_VELA.MENU'|t }}">
-        <span class="hamburger-box"><span class="hamburger-inner"></span></span>
-    </button>
+    {% include 'partials/menu-button.html.twig' %}
     {% else %}
     <div class="toggle-button hamburger {{ config.theme.hamburger_animation }}">
         <div class="hamburger-box">
