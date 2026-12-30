@@ -1,0 +1,34 @@
+{# Results of the plugin TNTSearch, also while somebody types #}
+<div class="row">
+    <p class="info">
+        {% if config.get('plugins.tntsearch.display_hits') %}
+            <span class="hits">{{ "PLUGIN_TNTSEARCH.FOUND_RESULTS"|t(tntsearch_results.number_of_hits)|raw }}</span>
+        {% endif %}
+        {% if config.get('plugins.tntsearch.display_time') %}
+            <span class="time">{{ "PLUGIN_TNTSEARCH.FOUND_IN"|t(tntsearch_results.execution_time)|raw }}</span>
+        {% endif %}
+    </p>
+    {% for val in tntsearch_results.hits %}
+        {% if config.theme.look != 'classic' %}
+        {% set found = grav.pages.find(val.link) %}
+        {% set photo = found and found.header.header_image ? found.media[found.header.header_image] : null %}
+        {% set above = found ? vela_path(found) : [] %}
+        <article class="found">
+            <a href="{{ base_url ~ val.link }}" tabindex="-1" aria-hidden="true"><span class="sky tile-sky"{% if not photo %} data-sky="{{ val.title|striptags|e('html_attr') }}" data-mini{% endif %}>{% if photo %}{{ photo.cropZoom(440, 275).quality(78).loading('lazy').html('', '', 'sky-photo')|raw }}{% else %}<canvas aria-hidden="true"></canvas>{% endif %}</span></a>
+            <div>
+                {% if above %}<div class="path"><ol>{% for p in above %}<li>{{ p.menu }}</li>{% endfor %}</ol></div>{% endif %}
+                <h2><a href="{{ base_url ~ val.link }}">{{ val.title|raw }}</a></h2>
+                <p>{{ val.content|raw }}</p>
+            </div>
+        </article>
+        {% else %}
+        <h5 class="title">
+            <a href="{{ base_url ~ val.link }}">{{ val.title|raw }}</a>
+        </h5>
+        {% if config.get('plugins.tntsearch.display_route') %}
+            <h6 class="route">{{ val.link|raw }}</h6>
+        {% endif %}
+        <p>{{ val.content|raw }}</p>
+        {% endif %}
+    {% endfor %}
+</div>

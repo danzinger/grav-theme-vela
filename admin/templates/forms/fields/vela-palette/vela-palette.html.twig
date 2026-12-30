@@ -42,6 +42,29 @@
                 sel.dispatchEvent(new Event('change', { bubbles: true }));
                 sync();
             });
+            // The field right below holds the own colour: its card shows it at once, and picking one selects the card
+            function colour() {
+                var own = wrap.querySelector('[data-val="own"]'), field = document.querySelector('[name="' + sel.name.replace(/palette\]$/, 'own_color]') + '"]');
+                if (!own || !field) return;
+                var last = '', touched = false;
+                function live() {
+                    var m = /^#([0-9a-f]{6})/i.exec(field.value.trim());
+                    if (!m || m[1] === last) return;
+                    last = m[1];
+                    var n = parseInt(m[1], 16), light = (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) > 140, dots = own.querySelectorAll('i');
+                    own.style.background = m[0];
+                    own.style.color = light ? '#14181a' : '#ffffff';
+                    dots[0].style.background = 'color-mix(in oklab, ' + m[0] + ' 55%, #000)';
+                    dots[1].style.background = 'color-mix(in oklab, ' + m[0] + ' 45%, #fff)';
+                    if (touched && sel.value !== 'own') { sel.value = 'own'; sel.dispatchEvent(new Event('change', { bubbles: true })); sync(); }
+                }
+                live();
+                ['pointerdown', 'keydown'].forEach(function (name) { document.addEventListener(name, function () { touched = true; }, true); });
+                ['input', 'change'].forEach(function (name) { field.addEventListener(name, live); });
+                // The colour picker of the admin writes the value without telling anybody, but it moves its preview
+                new MutationObserver(live).observe(field.parentElement, { attributes: true, childList: true, subtree: true });
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', colour); else colour();
             sync();
         })();
     </script>

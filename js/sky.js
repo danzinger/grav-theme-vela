@@ -155,7 +155,7 @@
             grid: night ? 'rgba(' + line + ',.11)' : 'rgba(' + chart + ',.13)',
             name: this.photo ? '#fff' : night ? 'rgba(' + line + ',.95)' : 'rgba(' + chart + ',.8)',
             halo: get('--sky-halo', '170,195,255'),
-            tints: get('--sky-tints', '110,140,255;150,120,230;90,170,230;255,170,140').split(';')
+            tints: get('--sky-tints', '110,140,255/150,120,230/90,170,230/255,170,140').split('/')
         };
     };
 
@@ -386,8 +386,6 @@
 
     var skies = Array.prototype.map.call(document.querySelectorAll('[data-sky]'), function (e) { return new Sky(e); });
     window.velaRandom = function (text) { return random(seed(text)); };
-    if (!skies.length) return;
-
     var sizes = new ResizeObserver(function (entries) {
         entries.forEach(function (entry) {
             skies.forEach(function (s) { if (s.element === entry.target) s.resize(); });
@@ -410,12 +408,23 @@
             if (head) head.classList.toggle('is-long', s.title.length > (s.element.classList.contains('shop-head') ? 16 : 26));
         });
     });
-    skies.forEach(function (s) {
+    function begin(s) {
         s.resize();
         names.observe(s.element, { attributes: true, attributeFilter: ['data-sky'] });
         sizes.observe(s.element);
         if (!s.mini) { seen.observe(s.element); s.listen(); }
-    });
+    }
+    skies.forEach(begin);
+    // Search results that arrive while somebody types have a sky too
+    new MutationObserver(function () {
+        skies = skies.filter(function (s) { return s.element.isConnected; });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-sky]'), function (e) {
+            if (skies.some(function (s) { return s.element === e; })) return;
+            var s = new Sky(e);
+            skies.push(s);
+            begin(s);
+        });
+    }).observe(document.body, { childList: true, subtree: true });
     function redraw() { skies.forEach(function (s) { s.resize(); }); }
     document.addEventListener('vela:scheme', redraw);
     document.addEventListener('theme:colors', redraw);

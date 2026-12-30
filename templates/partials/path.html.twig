@@ -1,0 +1,8 @@
+{# From the third level on: the topics above this page #}
+{% if vela_site.path|length > 1 %}
+<nav class="path" aria-label="{{ 'THEME_VELA.PATH'|t }}">
+    <ol>
+        {% for p in vela_site.path %}<li>{% if p.routable %}<a href="{{ p.url }}">{{ p.menu }}</a>{% else %}<span>{{ p.menu }}</span>{% endif %}</li>{% endfor %}
+    </ol>
+</nav>
+{% endif %}

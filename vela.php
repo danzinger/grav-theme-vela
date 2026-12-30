@@ -5,14 +5,17 @@ use Grav\Common\Data\Data;
 use Grav\Common\Page\Interfaces\PageInterface;
 use Grav\Common\Page\Pages;
 use Grav\Common\Theme;
+use Grav\Common\Utils;
 use Grav\Common\Yaml;
 use Grav\Theme\Vela\Colours;
+use Grav\Theme\Vela\Pictures;
 use Grav\Theme\Vela\Setup;
 use Grav\Theme\Vela\Start;
 use RocketTheme\Toolbox\Event\Event;
 use Twig\TwigFunction;
 
 require_once __DIR__ . '/classes/Colours.php';
+require_once __DIR__ . '/classes/Pictures.php';
 require_once __DIR__ . '/classes/Setup.php';
 require_once __DIR__ . '/classes/Start.php';
 
@@ -33,6 +36,7 @@ class Vela extends Theme
             'onThemeInitialized' => ['onThemeInitialized', 100],
             'onAdminTwigTemplatePaths' => ['onAdminTwigTemplatePaths', 0],
             'onAdminSave' => ['onAdminSave', 0],
+            'onPageContentProcessed' => ['onPageContentProcessed', 0],
             'onTwigInitialized' => ['onTwigInitialized', 0],
             'onTwigSiteVariables' => ['onTwigSiteVariables', 0]
         ];
@@ -91,14 +95,65 @@ class Vela extends Theme
     {
         $object = $event['object'];
         $file = $object instanceof Data ? $object->file() : null;
-        if ($file && substr(str_replace('\\', '/', $file->filename()), -17) === '/themes/vela.yaml') {
+        if ($file && Utils::endsWith(str_replace('\\', '/', $file->filename()), '/themes/vela.yaml')) {
             Setup::save($object, 'vela');
+        }
+    }
+
+    public function onPageContentProcessed(Event $event)
+    {
+        if (!$this->isAdmin()) {
+            // Classic is left as it is: its own CSS may not expect a size
+            $site = $this->config->get('theme.look', 'night') === 'classic' ? null : $this->grav['uri']->rootUrl(false);
+            $event['page']->setRawContent(Pictures::lazy((string)$event['page']->getRawContent(), $site));
         }
     }
 
     public function onTwigInitialized()
     {
-        $this->grav['twig']->twig()->addFunction(new TwigFunction('vela_start', [$this, 'start']));
+        foreach (['start', 'path', 'excerpt'] as $name) {
+            $this->grav['twig']->twig()->addFunction(new TwigFunction('vela_' . $name, [$this, $name]));
+        }
+    }
+
+    /** The topics above a page, the outermost first, up to the first page of a site within the site */
+    public function path(PageInterface $page, ?PageInterface $top = null): array
+    {
+        $path = [];
+        for ($p = $page->parent(); $p && $p->path() && !$p->root() && (!$top || $p->path() !== $top->path()); $p = $p->parent()) {
+            array_unshift($path, $p);
+        }
+
+        return $path;
+    }
+
+    /** The words of a page around the first one that was searched for, as HTML */
+    public function excerpt(PageInterface $page, $query): string
+    {
+        $html = (string)$page->content();
+        if ($page->template() === 'modular') {
+            foreach ($page->collection() as $module) {
+                $html .= ' ' . $module->content();
+            }
+        }
+        $text = preg_replace('~<(script|style|pre|svg)\b.*?</\1>|<div class="mermaid".*?</div>~is', ' ', $html);
+        $text = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(preg_replace('~</?(?:p|div|h[1-6]|li|t[dhr]|br|figcaption|blockquote)\b~i', ' $0', $text)), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+        $words = array_filter(array_map('trim', explode(',', is_array($query) ? implode(',', $query) : (string)$query)), 'strlen');
+        $pattern = $words ? '/' . implode('|', array_map(static function (string $word): string { return preg_quote($word, '/'); }, $words)) . '/iu' : '';
+        $from = 0;
+        if ($pattern && preg_match($pattern, $text, $found, PREG_OFFSET_CAPTURE)) {
+            $from = max(0, mb_strlen(substr($text, 0, $found[0][1])) - 80);
+        }
+        $cut = mb_substr($text, $from, 220);
+        if ($from) {
+            $cut = '… ' . preg_replace('/^\S*\s/u', '', $cut);
+        }
+        if ($from + 220 < mb_strlen($text)) {
+            $cut = preg_replace('/\s\S*$/u', '', $cut) . ' …';
+        }
+        $html = htmlspecialchars($cut, ENT_NOQUOTES, 'UTF-8');
+
+        return $pattern ? preg_replace($pattern, '<mark>$0</mark>', $html) : $html;
     }
 
     /** The text of the start page as title, photo and sections. Pictures of the page come with their file */
@@ -202,7 +257,10 @@ class Vela extends Theme
             }
             $target = $child->routable() ? $child : $child->children()->visible()->first();
             if ($target) {
-                $links[] = ['url' => $target->url(), 'title' => $child->menu(), 'active' => $child->active() || $child->activeChild()];
+                $links[] = [
+                    'url' => $target->url(), 'title' => $child->menu(), 'active' => $child->active() || $child->activeChild(),
+                    'page' => $child, 'topics' => empty($child->header()->mini_site) && $child->children()->visible()->count() > 0
+                ];
             }
         }
 
@@ -222,8 +280,13 @@ class Vela extends Theme
             $scene = 'sky';
         }
 
+        $size = (string)$this->config->get('theme.text_size', 'normal');
+
         $site = [
-            'version' => '2.3.4',
+            'version' => $this->version(),
+            'path' => $this->path($page, $root),
+            'search' => $mini ? '' : $this->search(),
+            'text_size' => in_array($size, ['small', 'large'], true) ? $size : '',
             'mini' => $mini,
             'root' => $root,
             'home' => $home,
@@ -250,6 +313,28 @@ class Vela extends Theme
         }
 
         $this->grav['twig']->twig_vars['vela_site'] = $site;
+    }
+
+    /** Changes with every change of the stylesheets, so that no browser keeps an old one */
+    private function version(): string
+    {
+        $files = [__DIR__ . '/css/night.css', __DIR__ . '/css/shop.css', __DIR__ . '/css-compiled/custom.css'];
+
+        return dechex(max(array_map(static function (string $file): int { return is_file($file) ? (int)filemtime($file) : 0; }, $files)));
+    }
+
+    /** The search page of the plugin SimpleSearch or TNTSearch, if there is one */
+    private function search(): string
+    {
+        $base = rtrim((string)$this->grav['base_url'], '/');
+        foreach (['simplesearch' => 'route', 'tntsearch' => 'search_route'] as $plugin => $key) {
+            $route = (string)$this->config->get("plugins.$plugin.$key", '/search');
+            if ($this->config->get("plugins.$plugin.enabled") && $route !== '' && $route[0] === '/') {
+                return $base . $route;
+            }
+        }
+
+        return '';
     }
 
     /** The name of the site. "Grav" is only the name of a site that nobody has given one yet */

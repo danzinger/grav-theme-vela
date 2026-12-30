@@ -15,49 +15,49 @@
     --vela-quiet: light-dark(#735c86, #b7a2c6); --vela-line: light-dark(#e6d0dc, #46315f); --vela-link: light-dark(#a1286a, #ffa8b8); --vela-warm: light-dark(#b23a2c, #ffb08c);
     --vela-sky-top: #15123c; --vela-sky-mid: #59286f; --vela-sky-low: #b63f5f; --vela-on-sky: #fff; --vela-menu: #1a1238; --vela-spark: #ffb08c;
     --vela-accent: #ffc27a; --vela-on-accent: #351436;
-    --sky-always: 1; --sky-line: 255,214,190; --sky-halo: 255,190,170; --sky-tints: 255,140,120;190,90,190;110,110,230;255,190,120;
+    --sky-always: 1; --sky-line: 255,214,190; --sky-halo: 255,190,170; --sky-tints: 255,140,120/190,90,190/110,110,230/255,190,120;
 }
 :root[data-palette="ember"] {
     --vela-paper: light-dark(#fdf8f5, #1b0b0b); --vela-raised: light-dark(#f6e6de, #331615); --vela-ink: light-dark(#3a1212, #f8e5dc);
     --vela-quiet: light-dark(#80574e, #c9a296); --vela-line: light-dark(#ead2c7, #56281f); --vela-link: light-dark(#ad2a10, #ffac85); --vela-warm: light-dark(#ad2a10, #ffc36b);
     --vela-sky-top: #21070d; --vela-sky-mid: #761719; --vela-sky-low: #be3b10; --vela-on-sky: #fff; --vela-menu: #26090d; --vela-spark: #ffc36b;
     --vela-accent: #ffc94d; --vela-on-accent: #3a1005;
-    --sky-always: 1; --sky-line: 255,214,150; --sky-halo: 255,180,90; --sky-tints: 255,120,50;255,70,40;255,190,80;200,40,60;
+    --sky-always: 1; --sky-line: 255,214,150; --sky-halo: 255,180,90; --sky-tints: 255,120,50/255,70,40/255,190,80/200,40,60;
 }
 :root[data-palette="sun"] {
     --vela-paper: light-dark(#fffaf0, #1d1003); --vela-raised: light-dark(#ffeec6, #382006); --vela-ink: light-dark(#3d1b00, #ffeccb);
     --vela-quiet: light-dark(#80593a, #cfab7d); --vela-line: light-dark(#f0dab0, #5c3a10); --vela-link: light-dark(#a53c00, #ffc14d); --vela-warm: light-dark(#a53c00, #ff9d4d);
     --vela-sky-top: light-dark(#ff9d1f, #1f0c02); --vela-sky-mid: light-dark(#ffbf33, #5a2402); --vela-sky-low: light-dark(#ffdf70, #9c4a00); --vela-on-sky: light-dark(#3d1b00, #fff); --vela-menu: #3a1700; --vela-spark: #ffc83d;
     --vela-accent: light-dark(#3d1b00, #ffc83d); --vela-on-accent: light-dark(#fff3d1, #3d1b00);
-    --sky-chart: 92,34,0; --sky-line: 255,222,140; --sky-halo: 255,200,90; --sky-tints: 255,170,40;255,110,20;255,210,90;230,80,20;
+    --sky-chart: 92,34,0; --sky-line: 255,222,140; --sky-halo: 255,200,90; --sky-tints: 255,170,40/255,110,20/255,210,90/230,80,20;
 }
 :root[data-palette="rose"] {
     --vela-paper: light-dark(#fdf6f9, #1e0916); --vela-raised: light-dark(#f7e2eb, #361428); --vela-ink: light-dark(#3d0f28, #fae2ec);
     --vela-quiet: light-dark(#83526a, #cb9db3); --vela-line: light-dark(#eccbda, #58223f); --vela-link: light-dark(#b01557, #ff9dc3); --vela-warm: light-dark(#b01557, #ffb0a8);
     --vela-sky-top: #35082b; --vela-sky-mid: #8b1650; --vela-sky-low: #cd3667; --vela-on-sky: #fff; --vela-menu: #300a26; --vela-spark: #ffb3c7;
     --vela-accent: #ffd3dc; --vela-on-accent: #5a0a35;
-    --sky-always: 1; --sky-line: 255,215,228; --sky-halo: 255,170,200; --sky-tints: 255,100,160;255,150,170;190,70,200;255,180,150;
+    --sky-always: 1; --sky-line: 255,215,228; --sky-halo: 255,170,200; --sky-tints: 255,100,160/255,150,170/190,70,200/255,180,150;
 }
 :root[data-palette="jade"] {
     --vela-paper: light-dark(#f4faf7, #06170f); --vela-raised: light-dark(#dff0e8, #0e2c20); --vela-ink: light-dark(#0c3024, #dcf2e7);
     --vela-quiet: light-dark(#48695b, #94bba8); --vela-line: light-dark(#c3ded1, #1d4a37); --vela-link: light-dark(#08704f, #7fe0b4); --vela-warm: light-dark(#8a5a00, #f3d27a);
     --vela-sky-top: #031b18; --vela-sky-mid: #07483c; --vela-sky-low: #147a59; --vela-on-sky: #fff; --vela-menu: #04211b; --vela-spark: #f3d27a;
     --vela-accent: #f6d782; --vela-on-accent: #0c3024;
-    --sky-always: 1; --sky-line: 190,245,215; --sky-halo: 130,235,190; --sky-tints: 40,200,140;60,220,190;150,240,120;40,140,170;
+    --sky-always: 1; --sky-line: 190,245,215; --sky-halo: 130,235,190; --sky-tints: 40,200,140/60,220,190/150,240,120/40,140,170;
 }
 :root[data-palette="gold"] {
     --vela-paper: light-dark(#fafaf8, #0e1015); --vela-raised: light-dark(#edede8, #1c1f28); --vela-ink: light-dark(#17191f, #ece8dd);
     --vela-quiet: light-dark(#63625c, #a5a194); --vela-line: light-dark(#dad8ce, #34363f); --vela-link: light-dark(#7d5a0a, #e6c675); --vela-warm: light-dark(#7d5a0a, #e6c675);
     --vela-sky-top: #07090f; --vela-sky-mid: #10141f; --vela-sky-low: #232533; --vela-on-sky: #fff; --vela-menu: #0b0d14; --vela-spark: #e6c675;
     --vela-accent: #e2bf68; --vela-on-accent: #14120a;
-    --sky-always: 1; --sky-line: 230,198,117; --sky-halo: 230,190,100; --sky-tints: 220,180,90;110,120,170;220,180,90;90,100,140;
+    --sky-always: 1; --sky-line: 230,198,117; --sky-halo: 230,190,100; --sky-tints: 220,180,90/110,120,170/220,180,90/90,100,140;
 }
 :root[data-palette="violet"] {
     --vela-paper: light-dark(#f8f6fe, #110a26); --vela-raised: light-dark(#e9e3fb, #221646); --vela-ink: light-dark(#1f1145, #e9e2fc);
     --vela-quiet: light-dark(#635687, #aa9dd0); --vela-line: light-dark(#d6cdf2, #38296a); --vela-link: light-dark(#5a24c4, #c0a4ff); --vela-warm: light-dark(#a51f77, #7de8e0);
     --vela-sky-top: #100737; --vela-sky-mid: #3f1893; --vela-sky-low: #7a35dc; --vela-on-sky: #fff; --vela-menu: #150a38; --vela-spark: #7de8e0;
     --vela-accent: #8df2e6; --vela-on-accent: #160a3a;
-    --sky-always: 1; --sky-line: 205,225,255; --sky-halo: 150,220,255; --sky-tints: 120,90,255;220,80,230;70,190,255;150,110,255;
+    --sky-always: 1; --sky-line: 205,225,255; --sky-halo: 150,220,255; --sky-tints: 120,90,255/220,80,230/70,190,255/150,110,255;
 }
 
 .sky, .journey { background: linear-gradient(var(--vela-sky-top), var(--vela-sky-mid) 55%, var(--vela-sky-low)); }
@@ -78,7 +78,25 @@
 .top-links .scheme-switch { padding: .5rem; margin-right: -.5rem; color: inherit; font-size: 0; }
 .top-links .scheme-switch svg { width: 1.45rem; height: 1.45rem; }
 .top-links .scheme-switch:hover { color: inherit; }
-.has-photo-top .top-bar { color: #fff; }
+.vela-night:has(.sky-head.has-photo) .top-bar { color: #fff; }
+.vela-night .top-search { display: flex; margin-inline: -.2rem -1rem; padding: .5rem; background: none; }
+.top-search svg { width: 1.45rem; height: 1.45rem; }
+
+/* A topic at the top opens its subtopics: the same tree as in the menu at the side */
+.top-topic { position: relative; display: flex; align-items: center; }
+.top-topic > button { display: grid; place-items: center; width: 1.9rem; height: 2.4rem; margin-right: -.5rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.top-topic > button svg { width: 1.05rem; height: 1.05rem; transition: rotate .2s; }
+.top-topic > button[aria-expanded="true"] svg { rotate: 180deg; }
+.vela-night .topics { inset: auto; width: max-content; min-width: 15rem; max-width: min(24rem, 90vw); max-height: min(34rem, 80vh); margin: 0; padding: .6rem 0; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #ffffff26; border-radius: 8px; background: var(--vela-menu); color: #c4cdea; font-family: var(--vela-sans); box-shadow: 0 1.2rem 3rem #0006; scrollbar-color: #ffffff40 transparent; }
+.vela-night .topics .metismenu a { font-size: 1.08rem !important; background: none; }
+.vela-night .topics .metismenu a:hover { background: #ffffff12; }
+@supports (position-area: block-end) { .vela-night .topics { position: absolute; position-area: block-end span-inline-end; position-try-fallbacks: flip-inline; height: auto; } }
+@supports (anchor-scope: --topic) { .top-topic { anchor-name: --topic; anchor-scope: --topic; } .vela-night .topics { position-anchor: --topic; margin-inline-start: -1.25rem; } }
+@media (prefers-reduced-motion: no-preference) {
+    .topics { opacity: 0; translate: 0 -.4rem; transition: opacity .15s, translate .15s, display .15s, overlay .15s; transition-behavior: allow-discrete; }
+    .topics:popover-open { opacity: 1; translate: 0; }
+    @starting-style { .topics:popover-open { opacity: 0; translate: 0 -.4rem; } }
+}
 @media (min-width: 901px) { .menu-top .toggle-button { display: none; } }
 @media (max-width: 900px) { .top-links { display: none; } .top-bar { justify-content: center; padding-inline: 4.5rem; } .top-name { text-align: center; } }
 

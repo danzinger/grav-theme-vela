@@ -41,6 +41,39 @@
         });
     }
 
+    // Subtopics in the menu at the top: a click on the arrow keeps them open, a mouse only has to pass by
+    var hover = window.matchMedia('(hover: hover)');
+    Array.prototype.forEach.call(document.querySelectorAll('.top-topic'), function (topic) {
+        var list = topic.querySelector('.topics'), button = topic.querySelector('button'), passing = false, leave;
+        if (!list.showPopover) return;
+        list.addEventListener('toggle', function (event) {
+            var open = event.newState === 'open';
+            button.setAttribute('aria-expanded', open);
+            if (!open) passing = false;
+        });
+        list.addEventListener('beforetoggle', function (event) {
+            if (event.newState !== 'open' || CSS.supports('position-area', 'block-end')) return;
+            var box = topic.getBoundingClientRect();
+            list.style.left = Math.max(8, Math.min(box.left, window.innerWidth - 300)) + 'px';
+            list.style.top = box.bottom + 'px';
+        });
+        topic.addEventListener('pointerenter', function (event) {
+            clearTimeout(leave);
+            if (!hover.matches || event.pointerType === 'touch' || list.matches(':popover-open')) return;
+            passing = true;
+            try { list.showPopover({ source: button }); } catch (e) { list.showPopover(); }
+        });
+        topic.addEventListener('pointerleave', function () {
+            leave = setTimeout(function () { if (passing && list.matches(':popover-open')) list.hidePopover(); }, 180);
+        });
+        button.addEventListener('click', function (event) {
+            if (passing) { passing = false; event.preventDefault(); }
+        });
+        topic.addEventListener('focusout', function (event) {
+            if (event.relatedTarget && !topic.contains(event.relatedTarget) && list.matches(':popover-open')) list.hidePopover();
+        });
+    });
+
     var content = document.querySelector('.content');
     if (!content) return;
 

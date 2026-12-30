@@ -70,6 +70,41 @@ class VelaPaletteField extends HTMLElement {
         }
         this.append(grid);
         this.sync();
+        requestAnimationFrame(() => this.watch());
+    }
+    // The field right below holds the own colour: its card shows it at once, and picking one selects the card
+    watch() {
+        this._observer?.disconnect();
+        let box = this;
+        while (box && !box.nextElementSibling) box = box.parentElement;
+        const field = box?.nextElementSibling;
+        if (!field) return;
+        let last = '';
+        const live = () => {
+            const own = this.querySelector('button[data-val="own"]');
+            const text = [...field.querySelectorAll('input')].map((i) => i.value).join(' ') + ' ' + field.textContent;
+            const hex = /#[0-9a-f]{6}/i.exec(text)?.[0].toLowerCase();
+            if (!own || !hex) return;
+            const n = parseInt(hex.slice(1), 16), light = 0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255) > 140, dots = own.querySelectorAll('i');
+            own.style.background = hex;
+            own.style.color = light ? '#14181a' : '#ffffff';
+            dots[0].style.background = `color-mix(in oklab, ${hex} 55%, #000)`;
+            dots[1].style.background = `color-mix(in oklab, ${hex} 45%, #fff)`;
+            if (last && last !== hex && this._touched && this._value !== 'own') {
+                this._value = 'own';
+                this.sync();
+                this.dispatchEvent(new CustomEvent('change', { detail: 'own', bubbles: true }));
+            }
+            last = hex;
+        };
+        field.addEventListener('input', live);
+        for (const name of ['pointerdown', 'keydown']) field.addEventListener(name, () => { this._touched = true; }, true);
+        this._observer = new MutationObserver(live);
+        this._observer.observe(field, { attributes: true, childList: true, characterData: true, subtree: true });
+        live();
+    }
+    disconnectedCallback() {
+        this._observer?.disconnect();
     }
     sync() {
         this.querySelectorAll('button[data-val]').forEach((btn) => {

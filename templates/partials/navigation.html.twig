@@ -1,3 +1,4 @@
+{% import 'partials/chapters.html.twig' as chapters %}
 {% set own_logo = config.theme.custom_logo|first %}
 {% set night = config.theme.look != 'classic' %}
 {% set brand = config.theme.title_in_menu %}
@@ -64,12 +65,20 @@
 {% set parents_routable = config.theme.parents_routable %}
 <ul class="metismenu"  id="metismenu" data-trigger-element=".has-arrow">
     {% if night and vela_site.menu == 'top' %}
-        {% for link in vela_site.links %}<li><a href="{{ link.url }}" class="{{ link.active ? 'active-page' }} webkitNoSelect">{{ link.title|e('html') }}</a></li>{% endfor %}
+        {% for link in vela_site.links %}
+        {% if link.topics %}{{ chapters.entry(link.page) }}{% else %}<li><a href="{{ link.url }}" class="{{ link.active ? 'active-page' }} webkitNoSelect">{{ link.title|e('html') }}</a></li>{% endif %}
+        {% endfor %}
     {% elseif night %}
-        {% include 'partials/chapters.html.twig' %}
+        {% if vela_site.mini %}
+        <li><a href="{{ vela_site.mini.url }}"{% if vela_site.is_home %} class="active-page" aria-current="page"{% endif %}>{{ vela_site.mini.menu == vela_site.mini.title ? 'THEME_VELA.START'|t : vela_site.mini.menu }}</a></li>
+        {% endif %}
+        {{ chapters.branch(vela_site.root) }}
     {% else %}
         {{ _self.nav_loop(pages, parents_routable) }}
     {% endif %}
 </ul>
 </nav>
-{% if night %}{% include 'partials/scheme-switch.html.twig' %}{% endif %}
+{% if night %}
+{% if vela_site.search %}<a class="search-link" href="{{ vela_site.search }}">{% include 'partials/search-icon.html.twig' %}{{ 'THEME_VELA.SEARCH'|t }}</a>{% endif %}
+{% include 'partials/scheme-switch.html.twig' %}
+{% endif %}

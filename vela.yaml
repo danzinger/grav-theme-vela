@@ -7,6 +7,7 @@ add_page: ''
 add_page_start: false
 menu_position: auto
 scheme: auto
+text_size: normal
 title_in_menu: ''
 use_logo: true
 logo_size: 55

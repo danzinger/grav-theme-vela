@@ -57,7 +57,7 @@ final class Colours
             'sky-always' => '1',
             'sky-line' => $rgb($hex(0.91, 0.05, 25)),
             'sky-halo' => $rgb($hex(0.85, 0.09, 25)),
-            'sky-tints' => implode(';', array_map(static function (float $turn) use ($hex, $rgb): string {
+            'sky-tints' => implode('/', array_map(static function (float $turn) use ($hex, $rgb): string {
                 return $rgb($hex(0.66, 0.17, $turn));
             }, [0, -40, 40, 70]))
         ];

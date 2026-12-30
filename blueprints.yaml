@@ -1,7 +1,7 @@
 name: Vela
 slug: vela
 type: theme
-version: 2.3.4
+version: 2.4.0
 description: Write a page, get a website. Every title draws its own stars.
 icon: rebel
 author:
@@ -52,6 +52,11 @@ form:
             gold: Gold
             violet: Violet
             own: Your own colour
+        own_color:
+          type: colorpicker
+          label: Your own colour
+          default: '#b63f5f'
+          help: Pick one colour and the whole site follows.
         scene:
           type: select
           label: Header scene
@@ -61,11 +66,6 @@ form:
             sky: Sky and planet
             stars: Calm starfield
             clean: Clean canvas
-        own_color:
-          type: colorpicker
-          label: Your own colour
-          default: '#b63f5f'
-          help: Pick one colour and the whole site follows.
         scheme:
           type: select
           label: Light or dark
@@ -74,6 +74,14 @@ form:
             auto: Like the visitor's device
             light: Light
             dark: Dark
+        text_size:
+          type: select
+          label: Text size
+          default: normal
+          options:
+            small: Small
+            normal: Normal
+            large: Large
         menu_position:
           type: select
           label: Menu
@@ -169,7 +177,7 @@ form:
           default: 1200
         parents_routable:
           type: toggle
-          label: A page with pages below opens from the menu
+          label: A page with pages below opens from the menu (Classic)
           highlight: 1
           default: 0
           options:

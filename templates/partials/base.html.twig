@@ -2,7 +2,7 @@
 {% set night = config.theme.look != 'classic' %}
 {% set scheme = config.theme.scheme in ['light', 'dark'] ? config.theme.scheme : 'light dark' %}
 <!DOCTYPE html>
-<html lang="{{ grav.language.getActive ?: theme_config.default_lang ?: config.site.default_lang ?: 'en' }}"{% if night %} data-palette="{{ vela_site.palette|default('dawn') }}" data-scene="{{ vela_site.scene|default('sky') }}"{% endif %}>
+<html lang="{{ grav.language.getActive ?: theme_config.default_lang ?: config.site.default_lang ?: 'en' }}"{% if night %} data-palette="{{ vela_site.palette|default('dawn') }}" data-scene="{{ vela_site.scene|default('sky') }}"{% if vela_site.text_size %} data-text="{{ vela_site.text_size }}"{% endif %}{% endif %}>
     <head>
     {% block head %}
         <meta charset="utf-8" />
@@ -29,14 +29,21 @@
             {% if not config.plugins['markdown-notices'].built_in_css %}{% if not night %}{% do assets.addCss('theme://css-compiled/markdown-notices.min.css', 98) %}{% endif %}{% endif %} 
             {% if not night and url('theme://css-compiled/custom.css') %}{% do assets.addCss('theme://css-compiled/custom.css', {priority: 97, pipeline: true}) %}{% endif %}
         {% endblock %} 
+        {# A stylesheet from the days of Mermaid 8 that paints over every colour #}
+        {% if night %}{% do assets.removeCss('plugin://mermaid-diagrams/css/mermaid.css') %}{% endif %}
         {{ assets.css()|raw }}
         {% if night %}
-        <link href="{{ url('theme://css/night.css') }}?v={{ vela_site.version|default('2.3.4') }}" type="text/css" rel="stylesheet">
-        <link href="{{ url('theme://css/shop.css') }}?v={{ vela_site.version|default('2.3.4') }}" type="text/css" rel="stylesheet">
-        {% if url('theme://css-compiled/custom.css') %}<link href="{{ url('theme://css-compiled/custom.css') }}?v={{ vela_site.version|default('2.3.4') }}" type="text/css" rel="stylesheet">{% endif %}
+        <link href="{{ url('theme://css/night.css') }}?v={{ vela_site.version }}" type="text/css" rel="stylesheet">
+        <link href="{{ url('theme://css/shop.css') }}?v={{ vela_site.version }}" type="text/css" rel="stylesheet">
+        {% if url('theme://css-compiled/custom.css') %}<link href="{{ url('theme://css-compiled/custom.css') }}?v={{ vela_site.version }}" type="text/css" rel="stylesheet">{% endif %}
         {% endif %} 
         {% block javascripts %} 
             {% if night %}
+                {% if config.plugins['mermaid-diagrams'].enabled %}
+                    {# The plugin starts with jQuery #}
+                    {% do assets.addJs('jquery', 100) %}
+                    {% do assets.addJs('theme://js/diagrams.js', {group: 'bottom'}) %}
+                {% endif %}
                 {% do assets.addJs('theme://js/night.js', {group: 'bottom'}) %}
                 {% if vela_site.scene != 'clean' %}{% do assets.addJs('theme://js/sky.js', {group: 'bottom'}) %}{% endif %}
                 {% if vela_site.is_start and vela_site.scene == 'sky' %}{% do assets.addJs('theme://js/planet.js', {group: 'bottom'}) %}{% endif %}
@@ -67,7 +74,7 @@
         <main id="panel" class="slideout-panel"> 
             {% set inside %}{% block content %}{% endblock %}{% endset %}
             {# Pages from plugins (contact form, login, search) know nothing of the frame in page.html.twig #}
-            {% if night and page.template in ['form', 'formdata', 'login', 'register', 'forgot', 'reset', 'magic', 'profile', 'unauthorized', 'simplesearch_results'] and 'toggle-button' not in inside and 'class="content"' not in inside %}
+            {% if night and page.template in ['form', 'formdata', 'login', 'register', 'forgot', 'reset', 'magic', 'profile', 'unauthorized', 'simplesearch_results', 'search'] and 'toggle-button' not in inside and 'class="content"' not in inside %}
             {% include 'partials/menu-button.html.twig' %}
             {% if vela_site.menu == 'top' %}{% include 'partials/top-bar.html.twig' %}{% endif %}
             {% include 'partials/sky-header.html.twig' %}

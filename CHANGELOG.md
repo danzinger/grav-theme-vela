@@ -1,3 +1,21 @@
+# v2.4.0
+##  12/31/2026
+
+1. [](#new)
+    * Mermaid diagrams take the colours of the site, light and dark, in every palette. Nothing to set, the plugin "Mermaid Diagrams" is enough (#21).
+    * Subtopics to any depth, also with the menu at the top and in the menu on phones. From the third level on, the way there stands above the title (#22).
+    * Search in the menu as soon as the plugin SimpleSearch or TNTSearch is installed. Every result shows its constellation (#18).
+    * "Text size" in the theme settings: small, normal, large (#11).
+    * Pictures in the text load when somebody gets near them, and room is kept for them, so the text does not jump (#19).
+1. [](#improved)
+    * In the Night sky look the name of a topic opens its page and the arrow opens its subtopics. "A page with pages below opens from the menu" is for Classic only.
+    * "Your own colour" is right below the palettes and its card shows the colour at once.
+    * A theme update no longer needs a cleared browser cache.
+1. [](#bugfix)
+    * The plugin "Mermaid Diagrams" reported an error in the Night sky look, because it needs jQuery.
+    * Every palette except Midnight had only one of the four glow colours of its sky.
+    * With the menu at the top, its words were dark on a photo in Midnight and Sun by day.
+
 # v2.3.4
 ##  12/27/2026
 

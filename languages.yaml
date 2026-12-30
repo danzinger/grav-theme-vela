@@ -7,6 +7,9 @@ en:
     PREVIOUS: Previous
     NEXT: Next
     ON_THIS_PAGE: On this page
+    PATH: You are here
+    SUBPAGES: 'Pages in %s'
+    SEARCH: Search
     LIGHT: Light colours
     DARK: Dark colours
     ERROR: Page not found
@@ -45,6 +48,9 @@ de:
     PREVIOUS: Zurück
     NEXT: Weiter
     ON_THIS_PAGE: Auf dieser Seite
+    PATH: Du bist hier
+    SUBPAGES: 'Seiten in %s'
+    SEARCH: Suche
     LIGHT: Helle Farben
     DARK: Dunkle Farben
     ERROR: Seite nicht gefunden
